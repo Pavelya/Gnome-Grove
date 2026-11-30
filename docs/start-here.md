@@ -1,0 +1,598 @@
+# Six Stones: start here
+
+Six Stones is a future Android game built on the paper-and-pencil game *Sim*: two players take
+turns drawing lines between six points, and whoever closes a triangle in their own colour loses.
+It is the second game in a series of paper games, after Pinfold (*Dots*). Every game in the series
+is built on one shared core, which comes out of Pinfold's task G-30. The core brings everything
+any paper game needs. Six Stones adds only what is Sim's: the rules, the computer opponent, the
+charms, the worlds and levels, its own look, the pictures and the sounds.
+
+This repository is Six Stones' workspace until the series repository exists. Then everything in
+it moves there ([Where this repository fits](#where-this-repository-fits)).
+
+Read this page whole before planning anything. Then do the first tasks
+([First tasks](#first-tasks)) in order.
+
+"Six Stones" is a working title (open decision [X-01](#open-decisions)).
+
+## Background
+
+Three documents came before this page. This page wins wherever they disagree.
+
+| Document | What to take from it | What to ignore |
+| --- | --- | --- |
+| [Six Stones — Design Solution](https://claude.ai/artifact/2m1AmehcNFonHGjaAQAoQY) | Rules (section 3), solver and AI measurements (4), charm measurements (5), worlds and bosses (6), the first five minutes (7), the reference solver (appendix B) | The "animated film" direction (8), painted art and rigs (9, 10, 13), the libGDX engine (14), adaptive music layers (11) |
+| [Six Stones — Discovery review](https://claude.ai/artifact/2UMQA2Xb1whFvjP8dLtRSc) | The game-design gaps in section 3, which this page settles | The art pipeline and libGDX issues, which no longer apply |
+| [Pinfold](https://github.com/Pavelya/dots) | How the work runs: `CLAUDE.md`, task cards, decision records, the asset register, the POC gate | Dots rules and Dots levels |
+
+The first two links are private claude.ai artifacts. Open them with the Artifact tool (`read`), not
+a web fetch.
+
+Six Stones' own design pages, in this repository:
+
+| Page | What it holds |
+| --- | --- |
+| [`design/worlds.md`](design/worlds.md) | The 8 worlds, what each brings, the map, the board themes, and the shopping list of pictures and sounds |
+| [`design/illustrations.md`](design/illustrations.md) | The ChatGPT prompt for every picture sheet, and the name of every file it becomes |
+| [`design/sound.md`](design/sound.md) | The Suno prompts for every music track and source sound, the sounds made in code, and the file names |
+
+## Where this repository fits
+
+All games of the series live in one repository: the core in one folder, each game in its own.
+Each game's `app` folder is a complete Android app with its own permanent app ID, so each game is
+built, signed and released on its own.
+
+```
+paper-games/                 the series repository (Pinfold's repository, renamed)
+  core/                      the shared engine: turns, computer opponent, campaign, map, shop,
+                             ads, sound, motion, tutorial
+  games/
+    pinfold/
+      engine/                Dots rules and its computer opponent
+      app/                   the Pinfold app
+    sixstones/
+      engine/                Sim rules, solver, charms: the code this repository starts
+      app/                   the Six Stones app
+      docs/                  this page and the design pages
+  docs/                      the series' own decisions
+```
+
+### The order of work
+
+1. **Now, here.** Six Stones' rules, solver and computer opponent (G-01 to G-04) are plain Kotlin
+   with no Android code, like Pinfold's engine, so they don't need the core. They are built in
+   this repository, shaped like Pinfold's `engine` and `cli` modules, so they move over unchanged.
+   The decisions that need no code (name, audience, look) are settled here too.
+2. **Pinfold launches as it is.** Its repository is not restructured before launch.
+3. **G-30, after Pinfold's launch.** Pinfold's repository is restructured, one small pull request
+   at a time, into `core/` and `games/pinfold/`. Pinfold keeps building and releasing at every
+   step. Then the repository is renamed, for example to `paper-games`; GitHub redirects the old
+   links.
+4. **Six Stones moves in (F-03).** This repository's engine, CLI and docs move to
+   `games/sixstones/`. This repository is then archived on GitHub: read-only, not deleted.
+5. **Six Stones' app is built on the core** in the series repository: the board view, the POC,
+   then the campaign.
+
+### Releases
+
+- **Build one game:** `./gradlew :games:sixstones:app:bundleRelease` builds only Six Stones and the
+  core it uses.
+- **Release one game:** each game has its own tag prefix. A tag `sixstones-v0.2.0` makes CI build
+  Six Stones and upload it to Six Stones' listing in Play Console; `pinfold-v1.3.0` does the same
+  for Pinfold. Pinfold's `v*` tags (its decision 0031) gain the game's name.
+- **Each game keeps its own** version numbers, signing key, store listing, release notes and issue
+  label (`game:sixstones`).
+- **Every pull request runs every game's tests,** so a core change made for one game can't quietly
+  break another.
+- **Google Play:** one developer account, one app per game. Store listing, Data safety, age
+  rating, ads setup and the app signing key are per app. The privacy policy is one site with a
+  page per game.
+
+## The game in one paragraph
+
+Six Stones is Sim on 4 to 7 points ("stones"), drawn in ink on paper. Solo play is a campaign of
+worlds in an enchanted forest: each world teaches one new idea and ends with an announced boss, a
+forest trickster whose trick becomes the player's next charm. Two people can play on one phone. A
+daily puzzle comes every day. It works like every game in the series, because it uses the same
+core: its screens, motion rules, shop and release pipeline. It looks like itself: its own paper
+and inks, its own characters, its own signature moments and its own music.
+
+## Shared with the series, owned by Six Stones
+
+The series shares how the games work. Each game owns how it looks, sounds and feels. A player who
+knows Pinfold should feel at home in Six Stones, but never think it's Pinfold with a new board.
+
+**The series shares:** pen on paper as the medium; the motion rules (a tap finishes the animation,
+nothing moves for more than 5 seconds); how the screens are laid out and flow; the sound rules;
+the money rules (nothing for sale helps you win); accessibility; a small studio mark.
+
+**Six Stones owns:**
+
+| Part | Six Stones' |
+| --- | --- |
+| Paper and inks | Its own palette and paper (X-06). The core's picture script recolours every sheet into them |
+| Medium | Thread and ink: lines are spun like thread, not ruled |
+| Cast | The gnome and the forest tricksters ([`design/worlds.md`](design/worlds.md)) |
+| Board frame | The boss across a round board, like a duel, not a photo above a grid |
+| Signature moments | A line spun out like thread; a closed triangle cracking and being scribbled out; the sixth stone waking in the tutorial |
+| Boosters | Charms from Sim's own rule: owning a line is bad, so the best charms shed your own lines ([Charms](#charms)) |
+| Music | Cozy folk fantasy: harp, flute, pizzicato ([`design/sound.md`](design/sound.md)) |
+| Source sounds | Pen strokes, a scribble, scissors, wings |
+
+The core gives booster mechanics (inventory, preview, confirm, the boss's announcement, chest
+drops), never booster ideas. What each charm does comes from Sim's rules.
+
+## What the core gives and what Sim adds
+
+G-30 sorts Pinfold into three groups: **core** (any paper game needs it), **kit** (most games can
+use it, with settings) and **Pinfold only** (the rules of Dots). The table below is the expected
+split. Task F-02 checks it against the real G-30 write-up and corrects this table.
+
+| Area | From the core (reuse as it is) | Sim adds in `games/sixstones/` |
+| --- | --- | --- |
+| Game look | A look object the whole game reads: palette, paper, fonts, board frame, how the opponent is shown (asked of G-30) | Six Stones' look (X-06) |
+| Rules | Turns, game state, game record, notation, undo, game log | Points on a polygon, lines between them, triangle check, pebbles, fog, draws on 4 and 5 points |
+| Computer opponent | Background thinking with a time limit, strength steps, varied moves | The exact solver, the best-move-share dial, charm use |
+| Campaign | Worlds, levels as data, missions, stars, boosters, bosses, chests, puzzle checker, difficulty bench | Sim's level format, the 7 charms as boosters, boss tricks, Sim missions |
+| Daily puzzle | Generator frame, day clock, streak, sharing | The puzzle search, a curated list of puzzles |
+| Tutorial | Lesson steps as data, the pointing hand, notes | Sim's four lessons and the first Snip |
+| Board view | Paper, grid, inks, themes, piece styles, input (two taps or drag) | Drawing points and lines; drag from point to point |
+| Motion | Clocks, timed easing, "a tap finishes the animation", Remove animations | Line drawn, danger line, snap, the charm moments |
+| Sound and touch | Audio state, sound pool, music fades, vibration rules | Sim's board sounds and the world music |
+| Screens | Map, level card, result, settings, stats, shop, rules page | The rules page's text and pictures, and nothing else if possible |
+| Money | Shop, Play Billing, rewarded ads, consent | Sim's cosmetics (piece styles and line effects) |
+| Release and quality | CI, screenshot tests, asset register, store pipeline, privacy policy, crash reports, analytics | Sim's store listing |
+
+If the core lacks something Sim needs, the fix goes into `core/` in its own pull request, never
+into a copy inside `games/sixstones/`. Before the series repository exists, note the gap as an
+issue in Pinfold's repository, linked to G-30.
+
+## Rules
+
+These are the rules of Sim, settled where the design doc left gaps.
+
+### The board
+
+| Points | Lines | Can it end in a draw? | Used for |
+| --- | --- | --- | --- |
+| 4 | 6 | Yes | Tutorial lessons 1 and 2 |
+| 5 | 10 | Yes; perfect play draws | Tutorial lesson 3, World 1, boss rounds |
+| 6 | 15 | No | The standard board |
+| 7 | 21 | No | Later worlds, free play |
+
+- Points sit on a regular polygon, numbered clockwise from the top, starting at 0.
+- Every pair of points has one possible line. A line is the pair (a, b) with a < b. Its index is
+  its place in the order (0,1), (0,2) … (0,n−1), (1,2) … (n−2,n−1).
+- Only triangles whose three corners are points count. Lines that cross on screen make no corners.
+
+### A turn
+
+- On your turn you do exactly one thing: draw one free line in your colour, or use one charm. The
+  Firefly is the only charm that does not use up your turn.
+- You lose the moment a line you draw closes a triangle of your own colour.
+- A player with no safe line left must still draw one, and lose, unless they hold a charm they can
+  use.
+- On 6 or more points a draw is impossible. On 4 and 5 points, if every line is drawn and nobody
+  has closed a triangle, the game is a draw.
+- On 6 points the second player wins with perfect play. So each level sets who starts.
+  Two players on one phone swap the starter every game and play best of 3.
+
+### Settled gaps
+
+| Question | Rule |
+| --- | --- |
+| What does a draw count as in a best of 3? | The round is replayed. A boss fight on 5 points can't end in a draw |
+| Can the player see their own fogged lines? | Yes. Fog hides only the opponent's lines: the player sees a grey pencil line with no owner |
+| Does the danger warning see through fog? | No. It warns only about triangles the player can see. Otherwise it would give the fog away |
+| Is a charm used up? | Yes. A used charm never comes back, as for Pinfold's boosters. Stars, chests and boss wins give new ones |
+| What does "a level can be won" mean? | The player has a winning strategy against the boss at full strength (best move every time), with the charms they can own by then. Fog levels are proved with the fog lifted, and pass only if the simulated players pass them too |
+| How do you pick a line? | Drag from one point to another, or tap two points. Tapping the line itself isn't used: on 7 points too many lines cross near the centre |
+
+### Special lines
+
+- **Pebble:** a free line blocked by a pebble. It belongs to nobody, can't be drawn or moved, and
+  never counts toward a triangle.
+- **Fogged line:** a drawn opponent's line whose owner is hidden from the player until the round
+  ends. The rules don't change.
+
+## The solver and the computer
+
+The 6-point game is small enough to solve exactly. The computer, the hints, the level checks and
+the daily puzzles all use one solver.
+
+### Measured facts
+
+These come from the reference solver ([Appendix](#appendix-the-reference-solver)). The review
+re-ran it and confirmed the 6-point result and the 1,350,022 reachable positions. They are facts
+and become regression tests.
+
+| Board | Lines | Perfect-play result | Positions searched | Time (Python) |
+| --- | --- | --- | --- | --- |
+| 5 points | 10 | Draw | 10,758 | 0.04 s |
+| 6 points | 15 | Second player wins | 112,096 | 0.47 s |
+| 7 points | 21 | Not solved yet | — | — |
+
+- On 6 points, 1,350,022 positions can be reached when both players avoid closing their own
+  triangle.
+- A game between two careful random players lasts 12.6 lines on average.
+
+### What to build
+
+- **A table, not a search, for 6 points.** At build time, solve every 6-point position, fold the
+  720 relabellings of the points into one, and ship the values (win, loss or draw, plus moves to
+  the end) as a small binary file. A hash map of 1.35 million positions on the phone costs too
+  much memory.
+- **Search on the phone only for extras:** pebbles, fog, charms held, a boss's trick on its turn.
+- **7 points:** first try a full solve offline in the CLI. If it doesn't finish, the computer plays
+  a depth-limited search scored by the difference in safe lines, and the CLI checks 7-point
+  levels offline.
+
+### The difficulty dial
+
+Each turn, the computer plays a best move with probability k. Otherwise it plays a random safe
+line; it never closes its own triangle unless it has to. Against a careful beginner (never closes
+a triangle on purpose, otherwise random), 4,000 games per cell:
+
+| Best-move share k | Beginner wins moving first | Beginner wins moving second |
+| --- | --- | --- |
+| 0% | 51% | 51% |
+| 25% | 40% | 39% |
+| 50% | 27% | 29% |
+| 75% | 13% | 21% |
+| 90% | 5% | 14% |
+| 100% | 0% | 11% |
+
+- A perfect computer moving second never loses without charms. Never set k = 100% with the player
+  moving first unless the player holds charms.
+- Mistakes cluster early: a lower k for the first third of the game, the level's k after that.
+- The computer thinks for 400 to 1,200 ms on screen, even when the answer is instant.
+- The core's strength steps map onto k. The core's difficulty bench plays Sim with three stand-in
+  players: weak (k = 0), average (k = 0.5) and strong (k = 0.9), each never closing its own
+  triangle on purpose.
+
+### Why did I lose?
+
+A Sim game is usually lost several moves before the triangle closes, so a loss can feel
+unfair. After every loss, the result screen shows the turning point: the solver finds the first
+move after which the player could no longer win, and the board replays it with that line marked.
+The board shows safe-line counts for both sides, not only the player's.
+
+## Charms
+
+Charms are Sim's boosters. In Sim every line you own is a risk, so good charms help you shed or
+dodge lines; charms that destroy or grab the opponent's lines backfire. The solver tested the
+ideas on 508,251 lost positions in the middle of 6-point games, using the charm instead of a move:
+
+| Idea | Lost positions turned into wins | Decision |
+| --- | --- | --- |
+| Erase an opponent's line | 0% | Dropped |
+| Steal an opponent's line | 21%; as a free extra action it threw away a won game 89% of the time | Dropped |
+| Snip: erase your own line | 99% | Kept |
+| Gnome: move any line | 98% | Kept, with the no-triangle rule |
+| Magpie: give your line away | 92% | Kept |
+| Snooze: skip your turn | 39% | Kept |
+
+One good charm is worth almost a whole game, so charms stay scarce. They are never sold, as in
+Pinfold.
+
+**Against Pinfold's boosters.** Snip, Gnome and Magpie exist only because owning a line is bad in
+Sim: they are Six Stones' own. Firefly does what Pinfold's Hint does, Pebble what its Wall does,
+and Twin Spin echoes its Double dot. At launch only Firefly overlaps; it is shown as a creature
+moment (fireflies swarming out of a jar), never as Pinfold's lightbulb.
+
+### The seven charms
+
+| Charm | Won from | Effect | Target | Limits |
+| --- | --- | --- | --- | --- |
+| Snip | World 1 boss | Erase one of your own lines; the path is free again | One of your lines | Can't target the opponent's lines or pebbles |
+| Firefly | World 2 boss | Marks every line that still wins; if none does, the lines that put off the loss longest | None | Doesn't use your turn |
+| Gnome | World 3 boss | Move any line to a free path; it keeps its owner | A line, then a free path | Can't move pebbles. Can't close a triangle for the line's owner |
+| Magpie | World 4 boss | One of your lines becomes the opponent's | One of your lines | Can't close the opponent's triangle |
+| Pebble | World 5 boss | Put a pebble on a free path | A free path | Pebbles can't be moved |
+| Snooze | World 6 boss | Skip your turn | None | One per game |
+| Twin Spin | World 7 boss | The opponent draws two lines on their next turn | None | If the first one closes their triangle, they lose at once. No charms during that turn |
+
+Rules for every charm:
+
+- Using a charm replaces your line for that turn. Firefly is the only exception.
+- A charm can never close a triangle, for anyone. Targets that would do so are greyed out.
+- The player brings 1 charm into a level in Worlds 1 to 4, and 2 from World 5 on.
+- The computer announces every charm one full turn ahead, with a note and a mark on the target.
+- A charm with nothing to target is greyed out and says why.
+- Pebble and Twin Spin are not measured yet. G-05 measures them, and measures whether the player
+  can answer each announced boss trick at all. A trick with no answer is changed.
+
+## Worlds
+
+Worlds are chapters of one notebook, as in Pinfold (decision 0028 there): a world brings its
+levels, its new idea, its boss, its map page and its music. It never changes the board's look.
+
+Launch has 4 worlds of 15 levels, 60 levels in all. Worlds 5 to 8 come after launch, one every 1
+to 2 months.
+
+| World | Points | New idea | Computer k | Boss and trick | Charm won |
+| --- | --- | --- | --- | --- | --- |
+| 1 Mossy Meadow | 4 → 5 → 6 | The rule itself; danger warning on | 0–20% | Thistle, a hedgehog: erases one of its own lines each round | Snip |
+| 2 Foggy Fen | 6 | Hidden lines | 20–35% | Bog Wisp: hides 3 lines in fog, one more each round | Firefly |
+| 3 Mushroom Hollow | 6 | Lines that move | 30–45% | The Gnome Gang: moves one of your lines every 4th turn, every 3rd in round 3 | Gnome |
+| 4 Windy Willows | 6 | Lines that change owner | 40–55% | Magpie: hands you two of its own lines per round, three in round 3 | Magpie |
+| 5 Stony Brook (after launch) | 6 | Blocked paths; boards that start half drawn | 45–60% | Mossback, a troll: drops pebbles | Pebble |
+| 6 Moonlit Glade (after launch) | 7 | Bigger board; the player starts more often | 55–70% | Sleepy Owl: skips its turn at the worst moment for you | Snooze |
+| 7 Twin Oaks (after launch) | 6–7 | Double turns | 65–85% | Twin Squirrels: make you draw two lines | Twin Spin |
+| 8 The Heartwood (after launch) | 5 → 6 → 7 | Everything; danger warning off | 80–100% | The Sixth Stone: plays perfectly, one round on each board size | — |
+
+Inside a world, difficulty rises in waves: levels 1–3 teach the new idea, 4–7 practise it, 8 is
+a mini-boss (one round, the trick at its weakest), 9–13 mix it with older ideas, 14 is a
+breather, and 15 is the boss (best of 3 rounds, the trick stronger each round). Losing a boss
+fight offers a retry with one free Firefly. Level files follow the core's level format; Sim's
+fields are in [Level fields](#level-fields).
+
+A 5-point board can end in a draw, so World 1's 5-point levels count a draw as a pass only where
+the level says so (the tutorial's lesson 3 celebrates it).
+
+### Stars
+
+Stars use the core's rules. Sim's default: 1 star for a win, 2 for a win without a charm, 3 for a
+win with the danger warning off. G-06 checks that every level can earn 3 stars.
+
+## The daily puzzle
+
+One "win in 2" puzzle a day, the same for everyone. The side to move has exactly one winning line,
+at least 3 safe lines, and wins within 2 of its own moves whatever the opponent does.
+
+The 6-point board gives only **167** different puzzles of this kind once the points are relabelled
+(counted during the review). A relabelled copy looks different on screen but plays the same, and
+regular players would start to recognise them in about 5 months. So:
+
+- Puzzles come from a list made in the CLI and shipped with the app, not searched on the phone.
+- The list mixes 5-, 6- and 7-point puzzles, plus puzzles with pebbles and with a charm in hand.
+- The core's day clock decides what "today" is, so the puzzle changes at the same moment as
+  Pinfold's.
+- The puzzle for a date never changes after release. A test pins the first 30 days.
+
+## The first five minutes
+
+Players learn by playing, in four lessons of about 30 seconds, with no rule screens. The core's
+tutorial runs them as guided steps.
+
+1. **Draw a line.** Four points, no opponent. Drag from one point to another.
+2. **Don't close red.** Four points, two red lines already drawn. Touching the third line turns
+   it into a danger line, and a note explains in one sentence.
+3. **Five points: survive.** A game against the beginner computer on five points. Careful play
+   ends in a draw, and the draw is celebrated.
+4. **The sixth stone.** A sixth point appears. The note: "Now someone always closes a triangle."
+   The first real game.
+5. **The first Snip.** Around level 3, the first time the player has no safe line, the game
+   pauses, a free Snip appears and the note points at it.
+
+Done when (for the tutorial task): a new player reaches their first real game within 3 minutes
+without help.
+
+## Look
+
+Six Stones launches with its own look, not Pinfold's Notebook theme: its own paper, its own two
+inks for the two sides, its own pale inks for shading, and its own fonts. Decision X-06 settles
+them in D-01. A starting idea to test: moss green and ember red on warm kraft paper. More board
+themes can come after launch as Shop cosmetics; which ones is decided then.
+
+**Settle X-06 before any picture is generated.** The prompts in
+[`design/illustrations.md`](design/illustrations.md) name Pinfold's four Notebook inks. The core's
+picture script can recolour sheets afterwards, but the pictures should be checked in their final
+colours. Once X-06 is settled, the hex codes in every prompt change to Six Stones' inks.
+
+- **The player and the computer each have one ink**, from X-06. Two players on one phone use the
+  same two inks.
+- **The board frame:** the round board in the middle, the boss or the gnome facing the player
+  across it, like a duel.
+- **Points** are small ink circles, each with its own rune mark drawn in code (a later piece style
+  can change them).
+- **Lines** are spun out like thread from point to point, with a slight sag that settles. Not
+  faded in.
+- **A danger line** is dashed in the player's ink and pulses three beats, then stops (core motion
+  rule: nothing moves for more than 5 seconds).
+- **A closed triangle** cracks, then is scribbled over in its owner's ink and its area hatched,
+  like a crossed-out sum.
+- **A fogged line** is a grey pencil line.
+- **A pebble** is a small inked pebble doodle sitting on the path.
+- **Characters live around the board, never on it:** the boss or the gnome across the board, the
+  doodles on the map page.
+
+A painted "Gnome Grove" theme is a possible later cosmetic, not a launch item.
+
+## Pictures
+
+All pictures follow the core's illustration rules and pipeline: pen on paper, four inks only,
+transparent background, no letters. ChatGPT image generation makes the sheets. The core's picture
+script cuts them, sets the inks, makes the dark and theme versions, and writes the asset register
+rows. Prompts never name artists, studios, games or brands.
+
+Launch needs 15 sheets: the gnome's moods and strengths, the 7 charms, and for each of the 4 launch
+worlds a boss sheet and two map sheets. Mini-bosses reuse their world's boss, and the rune marks
+are drawn in code. The full list and the reasons are in [`design/worlds.md`](design/worlds.md); the
+prompts and file names are in [`design/illustrations.md`](design/illustrations.md).
+
+## Sounds and music
+
+Sim follows the core's sound rules: the game works on mute, few sounds in a level, sound starts
+with its vibration, notes made in code use only D, E, G and A.
+
+Launch needs 6 music tracks from Suno (map, one per launch world, boss), one optional tense boss
+track, and 4 source sounds from Suno Sounds or a phone: a pen line, a scribble, a scissors snip
+and a wing flap. Three charm sounds are made in code; danger, low safe lines, the boss's
+announcement and every result sound come from the core. Prompts, settings and file names are in
+[`design/sound.md`](design/sound.md).
+
+No adaptive music layers at launch. The boss track can crossfade to its tense version when the
+player has 2 safe lines or fewer, using the core's music fades.
+
+## Audience, money and store
+
+- **Audience:** casual adults and teens, as for Pinfold. The design doc's "10 and up, families"
+  would bring in Google Play's Families policy (target-age declaration, limits on ads). Decision
+  X-02 confirms adults, or takes on the Families work.
+- **Money:** the core's model: cosmetics for sale and to earn, optional rewarded ads, nothing for
+  sale that helps you win, charms never sold.
+- **Store:** the core's pipeline: privacy policy, Data safety, screenshots drawn from the app's
+  own screenshots. A personal Play account must run a closed test with 12 testers for 14 days. It
+  may apply to every new app, not only the first: a release task checks this early, before the
+  launch date is planned.
+- **Brand:** Six Stones is released under the series' studio brand, decided for the whole series
+  in the series repository.
+
+## How we work
+
+Pinfold's working rules hold from the first task: one issue per session and per pull request, CI
+green before merge, the asset register, decision records, the engine free of Android code, status
+only in GitHub Issues. F-01 copies Pinfold's `CLAUDE.md` into this repository, cut down to what an
+engine-only project needs. In the series repository the series' `CLAUDE.md` takes over. Task IDs
+use Pinfold's letters (F foundation, P POC, B brand, D design, G game, A app, V visuals and sound,
+C money, Q quality, R release, X open decisions).
+
+## Gates
+
+- **POC "go" (P-03).** A plain Sim game on the core, with no campaign and no pictures, played by 5
+  to 10 people. Campaign work waits for "go".
+- **Design gate (D-04).** The owner approves the board, the faces and the map pages on the canvas.
+  Visual work waits for it.
+
+The POC answers four questions. Each one needs a pass mark set in P-01, before anyone plays.
+
+1. Do people come back for another game?
+2. After a loss, can they say why they lost?
+3. Is the 6-point board deep enough, or do players want 7 points sooner?
+4. Does the danger warning help or spoil the game?
+
+## First tasks
+
+Open these as issues with Pinfold's task template, in this order. Later tasks follow from the
+POC.
+
+**Now, in this repository** (no core needed):
+
+| ID | Task | Done when |
+| --- | --- | --- |
+| F-01 | Start the Kotlin project: `engine` (pure Kotlin/JVM, stdlib only) and `cli` modules shaped like Pinfold's, Gradle version catalog, CI running the tests, a cut-down `CLAUDE.md`, issue and PR templates | CI is green on an empty engine with one test |
+| G-01 | Sim rules in the engine: 4–7 points, line index, triangle tables, game state as two bit masks per side, draws, pebbles, fog | Tests cover every rule in [Rules](#rules), and a full 6-point board always holds a triangle |
+| G-02 | The solver and the precomputed 6-point table | Tests prove 5 points is a draw and 6 points a second-player win, and the counts in [Measured facts](#measured-facts) match. The table's file size and load time are known |
+| G-03 | The computer: the k dial, early mistakes, think time; a CLI game against it | The CLI reproduces the dial table within 3 percentage points, and a person can play a game in the terminal |
+| G-04 | 7-point feasibility | A decision record with timings: full solve, or heuristic plus offline checks |
+| X-01 | Decision: the game's name | A record with a name nobody else owns for a game |
+| X-02 | Decision: audience (adults, or families with the Families policy) | A record |
+| X-06 | Decision: Six Stones' look: paper, the two inks, the pale inks, fonts, the board frame | A record with the hex codes, and the prompts in `design/illustrations.md` updated to them |
+| P-01 | POC charter: the four questions above and their pass marks | The owner approves the charter |
+
+**After G-30, in the series repository:**
+
+| ID | Task | Done when |
+| --- | --- | --- |
+| F-02 | Check the core/Sim table on this page against the G-30 write-up | The table matches the core, and every gap is an issue for `core/` |
+| F-03 | Move this repository into `games/sixstones/`: engine, CLI, docs, decisions; then archive this repository | The series CI runs Six Stones' tests green, and this repository is archived |
+| A-01 | The board view: points, lines, drag and two-tap input, danger line, closed triangle, in Six Stones' look | Screenshot tests of each board state, light and dark |
+| P-02 | POC build: free play on 5, 6 and 7 points, the k dial, two players on one phone, Snip, the turning-point replay | A tester can install it and play every mode |
+| P-03 | POC test and decision | A decision record: go, change and test again, or stop |
+
+After "go": G-05 (measure Pebble, Twin Spin and the boss tricks' counterplay), G-06 (the level
+checker and difficulty bench for Sim), G-07 (the daily puzzle list), D-01 (board, pieces and the
+look of X-06 on the canvas), D-03 (Sim's motion moments, the signature moments first), D-04 (design
+gate), then the worlds one by one. The picture and sound prompts are already written
+([`design/illustrations.md`](design/illustrations.md), [`design/sound.md`](design/sound.md)).
+
+## Level fields
+
+A Sim level adds these fields to the core's level format. Field names may change; every field
+must exist in some form.
+
+| Field | Meaning |
+| --- | --- |
+| `points` | 4, 5, 6 or 7 |
+| `firstPlayer` | `player`, `computer` or `alternate` (by round) |
+| `start` | Lines already drawn when the level begins: the player's, the computer's, the pebbles', as point pairs |
+| `fogged` | Computer lines whose owner the player can't see |
+| `computer.bestMoveShare`, `computer.earlyBestMoveShare` | The k dial, for the whole game and its first third |
+| `computer.charms` | Charms the computer may use, and when its boss script allows |
+| `player.charmSlots`, `player.giftedCharms` | How many charms the player brings, and any the level hands over |
+| `dangerWarning` | On, off, or the player's setting |
+| `drawCountsAsPass` | Only for 4- and 5-point levels |
+| `targets.weakPass` | The share of games the weak stand-in must pass, which the bench checks in CI |
+
+## Open decisions
+
+Build with the default until each is settled.
+
+| ID | Decision | Default |
+| --- | --- | --- |
+| X-01 | Name | Six Stones, working title |
+| X-02 | Audience | Casual adults and teens |
+| X-03 | 7 points earlier than World 6? | Answered by the POC |
+| X-04 | Turn timer (the design doc's World 7) | Dropped. If it comes back, Settings can switch it off |
+| X-05 | A second language | English only, all text in resources |
+| X-06 | Six Stones' look: paper, inks, fonts, board frame | Its own look; to test first: moss green and ember red on warm kraft paper. Settled before any picture is generated |
+
+Decisions for the whole series (the studio brand, separate apps, what is shared and what each game
+owns) are recorded in the series repository, not here.
+
+## Appendix: the reference solver
+
+The solver behind every measured number on this page. Port it to Kotlin in G-02 and keep its
+results as tests.
+
+```python
+import itertools, sys
+from functools import lru_cache
+
+def build(n):
+    edges = list(itertools.combinations(range(n), 2))
+    idx = {e: i for i, e in enumerate(edges)}
+    tri = []  # for each edge: pairs of edges that close a triangle with it
+    for (a, b) in edges:
+        tri.append([(idx[tuple(sorted((a, c)))], idx[tuple(sorted((b, c)))])
+                    for c in range(n) if c not in (a, b)])
+    return edges, tri
+
+def solve(n):
+    edges, tri = build(n)
+    E = len(edges)
+    sys.setrecursionlimit(10000)
+
+    @lru_cache(maxsize=None)
+    def win(state, p):
+        """True = side p (1 or 2) to move wins, False = loses, None = draw.
+        state is base-3: digit i = owner of edge i (0 empty)."""
+        owners, s = [], state
+        for _ in range(E):
+            owners.append(s % 3); s //= 3
+        empties = [i for i in range(E) if owners[i] == 0]
+        if not empties:
+            return None  # only possible on 4 or 5 points
+        safe = [i for i in empties
+                if not any(owners[a] == p and owners[b] == p for a, b in tri[i])]
+        if not safe:
+            return False  # every move closes a triangle
+        any_draw = False
+        for i in safe:
+            r = win(state + p * 3 ** i, 3 - p)
+            if r is False:
+                return True
+            if r is None:
+                any_draw = True
+        return None if any_draw else False
+
+    return win(0, 1)
+
+# solve(5) -> None (draw); solve(6) -> False (the first player loses)
+```
+
+**How the charm numbers were measured.** Take every position reachable when neither player
+closes a triangle on purpose. Keep positions in the middle of the game (each side has at least 2
+lines) where the side to move loses with perfect play. For each charm, try every legal use
+instead of a move, and count the positions where at least one use turns the result into a win.
+Repeat with the charm as a free extra action, to see how often it throws away a won position.
+
+**How the dial was measured.** 4,000 games per setting between a careful beginner (never closes a
+triangle if a safe line exists, otherwise random) and a computer that plays a solver-best move
+with probability k and a random safe line otherwise.
+
+**How the daily puzzles were counted.** Every reachable 6-point position where each side has at
+least 2 lines, the side to move has at least 3 safe lines and exactly one winning line, and it
+wins within 2 of its own moves whatever the reply. 114,840 positions pass. Folded over the 720
+relabellings of the points, they are 167 different puzzles.
