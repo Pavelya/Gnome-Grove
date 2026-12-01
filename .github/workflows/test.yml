@@ -1,0 +1,59 @@
+name: test
+
+# Pushes to main, and pull requests. A push to a PR branch is tested once, by its pull_request run.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  commit-identity:
+    # Every commit becomes public with the repository, so its author and committer must be GitHub
+    # noreply addresses, never a personal email. Checks the commits of the pull request, or the
+    # commits a push added to main (a squash merge takes the merger's GitHub email setting).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Commit emails are noreply addresses
+        env:
+          RANGE: ${{ github.event_name == 'pull_request' && format('origin/{0}..{1}', github.base_ref, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.sha) }}
+        run: |
+          commits=$(git log --format='%h %ae %ce' "$RANGE")
+          status=0
+          while read -r sha author committer; do
+            [ -n "$sha" ] || continue
+            for email in "$author" "$committer"; do
+              case "$email" in
+                *@users.noreply.github.com|noreply@github.com) ;;
+                *) echo "::error::Commit $sha uses $email. Use your GitHub noreply address (see CLAUDE.md, Commits)."; status=1 ;;
+              esac
+            done
+          done <<< "$commits"
+          exit $status
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Engine and CLI tests, CLI build
+        run: ./gradlew --continue :engine:test :cli:test :cli:installDist
+      - name: The CLI runs
+        run: cli/build/install/cli/bin/cli version
+      - name: Reports, when something failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            engine/build/reports/
+            cli/build/reports/

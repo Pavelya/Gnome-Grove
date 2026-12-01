@@ -1,0 +1,15 @@
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+.kotlin/
+*.hprof
+.DS_Store
+.claude/settings.local.json
+# Signing keys and secrets never enter the repository.
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+.env
