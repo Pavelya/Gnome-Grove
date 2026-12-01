@@ -14,7 +14,7 @@ from the app's own log, so nothing depends on a call or an outside form.
 
 ## What we already know (from the solver only)
 
-- On 6 points the second player wins with perfect play. A draw is impossible.
+- On 6 points without pebbles, the second player wins with perfect play. A draw is impossible.
 - Two careful random players draw 12.6 lines in a 6-point game on average, so a game takes one
   to two minutes.
 - A careful beginner wins about half the time against the computer at k = 0, and about 1 in 10

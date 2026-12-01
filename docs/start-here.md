@@ -129,7 +129,7 @@ split. Task F-02 checks it against the real G-30 write-up and corrects this tabl
 | Area | From the core (reuse as it is) | Sim adds in `games/sixthstone/` |
 | --- | --- | --- |
 | Game look | A look object the whole game reads: palette, paper, fonts, board frame, how the opponent is shown (asked of G-30) | Sixth Stone's look (X-06) |
-| Rules | Turns, game state, game record, notation, undo, game log | Points on a polygon, lines between them, triangle check, pebbles, fog, draws on 4 and 5 points |
+| Rules | Turns, game state, game record, notation, undo, game log | Points on a polygon, lines between them, triangle check, pebbles, fog, draws (4 and 5 points, or with pebbles) |
 | Computer opponent | Background thinking with a time limit, strength steps, varied moves | The exact solver, the best-move-share dial, charm use |
 | Campaign | Worlds, levels as data, missions, stars, boosters, bosses, chests, puzzle checker, difficulty bench | Sim's level format, the 7 charms as boosters, boss tricks, Sim missions |
 | Daily puzzle | Generator frame, day clock, streak, sharing | The puzzle search, a curated list of puzzles |
@@ -155,8 +155,8 @@ These are the rules of Sim, settled where the design doc left gaps.
 | --- | --- | --- | --- |
 | 4 | 6 | Yes | Tutorial lessons 1 and 2 |
 | 5 | 10 | Yes; perfect play draws | Tutorial lesson 3, World 1, boss rounds |
-| 6 | 15 | No | The standard board |
-| 7 | 21 | No | Later worlds, free play |
+| 6 | 15 | Only with pebbles | The standard board |
+| 7 | 21 | Only with pebbles | Later worlds, free play |
 
 - Points sit on a regular polygon, numbered clockwise from the top, starting at 0.
 - Every pair of points has one possible line. A line is the pair (a, b) with a < b. Its index is
@@ -170,8 +170,11 @@ These are the rules of Sim, settled where the design doc left gaps.
 - You lose the moment a line you draw closes a triangle of your own colour.
 - A player with no safe line left must still draw one, and lose, unless they hold a charm they can
   use.
-- On 6 or more points a draw is impossible. On 4 and 5 points, if every line is drawn and nobody
-  has closed a triangle, the game is a draw.
+- If every free line is drawn and nobody has closed a triangle, the game is a draw. This can
+  happen on 4 and 5 points, and on 6 and 7 points once pebbles are on the board. Without pebbles,
+  a game on 6 or more points always ends with a closed triangle.
+- A draw counts the same on every board: the level's `drawCountsAsPass` decides whether it
+  passes, and in a best of 3 the round is replayed.
 - On 6 points the second player wins with perfect play. So each level sets who starts.
   Two players on one phone swap the starter every game and play best of 3.
 
@@ -179,7 +182,8 @@ These are the rules of Sim, settled where the design doc left gaps.
 
 | Question | Rule |
 | --- | --- |
-| What does a draw count as in a best of 3? | The round is replayed. A boss fight on 5 points can't end in a draw |
+| What does a draw count as in a best of 3? | The round is replayed. A boss fight can't end in a draw |
+| What does a draw with pebbles count as? | The same as a draw on 5 points. A tie-break by lines owned can't work: once every line is drawn, each side's count depends only on who started and how many pebbles there are |
 | Can the player see their own fogged lines? | Yes. Fog hides only the opponent's lines: the player sees a grey pencil line with no owner |
 | Does the danger warning see through fog? | No. It warns only about triangles the player can see. Otherwise it would give the fog away |
 | Is a charm used up? | Yes. A used charm never comes back, as for Pinfold's boosters. Stars, chests and boss wins give new ones |
@@ -189,7 +193,8 @@ These are the rules of Sim, settled where the design doc left gaps.
 ### Special lines
 
 - **Pebble:** a free line blocked by a pebble. It belongs to nobody, can't be drawn or moved, and
-  never counts toward a triangle.
+  never counts toward a triangle. Pebbles can make a draw possible on 6 and 7 points
+  ([Pebbles and draws](#pebbles-and-draws)).
 - **Fogged line:** a drawn opponent's line whose owner is hidden from the player until the round
   ends. The rules don't change.
 
@@ -327,6 +332,38 @@ fields are in [Level fields](#level-fields).
 
 A 5-point board can end in a draw, so World 1's 5-point levels count a draw as a pass only where
 the level says so (the tutorial's lesson 3 celebrates it).
+
+### Pebbles and draws
+
+A pebble takes a line out of play, so a 6- or 7-point board with pebbles can fill up with no
+one-colour triangle. Such a draw counts like any other ([A turn](#a-turn)). Levels keep these
+draws rare by where they put pebbles.
+
+On 6 points, from the solver and 20,000 games per layout between two careful random players:
+
+| Pebbles at the start | Perfect play | Draws in random play |
+| --- | --- | --- |
+| None | Second player wins | 0% |
+| 1 | Second player wins | 2% |
+| 2 sharing a point | Second player wins | 4% |
+| 2 not touching | Second player wins | 16% |
+| 3 at one point | Draw | 9% |
+| 3 in a path | Draw | 26% |
+| 3 in a triangle | Draw | 23% |
+| 3 not touching | Draw | 61% |
+
+On 7 points, a draw is possible only when no single point touches every pebble. Pebbles that all
+meet at one point leave six points with every line between them free, and six such points always
+hold a one-colour triangle.
+
+- A 6-point level uses one or two pebbles. Two pebbles share a point unless the level wants
+  draws.
+- Three or more pebbles only in a level built for a draw: perfect play then draws.
+- A 7-point level that must not draw puts all its pebbles around one point.
+- The Pebble charm needs no rule of its own. When it can't save a lost game, it sometimes turns
+  it into a draw.
+- The level checker (G-06) reports each level's draw rate, so a layout that draws too often is
+  caught before release.
 
 ### Stars
 
@@ -513,7 +550,7 @@ must exist in some form.
 | `computer.charms` | Charms the computer may use, and when its boss script allows |
 | `player.charmSlots`, `player.giftedCharms` | How many charms the player brings, and any the level hands over |
 | `dangerWarning` | On, off, or the player's setting |
-| `drawCountsAsPass` | Only for 4- and 5-point levels |
+| `drawCountsAsPass` | Only for levels that can end in a draw: 4 and 5 points, or any board with pebbles |
 | `targets.weakPass` | The share of games the weak stand-in must pass, which the bench checks in CI |
 
 ## Open decisions
