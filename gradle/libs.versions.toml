@@ -1,0 +1,6 @@
+# Every tool and library version in one place. Kotlin matches Pinfold's.
+[versions]
+kotlin = "2.4.21"
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
