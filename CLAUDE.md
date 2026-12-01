@@ -1,20 +1,19 @@
-# Six Stones
+# Sixth Stone
 
-Six Stones is a future Android game built on the paper-and-pencil game *Sim*: two players take
+Sixth Stone is a future Android game built on the paper-and-pencil game *Sim*: two players take
 turns drawing lines between six points, and whoever closes a triangle in their own colour loses.
 This repository holds its rules, solver and computer opponent as plain Kotlin, and a terminal
 version. There is no Android app here: the app is built later on the series' shared core, and this
 repository's code moves there (F-03).
 
 **The plan is [`docs/start-here.md`](docs/start-here.md).** Read it before planning anything.
-"Six Stones" is a working title (X-01).
 
 ## Layout
 
 | Path | What it is |
 |------|------------|
-| `engine/` | Pure Kotlin/JVM library, package `sixstones.engine`: rules, solver, computer opponent. The Kotlin standard library only, no Android code. |
-| `cli/` | Terminal game and tools, package `sixstones.cli`. Built on `engine`. |
+| `engine/` | Pure Kotlin/JVM library, package `sixthstone.engine`: rules, solver, computer opponent. The Kotlin standard library only, no Android code. |
+| `cli/` | Terminal game and tools, package `sixthstone.cli`. Built on `engine`. |
 | `gradle/libs.versions.toml` | Every dependency version. Dependabot updates it; don't bump versions by hand unless the task asks for it. |
 | `docs/start-here.md` | The plan: the game, its rules, the solver, charms, worlds, first tasks, open decisions. Task cards are issues. |
 | `docs/design/` | Design pages: worlds, picture prompts (`illustrations.md`), sound prompts (`sound.md`). |

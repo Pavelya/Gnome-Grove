@@ -1,4 +1,4 @@
-rootProject.name = "sixstones"
+rootProject.name = "sixthstone"
 
 pluginManagement {
     repositories {

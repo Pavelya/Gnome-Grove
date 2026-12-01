@@ -9,7 +9,7 @@ dependencies {
 }
 
 application {
-    mainClass.set("sixstones.cli.MainKt")
+    mainClass.set("sixthstone.cli.MainKt")
 }
 
 // The CLI reads its version from a generated resource, so the number lives only in
@@ -20,7 +20,7 @@ val versionResource = tasks.register("versionResource") {
     inputs.property("version", text)
     outputs.dir(out)
     doLast {
-        out.get().file("sixstones/cli/version.txt").asFile.apply {
+        out.get().file("sixthstone/cli/version.txt").asFile.apply {
             parentFile.mkdirs()
             writeText(text)
         }
@@ -29,5 +29,5 @@ val versionResource = tasks.register("versionResource") {
 sourceSets.main { resources.srcDir(versionResource) }
 
 tasks.test {
-    systemProperty("sixstones.version", project.version.toString())
+    systemProperty("sixthstone.version", project.version.toString())
 }

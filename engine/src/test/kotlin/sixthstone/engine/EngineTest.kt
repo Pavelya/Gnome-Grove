@@ -1,4 +1,4 @@
-package sixstones.engine
+package sixthstone.engine
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

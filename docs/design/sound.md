@@ -1,6 +1,6 @@
 # Sound
 
-Every sound in Six Stones at launch, with where it comes from and, for anything made with Suno,
+Every sound in Sixth Stone at launch, with where it comes from and, for anything made with Suno,
 the exact prompt and the name to save it under. There are 6 music tracks (plus 1 optional), 4
 source sounds that become Sim's board sounds, Sim's sounds made in code, and the core's sounds
 that Sim reuses. Which world needs what is on [`worlds.md`](worlds.md). The sounds of Worlds 5 to
@@ -137,43 +137,43 @@ Every track is instrumental, with no voice of any kind. Three things make sure o
 
 Make `music_map` first. Then listen to each world track next to it, so they sound like one game.
 
-**`music_map.wav`**, title `Six Stones Map`
+**`music_map.wav`**, title `Sixth Stone Map`
 
 ```
 Instrumental only, no vocals, no lyrics. Warm, inviting instrumental for a cozy fantasy puzzle game's home screen. Celesta melody, plucked harp, pizzicato strings, soft wooden flute, light hand percussion and a gentle frame drum, warm upright bass. An enchanted forest at dusk, lanterns being lit, a little magical and a little mischievous. 88 BPM, G major, steady groove throughout, a simple memorable melody that repeats, gentle and uncluttered, no build-up, no ending.
 ```
 
-**`music_meadow.wav`**, title `Six Stones Mossy Meadow`
+**`music_meadow.wav`**, title `Sixth Stone Mossy Meadow`
 
 ```
 Instrumental only, no vocals, no lyrics. Calm, sunny instrumental for thinking. Light wooden flute melody, plucked harp arpeggios, soft pizzicato strings, a little glockenspiel, quiet shaker, warm upright bass. A bright open meadow at the edge of a forest, clover and daisies, relaxed and welcoming, calm enough to concentrate. 82 BPM, D major, steady and even, sparse arrangement with lots of space, same energy from start to end, no ending.
 ```
 
-**`music_fen.wav`**, title `Six Stones Foggy Fen`
+**`music_fen.wav`**, title `Sixth Stone Foggy Fen`
 
 ```
 Instrumental only, no vocals, no lyrics. Misty, spacious instrumental. Breathy low flute melody over a soft sustained drone, slow plucked harp, quiet bowed strings, soft chimes, a very light hand drum heartbeat. A quiet marsh at dusk with fog drifting over still water, a little mysterious but gentle, never scary or dark. 68 BPM, E dorian, slow and even, lots of space between phrases, same energy from start to end, no ending.
 ```
 
-**`music_hollow.wav`**, title `Six Stones Mushroom Hollow`
+**`music_hollow.wav`**, title `Sixth Stone Mushroom Hollow`
 
 ```
 Instrumental only, no vocals, no lyrics. Bouncy, cheeky instrumental. Staccato bassoon melody, playful pizzicato strings, plucked harp, woodblock and light tambourine, soft tuba bass notes. Gnomes sneaking between toadstools in a mossy hollow, mischievous and playful, light on its feet, calm enough to think. 96 BPM, C major, tight steady groove throughout, short repeating phrases, no build-up, no ending.
 ```
 
-**`music_willows.wav`**, title `Six Stones Windy Willows`
+**`music_willows.wav`**, title `Sixth Stone Windy Willows`
 
 ```
 Instrumental only, no vocals, no lyrics. Airy, breezy instrumental in a gentle 3/4 sway. Soft string ensemble, high flute melody, wind chimes, plucked harp, light brushed hand percussion, warm cello. Willow branches swaying by a river on a windy day, leaves flying, light and a little restless but calm. 84 BPM, D mixolydian, rolling waltz rhythm throughout, simple repeating phrases, no build-up, no ending.
 ```
 
-**`music_boss.wav`**, title `Six Stones Boss`
+**`music_boss.wav`**, title `Sixth Stone Boss`
 
 ```
 Instrumental only, no vocals, no lyrics. Playful, mischievous tension for a friendly boss duel in a cozy fantasy puzzle game. Low pizzicato strings, staccato bassoon, plucked harp ostinato, short fiddle stabs, ticking woodblock, soft frame drum hits. A forest trickster daring you to make a mistake, focused and a bit urgent but never scary or loud. 104 BPM, D minor, tight steady groove throughout, short repeating phrases, no ending.
 ```
 
-**`music_boss_tense.wav`** (optional), title `Six Stones Boss Tense`
+**`music_boss_tense.wav`** (optional), title `Sixth Stone Boss Tense`
 
 Made with **Cover** on our kept `music_boss`, so the melody, key and speed stay the same. If Cover
 isn't offered, generate it fresh with the same prompt and keep the version closest in feel.
@@ -265,7 +265,7 @@ Every file is named in the tables above. Never rename one. The files are made ou
 repository, in one folder that you back up and keep:
 
 ```
-~/Six Stones audio/
+~/Sixth Stone audio/
   audio_log.txt
   music/      music_*.wav, full length
   sounds/     fx_*.wav (Suno Sounds) or fx_*.m4a (phone)
@@ -275,7 +275,7 @@ repository, in one folder that you back up and keep:
 This folder is the master copy. Only the finished, compressed files enter the repository: Claude
 cuts the loops, trims the effects, matches loudness, converts them to the core's format and names
 them `music_*` and `sfx_*` as on this page. To bring them in, start a session with, for example,
-"Work on V-09, files in ~/Six Stones audio". Claude adds the files, their asset-register rows and
+"Work on V-09, files in ~/Sixth Stone audio". Claude adds the files, their asset-register rows and
 the licence copies, and opens the pull request. You listen and merge.
 
 ## Launch checklist

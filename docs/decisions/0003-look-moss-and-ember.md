@@ -4,7 +4,7 @@
 
 ## Context
 
-Six Stones needs its own look, so it never reads as Pinfold with a new board: its own paper, side
+Sixth Stone needs its own look, so it never reads as Pinfold with a new board: its own paper, side
 inks, pale inks, fonts and board frame. Task X-06 drafted three looks, each with a sample board
 drawn in code, a contrast check and a colour-blindness check
 ([`docs/design/looks.md`](../design/looks.md)):
