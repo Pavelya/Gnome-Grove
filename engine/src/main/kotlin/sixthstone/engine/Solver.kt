@@ -1,0 +1,220 @@
+package sixthstone.engine
+
+/** How a game ends with perfect play, for the side to move. */
+enum class Outcome {
+    WIN,
+    LOSS,
+    DRAW;
+
+    /** The same result seen by the other side. */
+    val flipped: Outcome get() = when (this) {
+        WIN -> LOSS
+        LOSS -> WIN
+        DRAW -> DRAW
+    }
+}
+
+/**
+ * A position's value with perfect play, for the side to move: its [outcome], and how many more
+ * lines are drawn before the game ends ([linesToEnd]), counting the last one. The winner ends the
+ * game as soon as it can, and the loser puts it off as long as it can, so the computer wins fast
+ * and loses slowly. A draw ends only when every free line is drawn, so its [linesToEnd] is the
+ * number of free lines.
+ */
+data class Value(val outcome: Outcome, val linesToEnd: Int) {
+    /** True if this is better for the side it belongs to than [other]. */
+    fun betterThan(other: Value): Boolean = rank > other.rank
+
+    // Wins sooner beat wins later, a draw beats any loss, and losses later beat losses sooner.
+    private val rank: Int get() = when (outcome) {
+        Outcome.WIN -> 100 - linesToEnd
+        Outcome.DRAW -> 0
+        Outcome.LOSS -> linesToEnd - 100
+    }
+
+    override fun toString(): String = "${outcome.name.lowercase()} in $linesToEnd"
+
+    internal fun encode(): Int = (outcome.ordinal shl 5) or linesToEnd
+
+    companion object {
+        private val all = Array(3 * 32) { Value(Outcome.entries[it shr 5], it and 31) }
+
+        internal fun decode(code: Int): Value = all[code]
+    }
+}
+
+/**
+ * The exact solver. It searches every position that perfect play could pass through, remembers
+ * each one's [Value], and answers from memory when it meets a position again. One solver can
+ * answer many questions about one board; its memory grows with each.
+ *
+ * The solver sees every line as it is: fog doesn't hide anything from it, and it ignores charms.
+ */
+class Solver(val board: Board) {
+    private val search = Search(board) { mine, theirs, pebbles ->
+        mine.toLong() or (theirs.toLong() shl 21) or (pebbles.toLong() shl 42)
+    }
+
+    /** How many different positions the solver has valued so far. */
+    val positionsSearched: Int get() = search.size
+
+    /** The value of [state] for the side to move. The game must not be over. */
+    fun value(state: GameState): Value {
+        requireBoard(state)
+        return value(state.mask(state.toMove), state.mask(state.toMove.opponent), state.pebbles)
+    }
+
+    /**
+     * The value for the side to move of the position where it owns the lines [mine], the other
+     * side owns [theirs], and [pebbles] block lines. Neither side may hold a triangle.
+     */
+    fun value(mine: Int, theirs: Int, pebbles: Int = 0): Value {
+        checkPosition(board, mine, theirs, pebbles)
+        return Value.decode(search.search(mine, theirs, pebbles))
+    }
+
+    /**
+     * Every free line of [state] and the value, for the side to move, of drawing it. A line that
+     * closes the mover's own triangle loses at once: a loss in 1.
+     */
+    fun lineValues(state: GameState): Map<Line, Value> {
+        requireBoard(state)
+        val mine = state.mask(state.toMove)
+        val theirs = state.mask(state.toMove.opponent)
+        return state.freeLines().associateWith { line ->
+            val i = board.index(line)
+            if (board.closes(i, mine)) {
+                Value(Outcome.LOSS, 1)
+            } else {
+                val after = Value.decode(search.search(theirs, mine or (1 shl i), state.pebbles))
+                Value(after.outcome.flipped, after.linesToEnd + 1)
+            }
+        }
+    }
+
+    /** The free lines of [state] that perfect play would draw: every line with the best value. */
+    fun bestLines(state: GameState): List<Line> {
+        val values = lineValues(state)
+        val best = values.values.reduce { a, b -> if (b.betterThan(a)) b else a }
+        return values.filterValues { it == best }.keys.toList()
+    }
+
+    private fun requireBoard(state: GameState) {
+        require(state.board == board) { "This solver is for $board, not ${state.board}" }
+        require(!state.isOver) { "The game is over: $state" }
+    }
+}
+
+/**
+ * The reference solver on start-here, as written: it knows only win, loss or draw, tries lines in
+ * index order and stops at the first one that wins. It searches far fewer positions than
+ * [Solver], and its counts are the ones start-here quotes as positions searched.
+ */
+class OutcomeSearch(val board: Board) {
+    private val memo = LongByteMap()
+
+    /** How many different positions the search has met so far. */
+    val positionsSearched: Int get() = memo.size
+
+    /** Who wins with perfect play from the empty board: the result for the first player. */
+    fun fromEmpty(): Outcome = outcome(0, 0)
+
+    /** The result for the side to move, as in [Solver.value]. */
+    fun outcome(mine: Int, theirs: Int, pebbles: Int = 0): Outcome {
+        checkPosition(board, mine, theirs, pebbles)
+        return Outcome.entries[search(mine, theirs, pebbles)]
+    }
+
+    private fun search(mine: Int, theirs: Int, pebbles: Int): Int {
+        val key = mine.toLong() or (theirs.toLong() shl 21) or (pebbles.toLong() shl 42)
+        val known = memo[key]
+        if (known >= 0) return known
+        val free = board.allLines and (mine or theirs or pebbles).inv()
+        var result = Outcome.LOSS.ordinal
+        if (free == 0) {
+            result = Outcome.DRAW.ordinal
+        } else {
+            var draw = false
+            var rest = free
+            while (rest != 0) {
+                val bit = rest and -rest
+                rest = rest xor bit
+                if (board.closes(bit.countTrailingZeroBits(), mine)) continue
+                val child = search(theirs, mine or bit, pebbles)
+                if (child == Outcome.LOSS.ordinal) {
+                    result = Outcome.WIN.ordinal
+                    break
+                }
+                if (child == Outcome.DRAW.ordinal) draw = true
+            }
+            if (result != Outcome.WIN.ordinal && draw) result = Outcome.DRAW.ordinal
+        }
+        memo[key] = result
+        return result
+    }
+}
+
+/**
+ * The search behind [Solver] and the 6-point table. [key] names a position in the memory; the
+ * table's key folds the relabellings of the points into one.
+ */
+internal class Search(val board: Board, private val key: (mine: Int, theirs: Int, pebbles: Int) -> Long) {
+    private val memo = LongByteMap()
+
+    val size: Int get() = memo.size
+
+    /** Calls [action] with every key in memory and its value's code ([Value.decode]). */
+    inline fun forEach(action: (key: Long, code: Int) -> Unit) = memoForIteration().forEach(action)
+
+    @PublishedApi internal fun memoForIteration(): LongByteMap = memo
+
+    /** The value's code ([Value.decode]) for the side to move. */
+    fun search(mine: Int, theirs: Int, pebbles: Int): Int {
+        val k = key(mine, theirs, pebbles)
+        val known = memo[k]
+        if (known >= 0) return known
+        val free = board.allLines and (mine or theirs or pebbles).inv()
+        val result = if (free == 0) {
+            Value(Outcome.DRAW, 0).encode()
+        } else {
+            var soonestWin = Int.MAX_VALUE
+            var latestLoss = 0
+            var draw = false
+            var safe = false
+            var rest = free
+            while (rest != 0) {
+                val bit = rest and -rest
+                rest = rest xor bit
+                if (board.closes(bit.countTrailingZeroBits(), mine)) continue
+                safe = true
+                val child = search(theirs, mine or bit, pebbles)
+                val lines = (child and 31) + 1
+                when (child shr 5) {
+                    Outcome.LOSS.ordinal -> if (lines < soonestWin) soonestWin = lines
+                    Outcome.DRAW.ordinal -> draw = true
+                    else -> if (lines > latestLoss) latestLoss = lines
+                }
+            }
+            when {
+                !safe -> Value(Outcome.LOSS, 1)
+                soonestWin != Int.MAX_VALUE -> Value(Outcome.WIN, soonestWin)
+                draw -> Value(Outcome.DRAW, free.countOneBits())
+                else -> Value(Outcome.LOSS, latestLoss)
+            }.encode()
+        }
+        memo[k] = result
+        return result
+    }
+}
+
+/** Checks that a position is on [board], with its lines in one place each and no triangle. */
+internal fun checkPosition(board: Board, mine: Int, theirs: Int, pebbles: Int) {
+    val all = board.allLines
+    require(mine and all.inv() == 0 && theirs and all.inv() == 0 && pebbles and all.inv() == 0) {
+        "A line is not on $board"
+    }
+    require(mine and theirs == 0 && (mine or theirs) and pebbles == 0) { "A line is in two places" }
+    require(board.triangleIn(mine) == null && board.triangleIn(theirs) == null) {
+        "A side holds a triangle: the game is over"
+    }
+}
