@@ -46,6 +46,14 @@ class PlayTest {
     }
 
     @Test
+    fun aPersonPlaysAWholeGameAgainstAComputerThatHoldsOut() {
+        val options = PlayOptions.parse(listOf("--first", "computer", "--k", "1", "--hold-out", "--seed", "15"), defaultSeed = 1)
+        val (text, state) = game(options, typist(6))
+        assertTrue(state.isOver, text)
+        assertContains(text, "Computer: best-move share 100%, holds out when losing. Seed 15.")
+    }
+
+    @Test
     fun aPersonPlaysAWholeGameOnSevenPoints() {
         val (text, state) = game(PlayOptions(points = 7, seed = 12), typist(7))
         assertTrue(state.isOver, text)
@@ -104,7 +112,12 @@ class PlayTest {
         assertEquals(PlayOptions(points = 5, personFirst = false, computer = ComputerSettings(0.75), seed = 9), options)
         assertEquals(ComputerSettings(0.5, 0.1), PlayOptions.parse(listOf("--early-k", "0.1"), defaultSeed = 1).computer)
         assertEquals(PlayOptions(seed = 3), PlayOptions.parse(emptyList(), defaultSeed = 3))
-        for (bad in listOf(listOf("--points"), listOf("--points", "8"), listOf("--first", "me"), listOf("--k", "2"), listOf("--speed", "1"))) {
+        assertEquals(
+            ComputerSettings(0.9, 0.9, holdsOut = true),
+            PlayOptions.parse(listOf("--k", "0.9", "--hold-out"), defaultSeed = 1).computer,
+        )
+        assertEquals(ComputerSettings(0.5, holdsOut = true), PlayOptions.parse(listOf("--hold-out"), defaultSeed = 1).computer)
+        for (bad in listOf(listOf("--points"), listOf("--hold-out", "--k"), listOf("--points", "8"), listOf("--first", "me"), listOf("--k", "2"), listOf("--speed", "1"))) {
             assertFailsWith<IllegalArgumentException>(bad.toString()) { PlayOptions.parse(bad, defaultSeed = 1) }
         }
     }

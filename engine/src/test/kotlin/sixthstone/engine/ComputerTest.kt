@@ -76,6 +76,61 @@ class ComputerTest {
     }
 
     @Test
+    fun holdingOutIsOffByDefault() {
+        assertEquals(false, ComputerSettings(0.5).holdsOut)
+        assertEquals(true, ComputerSettings(0.5, holdsOut = true).holdsOut)
+    }
+
+    /** Decision 0005: losing, a computer that holds out draws only lines that put the loss off as long as possible. */
+    @Test
+    fun holdingOutPutsTheLossOffAsLongAsPossible() {
+        val random = Random(11)
+        val holdsOut = ComputerSettings(1.0, holdsOut = true)
+        // Few losing positions on 5 points have a line that loses sooner, so it takes more of them.
+        for ((points, count) in listOf(5 to 1000, 6 to 200)) {
+            for (pebbles in listOf(false, true)) {
+                val solver = Solver(Board.of(points))
+                var losing = 0
+                var shorter = 0
+                while (losing < count) {
+                    val state = randomPosition(points, random, pebbles)
+                    val value = solver.value(state)
+                    if (value.outcome != Outcome.LOSS) continue
+                    losing++
+                    val lineValues = solver.lineValues(state)
+                    val safe = state.safeLines(state.toMove)
+                    val expected = safe.filter { lineValues.getValue(it) == value }.ifEmpty { state.freeLines() }
+                    if (expected.size < safe.size) shorter++
+                    // A new computer each time: one that kept every pebble layout's positions would fill the test's memory.
+                    val computer = Computer(holdsOut, random.nextLong())
+                    assertEquals(expected, computer.bestLines(state), "$state")
+                    val line = (computer.move(state) as Action.Draw).line
+                    assertEquals(value, lineValues.getValue(line), "$line in $state")
+                }
+                // Some of these positions have safe lines that lose sooner, so the test can fail.
+                assertTrue(shorter >= 10, "Only $shorter of $count losing positions on $points points (pebbles: $pebbles) had a sooner loss")
+            }
+        }
+    }
+
+    @Test
+    fun holdingOutChangesNothingWhenWinningOrDrawing() {
+        val random = Random(12)
+        val plain = Computer(perfect, 0)
+        val holdsOut = Computer(ComputerSettings(1.0, holdsOut = true), 0)
+        for (points in listOf(5, 6)) {
+            val solver = Solver(Board.of(points))
+            var checked = 0
+            while (checked < 200) {
+                val state = randomPosition(points, random, pebbles = checked % 2 == 0)
+                if (solver.value(state).outcome == Outcome.LOSS) continue
+                checked++
+                assertEquals(plain.bestLines(state), holdsOut.bestLines(state), "$state")
+            }
+        }
+    }
+
+    @Test
     fun aCarelessComputerClosesItsTriangleOnlyWhenItMust() {
         val random = Random(5)
         repeat(500) {

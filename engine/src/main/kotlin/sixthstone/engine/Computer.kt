@@ -10,10 +10,15 @@ import kotlin.random.Random
  *
  * Both are plain numbers from 0 to 1, as the level fields `computer.bestMoveShare` and
  * `computer.earlyBestMoveShare`.
+ *
+ * [holdsOut] is the level field `computer.holdsOut` (decision 0005): on for bosses and World 8.
+ * With it on, a best line in a losing position is one that puts the loss off as long as possible.
+ * With it off, any safe line is best there, as the dial table in docs/start-here.md was measured.
  */
 data class ComputerSettings(
     val bestMoveShare: Double,
     val earlyBestMoveShare: Double = bestMoveShare,
+    val holdsOut: Boolean = false,
 ) {
     init {
         require(bestMoveShare in 0.0..1.0) { "The best-move share is 0 to 1, not $bestMoveShare" }
@@ -63,9 +68,11 @@ class Computer(val settings: ComputerSettings, val seed: Long) {
      * any line wins, else a draw if any line draws, else any safe line. When no line is safe,
      * every free line is best.
      *
-     * Best lines care only about the result, not how soon the game ends. This is the rule the
-     * dial table in docs/start-here.md was measured with: a computer that also puts off a lost
-     * game as long as it can is much harder to beat once it is losing (docs/engine.md).
+     * Winning and drawing, best lines care only about the result, not how soon the game ends.
+     * Losing, every safe line is best, unless [ComputerSettings.holdsOut] is on: then only the
+     * safe lines that put the loss off longest are. The dial table in docs/start-here.md was
+     * measured with the switch off; with it on the computer is much harder to beat once it is
+     * losing (docs/engine.md).
      */
     fun bestLines(state: GameState): List<Line>? {
         val values = when {
@@ -75,7 +82,10 @@ class Computer(val settings: ComputerSettings, val seed: Long) {
         }
         val safe = values.filterKeys { !state.closesTriangle(state.toMove, it) }.ifEmpty { return values.keys.toList() }
         val best = safe.values.maxOf { rank(it.outcome) }
-        return safe.filterValues { rank(it.outcome) == best }.keys.toList()
+        val keeping = safe.filterValues { rank(it.outcome) == best }
+        if (best != rank(Outcome.LOSS) || !settings.holdsOut) return keeping.keys.toList()
+        val longest = keeping.values.maxOf { it.linesToEnd }
+        return keeping.filterValues { it.linesToEnd == longest }.keys.toList()
     }
 
     private fun rank(outcome: Outcome): Int = when (outcome) {

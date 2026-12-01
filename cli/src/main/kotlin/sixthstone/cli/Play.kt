@@ -32,10 +32,15 @@ data class PlayOptions(
         get() = GameSettings(points = points, first = if (personFirst) PERSON else COMPUTER, seed = seed)
 
     companion object {
-        /** Reads `--points 6 --first you --k 0.5 --early-k 0.25 --seed 42`, any of them, in any order. */
+        /**
+         * Reads `--points 6 --first you --k 0.5 --early-k 0.25 --seed 42 --hold-out`, any of them,
+         * in any order. `--hold-out` is the only one without a value.
+         */
         fun parse(args: List<String>, defaultSeed: Long): PlayOptions {
-            require(args.size % 2 == 0) { "Every option takes a value: ${args.joinToString(" ")}" }
-            val given = args.chunked(2).associate { (key, value) -> key to value }
+            val holdsOut = HOLD_OUT in args
+            val valued = args.filter { it != HOLD_OUT }
+            require(valued.size % 2 == 0) { "Every option but $HOLD_OUT takes a value: ${args.joinToString(" ")}" }
+            val given = valued.chunked(2).associate { (key, value) -> key to value }
             val known = setOf("--points", "--first", "--k", "--early-k", "--seed")
             given.keys.firstOrNull { it !in known }?.let { throw IllegalArgumentException("Unknown option $it") }
             fun number(key: String): Double? = given[key]?.let {
@@ -49,10 +54,12 @@ data class PlayOptions(
                     "computer" -> false
                     else -> throw IllegalArgumentException("--first takes 'you' or 'computer', not '${given["--first"]}'")
                 },
-                computer = ComputerSettings(k, number("--early-k") ?: k),
+                computer = ComputerSettings(k, number("--early-k") ?: k, holdsOut),
                 seed = given["--seed"]?.let { it.toLongOrNull() ?: throw IllegalArgumentException("--seed takes a whole number, not '$it'") } ?: defaultSeed,
             )
         }
+
+        private const val HOLD_OUT = "--hold-out"
     }
 }
 
@@ -71,6 +78,7 @@ fun play(options: PlayOptions, input: BufferedReader, out: Appendable, color: Bo
     out.appendLine(
         "Computer: best-move share ${percent(k.bestMoveShare)}" +
             (if (k.earlyBestMoveShare != k.bestMoveShare) ", ${percent(k.earlyBestMoveShare)} in the first third" else "") +
+            (if (k.holdsOut) ", holds out when losing" else "") +
             (if (options.points == 7) " (on 7 points it draws random safe lines for now)" else "") +
             ". Seed ${options.seed}.",
     )
