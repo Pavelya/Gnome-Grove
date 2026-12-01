@@ -5,8 +5,17 @@ import kotlin.system.exitProcess
 private const val USAGE = """Sixth Stone - terminal tools
 
   version         print the version
+  help            print this list
+  play [options]  play a game against the computer:
+                    --points 4..7            board size (default 6)
+                    --first you|computer     who draws first (default you)
+                    --k 0..1                 the computer's best-move share (default 0.5)
+                    --early-k 0..1           its share in the first third of the game (default: --k)
+                    --seed N                 the same seed and the same lines replay the same game
   solve <points>  solve the empty board of 4, 5 or 6 points: who wins, positions searched, time
-  table           measure the 6-point table: file size, load time, lookup time"""
+  table           measure the 6-point table: file size, load time, lookup time
+  bench dial      the careful beginner against the computer at each k, beside the table in
+                  docs/start-here.md"""
 
 /** The version from build.gradle.kts, or "dev" when the generated resource is missing. */
 fun version(): String =
@@ -16,8 +25,22 @@ fun main(args: Array<String>) {
     val points = args.getOrNull(1)?.toIntOrNull()
     when {
         args.isEmpty() || args[0] == "version" || args[0] == "--version" -> println("Sixth Stone ${version()}")
+        args[0] == "help" || args[0] == "--help" -> println(USAGE)
+        args[0] == "play" -> {
+            val options = try {
+                PlayOptions.parse(args.drop(1), defaultSeed = System.nanoTime() % 1_000_000)
+            } catch (e: IllegalArgumentException) {
+                System.err.println(e.message)
+                System.err.println()
+                System.err.println(USAGE)
+                exitProcess(1)
+            }
+            val color = System.console() != null && System.getenv("NO_COLOR") == null && System.getenv("TERM") != "dumb"
+            play(options, System.`in`.bufferedReader(), System.out, color)
+        }
         args[0] == "solve" && args.size == 2 && points in SOLVABLE_POINTS -> println(solve(points!!))
         args[0] == "table" && args.size == 1 -> println(measureTable())
+        args[0] == "bench" && args.size == 2 && args[1] == "dial" -> println(benchDial())
         else -> {
             System.err.println(USAGE)
             exitProcess(1)
