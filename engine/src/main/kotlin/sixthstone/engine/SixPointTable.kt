@@ -37,6 +37,26 @@ class SixPointTable private constructor(private val keys: IntArray, private val 
         return value(state.mask(state.toMove), state.mask(state.toMove.opponent))
     }
 
+    /**
+     * Every free line of [state] and the value, for the side to move, of drawing it, as
+     * [Solver.lineValues] gives them. The board has 6 points and no pebbles.
+     */
+    fun lineValues(state: GameState): Map<Line, Value> {
+        require(state.board == BOARD && state.pebbles == 0) { "The table holds 6 points without pebbles: $state" }
+        require(!state.isOver) { "The game is over: $state" }
+        val mine = state.mask(state.toMove)
+        val theirs = state.mask(state.toMove.opponent)
+        return state.freeLines().associateWith { line ->
+            val i = BOARD.index(line)
+            if (BOARD.closes(i, mine)) {
+                Value(Outcome.LOSS, 1)
+            } else {
+                val after = value(theirs, mine or (1 shl i))
+                Value(after.outcome.flipped, after.linesToEnd + 1)
+            }
+        }
+    }
+
     /** The value for the side to move, which owns [mine] while the other side owns [theirs]. */
     fun value(mine: Int, theirs: Int): Value {
         checkPosition(BOARD, mine, theirs, 0)

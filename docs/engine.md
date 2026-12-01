@@ -1,8 +1,8 @@
 # The engine
 
 The `engine` module holds Sixth Stone's rules, solver and computer opponent as plain Kotlin, package
-`sixthstone.engine`. This page explains the solver and the 6-point table. The rules are in
-[`start-here.md`](start-here.md#rules).
+`sixthstone.engine`. This page explains the solver, the 6-point table and the computer. The rules
+are in [`start-here.md`](start-here.md#rules).
 
 ## Positions as bit masks
 
@@ -108,9 +108,54 @@ On Android the file travels inside the engine's jar and loads the same way. If r
 resources turns out slow there, the app can ship the file as an asset and pass its stream to
 `SixPointTable.read`.
 
+## The computer
+
+`Computer(settings, seed)` plays one side. `move(state)` gives its action at once; the 400 to
+1,200 ms of "thinking" on screen is the app's job.
+
+**The dial.** `ComputerSettings(bestMoveShare, earlyBestMoveShare)` holds k as a plain number
+from 0 to 1, and a second k for the first third of the game, when mistakes cluster. The first third
+lasts while fewer than a third of the lines that were free at the start have been drawn: the first
+5 lines on an empty 6-point board. Each turn the computer draws a best line with probability k,
+and a random safe line otherwise. It closes its own triangle only when no safe line is left.
+
+**What a best line is.** A safe line that keeps the best result perfect play can reach: a win if
+any line wins, else a draw, else any safe line. Among best lines it picks one at random. It doesn't
+try to win fast or lose slowly. The dial table in [`start-here.md`](start-here.md#the-difficulty-dial)
+was measured this way. A computer that also holds out as long as it can once it is losing is much
+harder to beat: moving first against the careful beginner at k = 100%, it lets the beginner win
+1.7% of games instead of 11%.
+
+**Where values come from.** The 6-point table on 6 points without pebbles; the solver on 4 and 5
+points and with pebbles. 7 points has no values until G-04, so there the computer always draws a
+random safe line. The computer sees through fog and doesn't use charms.
+
+**Seeds.** Every random choice comes from the seed and the turn number. The same seed and the same
+opponent's lines give the same game, and asking twice in one position gives the same answer.
+
+### Measured
+
+From `cli bench dial` (seed 1) on an Apple M1 with JDK 21: a careful beginner (a random safe line,
+or any line when none is safe) against the computer, 4,000 games per cell, on 6 points. The table
+in start-here in brackets. A test runs the same bench and fails if any cell is more than 3 points
+off.
+
+| k | Beginner wins moving first | Beginner wins moving second |
+| --- | --- | --- |
+| 0% | 50.0% (51%) | 48.7% (51%) |
+| 25% | 39.7% (40%) | 41.0% (39%) |
+| 50% | 28.0% (27%) | 30.8% (29%) |
+| 75% | 13.4% (13%) | 20.4% (21%) |
+| 90% | 6.1% (5%) | 15.0% (14%) |
+| 100% | 0.0% (0%) | 11.0% (11%) |
+
+The whole bench, 48,000 games, takes about 6 s.
+
 ## Commands
 
 ```sh
+cli/build/install/cli/bin/cli play      # play a game against the computer (options: cli help)
 cli/build/install/cli/bin/cli solve 6   # result, positions searched, time (4 to 6 points)
 cli/build/install/cli/bin/cli table     # the table's size, load time and lookup time
+cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 ```
