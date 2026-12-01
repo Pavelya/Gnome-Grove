@@ -10,6 +10,7 @@ rules, solver and computer opponent as plain Kotlin, a terminal version, and the
 The Android app comes later, built on the series' shared core.
 
 - [`docs/start-here.md`](docs/start-here.md): the plan. Start here.
+- [`docs/engine.md`](docs/engine.md): the solver and the 6-point table.
 - [GitHub Issues](https://github.com/Pavelya/Gnome-Grove/issues): every task and its status, one
   pull request per issue. How a task is picked up and finished: [`CLAUDE.md`](CLAUDE.md).
 
@@ -27,4 +28,5 @@ Needs JDK 21.
 ```sh
 ./gradlew :engine:test :cli:test :cli:installDist
 cli/build/install/cli/bin/cli version
+cli/build/install/cli/bin/cli solve 6   # who wins 6 points, and how long the solver takes
 ```

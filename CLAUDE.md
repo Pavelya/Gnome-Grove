@@ -16,6 +16,7 @@ repository's code moves there (F-03).
 | `cli/` | Terminal game and tools, package `sixthstone.cli`. Built on `engine`. |
 | `gradle/libs.versions.toml` | Every dependency version. Dependabot updates it; don't bump versions by hand unless the task asks for it. |
 | `docs/start-here.md` | The plan: the game, its rules, the solver, charms, worlds, first tasks, open decisions. Task cards are issues. |
+| `docs/engine.md` | The solver and the 6-point table: what a value means, the table's format, measured sizes and times. |
 | `docs/design/` | Design pages: worlds, picture prompts (`illustrations.md`), sound prompts (`sound.md`). |
 | `docs/decisions/` | One file per settled decision, `NNNN-short-title.md`. |
 | `docs/drafts/` | Text drafted here for another repository, such as the body of Pinfold's G-30 issue. |
