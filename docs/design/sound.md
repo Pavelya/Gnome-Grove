@@ -47,7 +47,7 @@ for sounds heard often and "full" for the rest.
 | `sfx_danger` | A danger line shows | 300 ms | full | Core (Pinfold's `sfx_threat`) |
 | `sfx_safe_low` | The player's safe lines drop to 2. Once a game | 200 ms | half | Core (Pinfold's `sfx_dots_low`) |
 | `sfx_boss_turn` | A boss announces its trick, one turn ahead | 800 ms | full | Core |
-| `sfx_draw` | A 4- or 5-point game ends in a draw | 800 ms | full | Core |
+| `sfx_draw` | A game ends in a draw (4 or 5 points, or a board with pebbles) | 800 ms | full | Core |
 
 ## Charms and boss tricks
 
