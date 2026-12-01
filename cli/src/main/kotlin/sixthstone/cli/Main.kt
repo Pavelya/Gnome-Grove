@@ -12,10 +12,13 @@ private const val USAGE = """Sixth Stone - terminal tools
                     --k 0..1                 the computer's best-move share (default 0.5)
                     --early-k 0..1           its share in the first third of the game (default: --k)
                     --seed N                 the same seed and the same lines replay the same game
+                    --hold-out               losing, the computer puts the loss off as long as it can,
+                                             as bosses do (decision 0005)
   solve <points>  solve the empty board of 4, 5 or 6 points: who wins, positions searched, time
   table           measure the 6-point table: file size, load time, lookup time
-  bench dial      the careful beginner against the computer at each k, beside the table in
-                  docs/start-here.md"""
+  bench dial [--hold-out]
+                  the careful beginner against the computer at each k, beside the table in
+                  docs/start-here.md; --hold-out measures a computer that holds out when losing"""
 
 /** The version from build.gradle.kts, or "dev" when the generated resource is missing. */
 fun version(): String =
@@ -41,6 +44,7 @@ fun main(args: Array<String>) {
         args[0] == "solve" && args.size == 2 && points in SOLVABLE_POINTS -> println(solve(points!!))
         args[0] == "table" && args.size == 1 -> println(measureTable())
         args[0] == "bench" && args.size == 2 && args[1] == "dial" -> println(benchDial())
+        args[0] == "bench" && args.size == 3 && args[1] == "dial" && args[2] == "--hold-out" -> println(benchDial(holdsOut = true))
         else -> {
             System.err.println(USAGE)
             exitProcess(1)

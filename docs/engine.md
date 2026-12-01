@@ -113,18 +113,23 @@ resources turns out slow there, the app can ship the file as an asset and pass i
 `Computer(settings, seed)` plays one side. `move(state)` gives its action at once; the 400 to
 1,200 ms of "thinking" on screen is the app's job.
 
-**The dial.** `ComputerSettings(bestMoveShare, earlyBestMoveShare)` holds k as a plain number
-from 0 to 1, and a second k for the first third of the game, when mistakes cluster. The first third
-lasts while fewer than a third of the lines that were free at the start have been drawn: the first
-5 lines on an empty 6-point board. Each turn the computer draws a best line with probability k,
-and a random safe line otherwise. It closes its own triangle only when no safe line is left.
+**The dial.** `ComputerSettings(bestMoveShare, earlyBestMoveShare, holdsOut)` holds k as a plain
+number from 0 to 1, and a second k for the first third of the game, when mistakes cluster. The
+first third lasts while fewer than a third of the lines that were free at the start have been
+drawn: the first 5 lines on an empty 6-point board. Each turn the computer draws a best line with
+probability k, and a random safe line otherwise. It closes its own triangle only when no safe line
+is left.
 
 **What a best line is.** A safe line that keeps the best result perfect play can reach: a win if
-any line wins, else a draw, else any safe line. Among best lines it picks one at random. It doesn't
-try to win fast or lose slowly. The dial table in [`start-here.md`](start-here.md#the-difficulty-dial)
-was measured this way. A computer that also holds out as long as it can once it is losing is much
-harder to beat: moving first against the careful beginner at k = 100%, it lets the beginner win
-1.7% of games instead of 11%.
+any line wins, else a draw, else any safe line. Among best lines it picks one at random. Winning
+or drawing, it doesn't try to end the game fast or slow.
+
+**Holding out.** `holdsOut` is the level field `computer.holdsOut`, off by default and on for
+bosses and World 8 ([decision 0005](decisions/0005-bosses-hold-out-when-losing.md)). With it on, a
+best line in a losing position is one of the safe lines that put off the loss longest (the most
+lines to the end), picked at random among equals. Winning and drawing positions play the same
+either way. The dial table in [`start-here.md`](start-here.md#the-difficulty-dial) was measured
+with the switch off.
 
 **Where values come from.** The 6-point table on 6 points without pebbles; the solver on 4 and 5
 points and with pebbles. 7 points has no values until G-04, so there the computer always draws a
@@ -151,11 +156,32 @@ off.
 
 The whole bench, 48,000 games, takes about 6 s.
 
+### Measured, holding out
+
+From `cli bench dial --hold-out` (seed 1), the same bench and the same beginner with the switch on.
+The switch-off numbers from the table above in brackets. A test fails if the beginner moving second
+wins 3% or more at k = 100%.
+
+| k | Beginner wins moving first | Beginner wins moving second |
+| --- | --- | --- |
+| 0% | 50.0% (50.0%) | 48.7% (48.7%) |
+| 25% | 39.7% (39.7%) | 39.2% (41.0%) |
+| 50% | 27.8% (28.0%) | 26.2% (30.8%) |
+| 75% | 13.5% (13.4%) | 13.6% (20.4%) |
+| 90% | 6.2% (6.1%) | 6.6% (15.0%) |
+| 100% | 0.0% (0.0%) | 1.7% (11.0%) |
+
+Where the beginner moves second, the computer moves first and starts in a losing position, so
+holding out matters, more the higher k is. Where the beginner moves first, the computer is winning
+from the start and holding out rarely comes into play: every cell moves by less than half a point.
+
 ## Commands
 
 ```sh
 cli/build/install/cli/bin/cli play      # play a game against the computer (options: cli help)
+cli/build/install/cli/bin/cli play --hold-out  # against a computer that holds out when losing, like a boss
 cli/build/install/cli/bin/cli solve 6   # result, positions searched, time (4 to 6 points)
 cli/build/install/cli/bin/cli table     # the table's size, load time and lookup time
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
+cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
 ```
