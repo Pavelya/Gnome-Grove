@@ -79,7 +79,6 @@ fun play(options: PlayOptions, input: BufferedReader, out: Appendable, color: Bo
         "Computer: best-move share ${percent(k.bestMoveShare)}" +
             (if (k.earlyBestMoveShare != k.bestMoveShare) ", ${percent(k.earlyBestMoveShare)} in the first third" else "") +
             (if (k.holdsOut) ", holds out when losing" else "") +
-            (if (options.points == 7) " (on 7 points it draws random safe lines for now)" else "") +
             ". Seed ${options.seed}.",
     )
     out.appendLine("Type a line as two points, like 0 3. Type q to quit.")

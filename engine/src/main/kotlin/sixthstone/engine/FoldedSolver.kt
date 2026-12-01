@@ -4,12 +4,19 @@ package sixthstone.engine
  * The exact solver with the relabellings of the points folded into one: a position and every
  * renumbering of it share one place in memory. It answers the same as [Solver] and
  * [OutcomeSearch] and remembers far fewer positions, which is what makes 7 points possible.
+ * Positions fold through [Folding], or, with pebbles that keep few renumberings, through
+ * [PebbleFolding], which tries only the renumberings that keep the pebbles in place.
  *
  * Like [Solver], it sees through fog and ignores charms.
  */
 class FoldedSolver(val board: Board) {
     private val folding = Folding(board)
-    private val foldedKey = { mine: Int, theirs: Int, pebbles: Int -> folding.key(mine, theirs, pebbles) }
+    private val pebbleFoldings = HashMap<Int, PebbleFolding?>()
+    private var lastPebbles = 0
+    private var lastPebbleFolding: PebbleFolding? = null
+    private val foldedKey = { mine: Int, theirs: Int, pebbles: Int ->
+        (if (pebbles == 0) null else pebbleFolding(pebbles))?.key(mine, theirs) ?: folding.key(mine, theirs, pebbles)
+    }
     private val outcomes = OutcomeSearch(board, foldedKey)
     private val values = Search(board, foldedKey)
 
@@ -48,6 +55,27 @@ class FoldedSolver(val board: Board) {
                 Value(after.outcome.flipped, after.linesToEnd + 1)
             }
         }
+    }
+
+    /**
+     * Every free line of [state] and the result of drawing it, for the side to move: win, loss or
+     * draw only, from the search behind [outcome]. It answers what [lineValues] answers without
+     * lines to the end, and searches far fewer positions: with pebbles on 7 points it is the only
+     * one fast enough to play with (decision 0006).
+     */
+    fun lineOutcomes(state: GameState): Map<Line, Outcome> {
+        requireBoard(state)
+        return state.freeLines().associateWith { lineOutcome(state, it) }
+    }
+
+    /** The result for the side to move of drawing the free [line] in [state], as [lineOutcomes]. */
+    fun lineOutcome(state: GameState, line: Line): Outcome {
+        requireBoard(state)
+        require(state.isFree(line)) { "$line is not free in $state" }
+        val mine = state.mask(state.toMove)
+        val i = board.index(line)
+        if (board.closes(i, mine)) return Outcome.LOSS
+        return outcomes.outcome(state.mask(state.toMove.opponent), mine or (1 shl i), state.pebbles).flipped
     }
 
     /** The free lines of [state] that perfect play would draw, as [Solver.bestLines]. */
@@ -118,8 +146,28 @@ class FoldedSolver(val board: Board) {
         return found.toLongArray()
     }
 
+    // The pebble folding for these pebbles, or null where [Folding] is faster: pebbles that keep
+    // many renumberings (up to 240 on 7 points) leave symmetries its fingerprints find quickly. A
+    // search keeps its pebbles, so the last layout is almost always the one asked for.
+    private fun pebbleFolding(pebbles: Int): PebbleFolding? {
+        if (pebbles == lastPebbles) return lastPebbleFolding
+        val found = if (pebbles in pebbleFoldings) {
+            pebbleFoldings[pebbles]
+        } else {
+            PebbleFolding(board, pebbles).takeIf { it.renumberings <= MAX_PEBBLE_RENUMBERINGS }.also { pebbleFoldings[pebbles] = it }
+        }
+        lastPebbles = pebbles
+        lastPebbleFolding = found
+        return found
+    }
+
     private fun requireBoard(state: GameState) {
         require(state.board == board) { "This solver is for $board, not ${state.board}" }
         require(!state.isOver) { "The game is over: $state" }
+    }
+
+    private companion object {
+        /** Up to this many renumberings, [PebbleFolding] is faster than [Folding] (docs/engine.md). */
+        const val MAX_PEBBLE_RENUMBERINGS = 48
     }
 }

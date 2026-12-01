@@ -2,10 +2,10 @@ package sixthstone.engine
 
 import kotlin.random.Random
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class ComputerTest {
@@ -172,13 +172,107 @@ class ComputerTest {
         }
     }
 
+    /** G-12: on 7 points without pebbles, best lines come from the folded solver's values. */
     @Test
-    fun onSevenPointsTheComputerDrawsARandomSafeLine() {
-        val computer = Computer(perfect, 8)
-        val state = GameSettings(points = 7).newGame().play("0-1 2-3 0-2 4-5")
-        assertNull(computer.bestLines(state))
-        val line = (computer.move(state) as Action.Draw).line
-        assertTrue(line in state.safeLines(state.toMove))
+    fun onSevenPointsAPerfectComputerKeepsTheBestResult() {
+        val random = Random(13)
+        val folded = FoldedSolver(Board.of(7))
+        // One computer for every position, as the app keeps one: its first move solves 7 points.
+        val computer = Computer(perfect, 13)
+        repeat(300) {
+            val state = randomPosition(7, random, pebbles = false)
+            val values = folded.lineValues(state)
+            val best = folded.value(state).outcome
+            val safe = state.safeLines(state.toMove)
+            val expected = if (safe.isEmpty()) state.freeLines() else safe.filter { values.getValue(it).outcome == best }
+            assertEquals(expected, computer.bestLines(state), "$state")
+            val line = (computer.move(state) as Action.Draw).line
+            assertTrue(line in expected, "$line in $state")
+        }
+    }
+
+    /**
+     * Decision 0006: with pebbles on 7 points the computer knows only win, loss or draw. Its move
+     * stops at the first line that keeps the best result; bestLines lists them all.
+     */
+    @Test
+    fun onSevenPointsWithPebblesAPerfectComputerKeepsTheBestResult() {
+        val random = Random(14)
+        val folded = FoldedSolver(Board.of(7))
+        // Positions that draw are rare, so it takes until 20 of them are among those checked.
+        var checked = 0
+        var drawing = 0
+        while (checked < 150 || drawing < 20) {
+            // Late positions, so each new computer's search stays small, and up to 6 pebbles, so some draw.
+            val state = randomPosition(7, random, pebbles = true, atLeast = 8, mostPebbles = 6)
+            val best = folded.outcome(state.mask(state.toMove), state.mask(state.toMove.opponent), state.pebbles)
+            if (checked >= 150 && best != Outcome.DRAW) continue
+            checked++
+            if (best == Outcome.DRAW) drawing++
+            val outcomes = folded.lineOutcomes(state)
+            val safe = state.safeLines(state.toMove)
+            val expected = if (safe.isEmpty()) state.freeLines() else safe.filter { outcomes.getValue(it) == best }
+            val computer = Computer(perfect, random.nextLong())
+            assertEquals(expected, computer.bestLines(state), "$state")
+            val line = (computer.move(state) as Action.Draw).line
+            assertTrue(line in expected, "$line in $state")
+        }
+    }
+
+    /** A winning computer with pebbles on 7 points picks every winning line, not only the first by index. */
+    @Test
+    fun withPebblesOnSevenPointsTheComputerVariesItsWinningLine() {
+        // After 3-4 the computer, moving second, wins with 15 of its 17 safe lines.
+        val state = GameSettings(points = 7, pebbles = lines("0-1 1-2 2-3")).newGame().play("3-4")
+        val winning = Computer(perfect, 0).bestLines(state)
+        assertEquals(15, winning.size)
+        val computer = Computer(perfect, 0)
+        val played = (0L until 60L).map { (Computer(perfect, it).move(state) as Action.Draw).line }.toSet()
+        assertTrue(played.all { it in winning }, "$played")
+        assertTrue(played.size >= 12, "Only ${played.size} of 15 winning lines in 60 games")
+        assertEquals(computer.move(state), computer.move(state))
+    }
+
+    /** Decision 0006: a 7-point level that holds out has no pebbles. */
+    @Test
+    fun holdingOutWithPebblesOnSevenPointsIsRefused() {
+        val holdsOut = Computer(ComputerSettings(0.5, holdsOut = true), 0)
+        val pebbles = GameSettings(points = 7, pebbles = lines("0-1")).newGame()
+        for (call in listOf({ holdsOut.move(pebbles) }, { holdsOut.bestLines(pebbles) })) {
+            val error = assertFailsWith<IllegalArgumentException> { call() }
+            assertContains(error.message.orEmpty(), "decision 0006")
+        }
+        // Without pebbles, or with pebbles on a smaller board, holding out plays.
+        holdsOut.move(GameSettings(points = 7).newGame().play("0-1"))
+        holdsOut.move(GameSettings(points = 6, pebbles = lines("0-1")).newGame())
+        Computer(perfect, 0).move(pebbles)
+    }
+
+    /** Decision 0005 on 7 points: losing, a computer that holds out puts the loss off as long as possible. */
+    @Test
+    fun onSevenPointsHoldingOutPutsTheLossOffAsLongAsPossible() {
+        val random = Random(15)
+        val folded = FoldedSolver(Board.of(7))
+        val computer = Computer(ComputerSettings(1.0, holdsOut = true), 15)
+        // Moving first, the computer is losing from the start: it holds out until the 19th line.
+        val empty = GameSettings(points = 7).newGame()
+        assertEquals(Value(Outcome.LOSS, 19), folded.value(empty))
+        val opening = computer.bestLines(empty)
+        assertTrue(opening.isNotEmpty() && opening.all { folded.lineValues(empty).getValue(it) == Value(Outcome.LOSS, 19) })
+        var losing = 0
+        var shorter = 0
+        while (losing < 200) {
+            val state = randomPosition(7, random, pebbles = false)
+            val value = folded.value(state)
+            if (value.outcome != Outcome.LOSS) continue
+            losing++
+            val values = folded.lineValues(state)
+            val safe = state.safeLines(state.toMove)
+            val expected = safe.filter { values.getValue(it) == value }.ifEmpty { state.freeLines() }
+            if (expected.size < safe.size) shorter++
+            assertEquals(expected, computer.bestLines(state), "$state")
+        }
+        assertTrue(shorter >= 10, "Only $shorter of 200 losing positions had a sooner loss")
     }
 
     @Test
@@ -216,13 +310,16 @@ class ComputerTest {
         }
     }
 
-    /** A position from a game of random safe lines on [points] points, with a pebble or two if asked. */
-    private fun randomPosition(points: Int, random: Random, pebbles: Boolean): GameState {
+    /**
+     * A position from a game of random safe lines on [points] points, with 1 to [mostPebbles]
+     * pebbles if asked, after at least [atLeast] lines.
+     */
+    private fun randomPosition(points: Int, random: Random, pebbles: Boolean, atLeast: Int = 0, mostPebbles: Int = 2): GameState {
         val board = Board.of(points)
         while (true) {
-            val blocked = if (pebbles) board.lines.shuffled(random).take(1 + random.nextInt(2)) else emptyList()
+            val blocked = if (pebbles) board.lines.shuffled(random).take(1 + random.nextInt(mostPebbles)) else emptyList()
             var state = GameSettings(points = points, first = Player.entries.random(random), pebbles = blocked).newGame()
-            repeat(random.nextInt(board.lineCount)) {
+            repeat(atLeast + random.nextInt(board.lineCount - atLeast)) {
                 if (!state.isOver) state = state.apply(carefulMove(state, random)).state
             }
             if (!state.isOver) return state

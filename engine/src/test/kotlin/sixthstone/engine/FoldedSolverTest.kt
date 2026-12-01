@@ -70,6 +70,73 @@ class FoldedSolverTest {
         }
     }
 
+    /** lineOutcomes is lineValues without lines to the end, on every board, with and without pebbles. */
+    @Test
+    fun lineOutcomesAreTheOutcomesOfLineValues() {
+        val random = Random(4)
+        for (points in 4..6) {
+            val board = Board.of(points)
+            val solver = Solver(board)
+            val folded = FoldedSolver(board)
+            repeat(300) {
+                val state = lateState(points, random, pebbles = it % 2 == 0, atLeast = 0)
+                assertEquals(solver.lineValues(state).mapValues { (_, value) -> value.outcome }, folded.lineOutcomes(state), "$state")
+            }
+        }
+        val board = Board.of(7)
+        val solver = Solver(board)
+        repeat(150) {
+            val state = lateState(7, random, pebbles = true, atLeast = 9)
+            assertEquals(solver.lineValues(state).mapValues { (_, value) -> value.outcome }, FoldedSolver(board).lineOutcomes(state), "$state")
+        }
+    }
+
+    @Test
+    fun pebbleFoldingKeepsOnlyTheRenumberingsThatLeaveThePebbles() {
+        val board = Board.of(7)
+        val counts = mapOf("0-1" to 240, "0-1 1-2 2-3" to 12, "0-1 2-3 4-5" to 48, "0-1 1-2 0-2" to 144, "0-1 0-2 0-3 0-4" to 48)
+        for ((layout, count) in counts) assertEquals(count, PebbleFolding(board, board.maskOf(lines(layout))).renumberings, layout)
+    }
+
+    /**
+     * Every renumbering that leaves the pebbles in place gives the same key, and positions with
+     * the same pebbles share a pebble-folding key exactly when they share a [Folding] key.
+     */
+    @Test
+    fun pebbleFoldingJoinsWhatFoldingJoins() {
+        val random = Random(5)
+        for (points in 4..7) {
+            val board = Board.of(points)
+            val permutations = Relabelling.permutations(points)
+            repeat(20) {
+                val pebbles = board.maskOf(board.lines.shuffled(random).take(1 + random.nextInt(3)))
+                val byPebbles = PebbleFolding(board, pebbles)
+                val folding = Folding(board)
+                val keeping = permutations.filter { renumber(board, it, pebbles) == pebbles }
+                val positions = mutableListOf<Pair<Int, Int>>()
+                repeat(100) {
+                    val (mine, theirs, _) = randomMasks(board, random, free = pebbles.inv())
+                    positions += mine to theirs
+                    val key = byPebbles.key(mine, theirs)
+                    repeat(3) {
+                        val p = keeping.random(random)
+                        val moved = renumber(board, p, mine) to renumber(board, p, theirs)
+                        assertEquals(key, byPebbles.key(moved.first, moved.second), "$points points")
+                        positions += moved
+                    }
+                }
+                // Positions from a few lines each, so many of them are renumberings of each other.
+                repeat(200) {
+                    val (mine, theirs, _) = randomMasks(board, random, free = pebbles.inv(), most = 4)
+                    positions += mine to theirs
+                }
+                val byFolding = positions.groupBy { (m, t) -> folding.key(m, t, pebbles) }.values.map { it.toSet() }.toSet()
+                val byPebbleFolding = positions.groupBy { (m, t) -> byPebbles.key(m, t) }.values.map { it.toSet() }.toSet()
+                assertEquals(byFolding, byPebbleFolding, "$points points, pebbles $pebbles")
+            }
+        }
+    }
+
     @Test
     fun unfoldingGivesTheReachableCounts() {
         val counts = mapOf(4 to 247L, 5 to 11_793L, 6 to 1_350_022L)
@@ -106,12 +173,30 @@ class FoldedSolverTest {
         assertEquals(Value(Outcome.LOSS, 17), FoldedSolver(board).value(0, 0, pebbles))
     }
 
-    /** Masks of a position with no triangle: random lines for each side and up to two pebbles. */
-    private fun randomMasks(board: Board, random: Random): Triple<Int, Int, Int> {
+    /** A position from a game of random safe lines, after at least [atLeast] lines, with a pebble or two if asked. */
+    private fun lateState(points: Int, random: Random, pebbles: Boolean, atLeast: Int): GameState {
+        val board = Board.of(points)
+        while (true) {
+            val blocked = if (pebbles) board.lines.shuffled(random).take(1 + random.nextInt(2)) else emptyList()
+            var state = GameSettings(points = points, pebbles = blocked).newGame()
+            repeat(atLeast + random.nextInt(board.lineCount - blocked.size - atLeast)) {
+                val safe = state.safeLines(state.toMove)
+                if (!state.isOver && safe.isNotEmpty()) state = state.apply(Action.Draw(safe.random(random))).state
+            }
+            if (!state.isOver) return state
+        }
+    }
+
+    /**
+     * Masks of a position with no triangle: random lines for each side and up to two pebbles,
+     * drawn from the lines in [free] only, at most [most] lines in all.
+     */
+    private fun randomMasks(board: Board, random: Random, free: Int = -1, most: Int = board.lineCount - 3): Triple<Int, Int, Int> {
         var mine = 0
         var theirs = 0
         var pebbles = 0
-        for (line in board.lines.shuffled(random).take(random.nextInt(board.lineCount - 2))) {
+        val lines = board.lines.filter { free and (1 shl board.index(it)) != 0 }
+        for (line in lines.shuffled(random).take(random.nextInt(minOf(most, lines.size) + 1))) {
             val i = board.index(line)
             val bit = 1 shl i
             when (random.nextInt(9)) {

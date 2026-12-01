@@ -14,6 +14,7 @@ import kotlin.random.Random
  * [holdsOut] is the level field `computer.holdsOut` (decision 0005): on for bosses and World 8.
  * With it on, a best line in a losing position is one that puts the loss off as long as possible.
  * With it off, any safe line is best there, as the dial table in docs/start-here.md was measured.
+ * A computer that holds out can't play 7 points with pebbles (decision 0006).
  */
 data class ComputerSettings(
     val bestMoveShare: Double,
@@ -42,9 +43,11 @@ data class ComputerSettings(
  * [best line][bestLines], picked at random among equal ones. Otherwise it draws a random safe
  * line. It closes its own triangle only when every free line does.
  *
- * Values come from the 6-point table on 6 points without pebbles, and from the [Solver]
- * otherwise. 7 points has no values yet (G-12), so there the computer always draws a random safe
- * line. The computer sees through fog and doesn't use charms.
+ * Values come from the 6-point table on 6 points without pebbles, from the [Solver] on 4 and 5
+ * points and on 6 points with pebbles, and from one [FoldedSolver] on 7 points (decision 0006).
+ * The folded solver lasts as long as the computer: its first 7-point move solves the whole game,
+ * about 0.3 s, and later moves read its memory, so the app keeps one computer for the session.
+ * The computer sees through fog and doesn't use charms.
  *
  * Everything random comes from [seed] and the turn number, so the same seed and the same
  * opponent's lines give the same game, and asking twice in one position gives the same answer.
@@ -52,33 +55,69 @@ data class ComputerSettings(
  */
 class Computer(val settings: ComputerSettings, val seed: Long) {
     private val solvers = HashMap<Board, Solver>()
+    private val sevenPoints: FoldedSolver by lazy { FoldedSolver(Board.of(7)) }
 
     /** The computer's action for the side to move in [state]. The game must not be over. */
     fun move(state: GameState): Action {
         require(!state.isOver) { "The game is over: $state" }
+        requirePlayable(state)
         val random = Random(mix(seed, state.history.size.toLong()))
         val playBest = random.nextDouble() < settings.shareAt(state)
-        val choices = if (playBest) bestLines(state) else null
-        return Action.Draw(choices?.random(random) ?: anySafeLine(state, random))
+        val line = when {
+            !playBest -> anySafeLine(state, random)
+            state.points == 7 && state.pebbles != 0 -> firstBestLine(state, random)
+            else -> bestLines(state).random(random)
+        }
+        return Action.Draw(line)
     }
 
     /**
-     * The lines the computer counts as best in [state], or null on 7 points, where it can't tell
-     * yet. A best line is a safe line that keeps the best result perfect play can reach: a win if
-     * any line wins, else a draw if any line draws, else any safe line. When no line is safe,
-     * every free line is best.
+     * A best line with pebbles on 7 points, found without listing them all. Listing every winning
+     * line proves each one, which can take most of a second there. Trying the safe lines in a
+     * random order and stopping at the first that wins picks each winning line as often as
+     * `bestLines(state).random()` would, and proves only one. With no winning line, it is the
+     * first that draws, else the first safe line.
+     */
+    private fun firstBestLine(state: GameState, random: Random): Line {
+        val safe = state.safeLines(state.toMove).ifEmpty { return state.freeLines().random(random) }.shuffled(random)
+        var draw: Line? = null
+        for (line in safe) {
+            when (sevenPoints.lineOutcome(state, line)) {
+                Outcome.WIN -> return line
+                Outcome.DRAW -> if (draw == null) draw = line
+                Outcome.LOSS -> {}
+            }
+        }
+        return draw ?: safe.first()
+    }
+
+    /**
+     * The lines the computer counts as best in [state]. A best line is a safe line that keeps the
+     * best result perfect play can reach: a win if any line wins, else a draw if any line draws,
+     * else any safe line. When no line is safe, every free line is best.
      *
      * Winning and drawing, best lines care only about the result, not how soon the game ends.
      * Losing, every safe line is best, unless [ComputerSettings.holdsOut] is on: then only the
      * safe lines that put the loss off longest are. The dial table in docs/start-here.md was
      * measured with the switch off; with it on the computer is much harder to beat once it is
      * losing (docs/engine.md).
+     *
+     * With pebbles on 7 points the computer knows only win, loss or draw (decision 0006), which is
+     * all a best line needs when it doesn't hold out. Holding out there is refused.
      */
-    fun bestLines(state: GameState): List<Line>? {
+    fun bestLines(state: GameState): List<Line> {
+        require(!state.isOver) { "The game is over: $state" }
+        requirePlayable(state)
+        if (state.points == 7 && state.pebbles != 0) {
+            val outcomes = sevenPoints.lineOutcomes(state)
+            val safe = outcomes.filterKeys { !state.closesTriangle(state.toMove, it) }.ifEmpty { return outcomes.keys.toList() }
+            val best = safe.values.maxOf(::rank)
+            return safe.filterValues { rank(it) == best }.keys.toList()
+        }
         val values = when {
             state.points == 6 && state.pebbles == 0 -> sixPointTable.lineValues(state)
-            state.points <= 6 -> solvers.getOrPut(state.board) { Solver(state.board) }.lineValues(state)
-            else -> return null
+            state.points == 7 -> sevenPoints.lineValues(state)
+            else -> solvers.getOrPut(state.board) { Solver(state.board) }.lineValues(state)
         }
         val safe = values.filterKeys { !state.closesTriangle(state.toMove, it) }.ifEmpty { return values.keys.toList() }
         val best = safe.values.maxOf { rank(it.outcome) }
@@ -86,6 +125,14 @@ class Computer(val settings: ComputerSettings, val seed: Long) {
         if (best != rank(Outcome.LOSS) || !settings.holdsOut) return keeping.keys.toList()
         val longest = keeping.values.maxOf { it.linesToEnd }
         return keeping.filterValues { it.linesToEnd == longest }.keys.toList()
+    }
+
+    // Holding out needs lines to the end, which take seconds to search with pebbles on 7 points.
+    private fun requirePlayable(state: GameState) {
+        require(!(settings.holdsOut && state.points == 7 && state.pebbles != 0)) {
+            "A computer that holds out can't play 7 points with pebbles (decision 0006): " +
+                "a 7-point level with computer.holdsOut has no pebbles"
+        }
     }
 
     private fun rank(outcome: Outcome): Int = when (outcome) {
