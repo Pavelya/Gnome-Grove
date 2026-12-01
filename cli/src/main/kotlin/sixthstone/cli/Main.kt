@@ -1,5 +1,7 @@
 package sixthstone.cli
 
+import sixthstone.engine.Board
+import sixthstone.engine.Line
 import kotlin.system.exitProcess
 
 private const val USAGE = """Sixth Stone - terminal tools
@@ -14,8 +16,11 @@ private const val USAGE = """Sixth Stone - terminal tools
                     --seed N                 the same seed and the same lines replay the same game
                     --hold-out               losing, the computer puts the loss off as long as it can,
                                              as bosses do (decision 0005)
-  solve <points>  solve the empty board of 4, 5 or 6 points: who wins, positions searched, time
+  solve <points> [--pebbles 0-1,0-2]
+                  solve the empty board of 4 to 7 points, with pebbles if given: who wins,
+                  positions searched, time
   table           measure the 6-point table: file size, load time, lookup time
+  table 7         what a 7-point table would cost, beside searching during play (decision 0006)
   bench dial [--hold-out]
                   the careful beginner against the computer at each k, beside the table in
                   docs/start-here.md; --hold-out measures a computer that holds out when losing"""
@@ -42,7 +47,17 @@ fun main(args: Array<String>) {
             play(options, System.`in`.bufferedReader(), System.out, color)
         }
         args[0] == "solve" && args.size == 2 && points in SOLVABLE_POINTS -> println(solve(points!!))
+        args[0] == "solve" && args.size == 4 && points in SOLVABLE_POINTS && args[2] == "--pebbles" -> {
+            val pebbles = try {
+                args[3].split(',').map(Line::parse).also { lines -> lines.forEach { require(Board.of(points!!).contains(it)) { "Line $it is not on the board" } } }
+            } catch (e: IllegalArgumentException) {
+                System.err.println(e.message)
+                exitProcess(1)
+            }
+            println(solve(points!!, pebbles))
+        }
         args[0] == "table" && args.size == 1 -> println(measureTable())
+        args[0] == "table" && args.size == 2 && args[1] == "7" -> println(measureSevenPoints())
         args[0] == "bench" && args.size == 2 && args[1] == "dial" -> println(benchDial())
         args[0] == "bench" && args.size == 3 && args[1] == "dial" && args[2] == "--hold-out" -> println(benchDial(holdsOut = true))
         else -> {

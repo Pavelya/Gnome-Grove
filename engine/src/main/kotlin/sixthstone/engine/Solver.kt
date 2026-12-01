@@ -51,9 +51,7 @@ data class Value(val outcome: Outcome, val linesToEnd: Int) {
  * The solver sees every line as it is: fog doesn't hide anything from it, and it ignores charms.
  */
 class Solver(val board: Board) {
-    private val search = Search(board) { mine, theirs, pebbles ->
-        mine.toLong() or (theirs.toLong() shl 21) or (pebbles.toLong() shl 42)
-    }
+    private val search = Search(board, ::rawKey)
 
     /** How many different positions the solver has valued so far. */
     val positionsSearched: Int get() = search.size
@@ -110,7 +108,12 @@ class Solver(val board: Board) {
  * index order and stops at the first one that wins. It searches far fewer positions than
  * [Solver], and its counts are the ones start-here quotes as positions searched.
  */
-class OutcomeSearch(val board: Board) {
+class OutcomeSearch internal constructor(
+    val board: Board,
+    private val key: (mine: Int, theirs: Int, pebbles: Int) -> Long,
+) {
+    constructor(board: Board) : this(board, ::rawKey)
+
     private val memo = LongByteMap()
 
     /** How many different positions the search has met so far. */
@@ -126,7 +129,7 @@ class OutcomeSearch(val board: Board) {
     }
 
     private fun search(mine: Int, theirs: Int, pebbles: Int): Int {
-        val key = mine.toLong() or (theirs.toLong() shl 21) or (pebbles.toLong() shl 42)
+        val key = key(mine, theirs, pebbles)
         val known = memo[key]
         if (known >= 0) return known
         val free = board.allLines and (mine or theirs or pebbles).inv()
@@ -206,6 +209,10 @@ internal class Search(val board: Board, private val key: (mine: Int, theirs: Int
         return result
     }
 }
+
+/** A position's key in a memory that doesn't fold relabellings. */
+internal fun rawKey(mine: Int, theirs: Int, pebbles: Int): Long =
+    mine.toLong() or (theirs.toLong() shl 21) or (pebbles.toLong() shl 42)
 
 /** Checks that a position is on [board], with its lines in one place each and no triangle. */
 internal fun checkPosition(board: Board, mine: Int, theirs: Int, pebbles: Int) {
