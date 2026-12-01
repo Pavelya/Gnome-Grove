@@ -43,7 +43,7 @@ data class ComputerSettings(
  * line. It closes its own triangle only when every free line does.
  *
  * Values come from the 6-point table on 6 points without pebbles, and from the [Solver]
- * otherwise. 7 points has no values yet (G-04), so there the computer always draws a random safe
+ * otherwise. 7 points has no values yet (G-12), so there the computer always draws a random safe
  * line. The computer sees through fog and doesn't use charms.
  *
  * Everything random comes from [seed] and the turn number, so the same seed and the same

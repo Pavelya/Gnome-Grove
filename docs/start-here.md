@@ -206,17 +206,20 @@ the daily puzzles all use one solver.
 ### Measured facts
 
 These come from the reference solver ([Appendix](#appendix-the-reference-solver)). The review
-re-ran it and confirmed the 6-point result and the 1,350,022 reachable positions. They are facts
-and become regression tests.
+re-ran it and confirmed the 6-point result and the 1,350,022 reachable positions. The 7-point row
+is from [decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md). They are
+facts, and tests pin them.
 
 | Board | Lines | Perfect-play result | Positions searched | Time (Python) |
 | --- | --- | --- | --- | --- |
 | 5 points | 10 | Draw | 10,758 | 0.04 s |
 | 6 points | 15 | Second player wins | 112,096 | 0.47 s |
-| 7 points | 21 | Not solved yet | — | — |
+| 7 points | 21 | Second player wins | 10,355,867 | 73 s |
 
 - On 6 points, 1,350,022 positions can be reached when both players avoid closing their own
-  triangle.
+  triangle. On 7 points, 359,421,531.
+- With perfect play the first player loses on the last line on 6 points, and on the 19th line of
+  21 on 7 points.
 - A game between two careful random players lasts 12.6 lines on average.
 
 ### What to build
@@ -225,10 +228,13 @@ and become regression tests.
   720 relabellings of the points into one, and ship the values (win, loss or draw, plus moves to
   the end) as a small binary file. A hash map of 1.35 million positions on the phone costs too
   much memory.
-- **Search on the phone only for extras:** pebbles, fog, charms held, a boss's trick on its turn.
-- **7 points:** first try a full solve offline in the CLI. If it doesn't finish, the computer plays
-  a depth-limited search scored by the difference in safe lines, and the CLI checks 7-point
-  levels offline.
+- **Search on the phone only for extras** on 6 points: pebbles, fog, charms held, a boss's trick
+  on its turn.
+- **7 points: a search during play, not a table**
+  ([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)). The solver keeps
+  one entry for all 5,040 renumberings of the points, so the whole 7-point game is 77,608
+  positions: about 0.3 s for the computer's first move, then every move from memory. With pebbles
+  the computer uses win or loss only, which is fast.
 
 ### The difficulty dial
 
@@ -366,6 +372,9 @@ hold a one-colour triangle.
   draws.
 - Three or more pebbles only in a level built for a draw: perfect play then draws.
 - A 7-point level that must not draw puts all its pebbles around one point.
+- A 7-point level where the computer holds out has no pebbles. Holding out needs the full search,
+  which takes seconds with pebbles on 7 points
+  ([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)).
 - The Pebble charm needs no rule of its own. When it can't save a lost game, it sometimes turns
   it into a draw.
 - The level checker (G-06) reports each level's draw rate, so a layout that draws too often is
@@ -553,7 +562,7 @@ must exist in some form.
 | `start` | Lines already drawn when the level begins: the player's, the computer's, the pebbles', as point pairs |
 | `fogged` | Computer lines whose owner the player can't see |
 | `computer.bestMoveShare`, `computer.earlyBestMoveShare` | The k dial, for the whole game and its first third |
-| `computer.holdsOut` | On for bosses and World 8: when losing, the computer puts the loss off as long as it can (decision 0005) |
+| `computer.holdsOut` | On for bosses and World 8: when losing, the computer puts the loss off as long as it can (decision 0005). Never with pebbles on 7 points (decision 0006) |
 | `computer.charms` | Charms the computer may use, and when its boss script allows |
 | `player.charmSlots`, `player.giftedCharms` | How many charms the player brings, and any the level hands over |
 | `dangerWarning` | On, off, or the player's setting |
