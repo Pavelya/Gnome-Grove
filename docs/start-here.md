@@ -233,7 +233,8 @@ and become regression tests.
 ### The difficulty dial
 
 Each turn, the computer plays a best move with probability k. Otherwise it plays a random safe
-line; it never closes its own triangle unless it has to. Against a careful beginner (never closes
+line; it never closes its own triangle unless it has to. A best move keeps the best result perfect
+play can reach: a win, else a draw, else any safe line. Against a careful beginner (never closes
 a triangle on purpose, otherwise random), 4,000 games per cell:
 
 | Best-move share k | Beginner wins moving first | Beginner wins moving second |
@@ -248,6 +249,11 @@ a triangle on purpose, otherwise random), 4,000 games per cell:
 - A perfect computer moving second never loses without charms. Never set k = 100% with the player
   moving first unless the player holds charms.
 - Mistakes cluster early: a lower k for the first third of the game, the level's k after that.
+- Bosses hold out ([decision 0005](decisions/0005-bosses-hold-out-when-losing.md)). On every
+  world's boss (level 15) and every World 8 level, a best move in a losing position puts the loss
+  off as long as possible, so the player has more turns to slip. This makes a boss harder than its
+  k alone, most when it moves first: at k = 100% the beginner moving second wins about 2% instead
+  of 11%. The table above is for every other level.
 - The computer thinks for 400 to 1,200 ms on screen, even when the answer is instant.
 - The core's strength steps map onto k. The core's difficulty bench plays Sim with three stand-in
   players: weak (k = 0), average (k = 0.5) and strong (k = 0.9), each never closing its own
@@ -547,6 +553,7 @@ must exist in some form.
 | `start` | Lines already drawn when the level begins: the player's, the computer's, the pebbles', as point pairs |
 | `fogged` | Computer lines whose owner the player can't see |
 | `computer.bestMoveShare`, `computer.earlyBestMoveShare` | The k dial, for the whole game and its first third |
+| `computer.holdsOut` | On for bosses and World 8: when losing, the computer puts the loss off as long as it can (decision 0005) |
 | `computer.charms` | Charms the computer may use, and when its boss script allows |
 | `player.charmSlots`, `player.giftedCharms` | How many charms the player brings, and any the level hands over |
 | `dangerWarning` | On, off, or the player's setting |
