@@ -12,15 +12,18 @@ faces, the charm pictures and the doodles on the map pages. The board itself is 
 
 - **Ballpoint ink on paper.** Clean pen lines of even weight with round ends, and shading by
   straight parallel hatching, as a person draws in a school notebook margin.
-- **Four inks only:** red ink `#C0392B`, blue ink `#1F4E9C`, pale red `#ECBEB7` and pale blue
-  `#BCCBEA`, plus white for the whites of eyes and teeth. No other colours, no gradients, no glow.
-  These are the inks of the core's Notebook theme (Pinfold's). If the core changes them, change
-  the hex values in every prompt before generating.
+- **Four inks only:** dark moss-green ink `#182C13`, ember-orange ink `#9E470A`, pale moss-green
+  `#B9C49F` and pale ember-orange `#E3B693`, plus white for the whites of eyes and teeth. No other
+  colours, no gradients, no glow. These are the light inks of Six Stones' look, Moss and Ember
+  ([decision 0003](../decisions/0003-look-moss-and-ember.md)); the core's picture script makes the
+  dark versions. If the look changes, change the hex values in every prompt before generating.
 - **Transparent background, no paper.** The game draws the paper.
 - **No letters, numbers, runes, signatures or logos** anywhere in a picture.
-- **The opponent is blue.** The computer, the gnome and every boss play blue lines, so they are
-  drawn in blue ink. Red is for accents: a boss's crown, a flag, a toadstool cap.
-- **Every boss wears something red on its head like a crown,** which slips off when it's beaten.
+- **The opponent is moss.** The computer, the gnome and every boss play moss lines, so they are
+  drawn in moss ink. Ember is the player's ink, used in pictures for accents: a boss's crown, a
+  flag, a toadstool cap.
+- **Every boss wears something ember-orange on its head like a crown,** which slips off when it's
+  beaten.
   Each is about as wide as it is tall, so it fills the square picture above the board.
 
 ## Naming and storing
@@ -42,7 +45,7 @@ row from the top. Claude matches the script's numbered preview to those names.
 
 Sheets marked **themed** are shown on the game screen, so each board theme gets its own
 recoloured version. The others are shown only on the map, the level card or result notes, which
-keep Notebook's paper in every theme.
+keep the kraft paper of Six Stones' look in every theme.
 
 Boss pictures use the core's three names: `smug`, `attacking` (the boss doing its trick) and
 `beaten`. The core's boss code looks for those names. Map lairs are always `lair` and
@@ -75,18 +78,18 @@ Boss pictures use the core's three names: `smug`, `attacking` (the boss doing it
 
 The gnome, the opponent of every ordinary level. Its face changes with the moment of the game.
 
-> A character sheet of one small cartoon gnome, drawn six times in a grid of three columns and
-> two rows, each one separate with space around it. Only its head and shoulders: a round face, a
-> big round nose, a short fluffy beard, and a tall pointed hat whose tip bends over to one side,
-> so the whole gnome is about as wide as it is tall. It has two large round eyes with white
-> eyeballs and dark pupils, and short eyebrows. A small flat oval shadow of pale blue hatching
-> lies under each one. The six faces: happy with a wide smile; smug with heavy half-closed eyelids
-> and a lopsided grin; worried with raised eyebrows and a wavy mouth; upset with a frown and one
-> teardrop; surprised with round eyes and a small round open mouth; sulking with eyes looking
-> aside and a flat wavy mouth. Drawn as clean ballpoint pen lines with straight parallel hatching
-> for shading. Use only these colours: blue ink #1F4E9C for the hat, the outlines and the
-> shoulders, pale blue #BCCBEA for the beard, the shadow and the hatching, pale red #ECBEB7 for
-> the nose, and white for the eyeballs. Transparent background. No paper texture, no letters, no
+> A character sheet of one small cartoon gnome, drawn six times in a grid of three columns and two
+> rows, each one separate with space around it. Only its head and shoulders: a round face, a big
+> round nose, a short fluffy beard, and a tall pointed hat whose tip bends over to one side, so the
+> whole gnome is about as wide as it is tall. It has two large round eyes with white eyeballs and
+> dark pupils, and short eyebrows. A small flat oval shadow of pale moss-green hatching lies under
+> each one. The six faces: happy with a wide smile; smug with heavy half-closed eyelids and a
+> lopsided grin; worried with raised eyebrows and a wavy mouth; upset with a frown and one teardrop;
+> surprised with round eyes and a small round open mouth; sulking with eyes looking aside and a flat
+> wavy mouth. Drawn as clean ballpoint pen lines with straight parallel hatching for shading. Use
+> only these colours: dark moss-green ink #182C13 for the hat, the outlines and the shoulders, pale
+> moss-green #B9C49F for the beard, the shadow and the hatching, pale ember-orange #E3B693 for the
+> nose, and white for the eyeballs. Transparent background. No paper texture, no letters, no
 > numbers, no signature.
 
 | Picture names, in order | Files |
@@ -101,19 +104,19 @@ The gnome's look for each computer strength, on the level card and above the boa
 gnome's six moods). Add it to the same message as the prompt below, so the gnome looks the same.
 Make Prompt 1 first if you don't have it yet.
 
-> A character sheet of the same small cartoon gnome as in the attached sheet, drawn three times
-> side by side, each one separate with space around it. Only its head and shoulders: a round face,
-> a big round nose, a short fluffy beard and a tall pointed hat whose tip bends over to one side,
-> two large round eyes with white eyeballs and dark pupils. A small flat oval shadow of pale blue
+> A character sheet of the same small cartoon gnome as in the attached sheet, drawn three times side
+> by side, each one separate with space around it. Only its head and shoulders: a round face, a big
+> round nose, a short fluffy beard and a tall pointed hat whose tip bends over to one side, two
+> large round eyes with white eyeballs and dark pupils. A small flat oval shadow of pale moss-green
 > hatching lies under each one. Left: relaxed and sleepy, eyes half closed, a soft smile, the hat
 > drooping over one eye, a tiny lit candle in a holder beside it. Middle: calm and attentive, eyes
 > wide open, a small confident smile. Right: sharp and focused, one eye looking through a small
 > round magnifying glass, eyebrows pulled down, mouth a straight determined line. Drawn as clean
-> ballpoint pen lines with straight parallel hatching for shading. Use only these colours: blue
-> ink #1F4E9C for the hat, the outlines and the shoulders, pale blue #BCCBEA for the beard, the
-> shadow and the hatching, pale red #ECBEB7 for the nose, red ink #C0392B for the candle and the
-> magnifying glass's handle, and white for the eyeballs. Transparent background. No paper texture,
-> no letters, no numbers, no signature.
+> ballpoint pen lines with straight parallel hatching for shading. Use only these colours: dark
+> moss-green ink #182C13 for the hat, the outlines and the shoulders, pale moss-green #B9C49F for
+> the beard, the shadow and the hatching, pale ember-orange #E3B693 for the nose, ember-orange ink
+> #9E470A for the candle and the magnifying glass's handle, and white for the eyeballs. Transparent
+> background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -123,26 +126,26 @@ Make Prompt 1 first if you don't have it yet.
 
 All seven charms on one sheet, so they match. They show on the level card, on the charm reveal
 after a boss and on the Charms page. They must read at 48 dp: simple, bold shapes. The player's
-charms are drawn in the player's red.
+charms are drawn in the player's ember.
 
 **Attach:** `~/Six Stones art/sheets/opponent-moods.png`, the sheet you kept from Prompt 1 (the
 gnome's six moods). Add it to the same message as the prompt below, so the gnome charm looks
 like the same gnome.
 
-> A sheet of seven separate small doodles of magic charms, laid out in a loose grid with plenty
-> of empty space between them, nothing touching or overlapping. Each one is a simple, bold shape
-> that reads clearly when very small: a pair of small scissors cutting a short piece of thread,
-> two cut ends curling away; a small glass jar with a cork and three fireflies inside, short
-> straight lines around the jar for their light; a small gnome like the one in the attached sheet,
-> full body, carrying a length of thread over its shoulder like a rope; a small magpie in flight
-> with a short thread in its beak; a small round pebble with a patch of moss on top; a small round
-> owl asleep, eyes closed, with two small curled sleep swirls above it; two small squirrels facing
-> each other, both holding one little wooden spindle with thread wound on it. Drawn as clean
-> ballpoint pen lines of even weight with round ends, shaded with straight parallel hatching, like
-> doodles in the margin of a school notebook. The scissors, the jar, the gnome's hat and clothes,
-> the magpie, the pebble, the owl and the squirrels in red ink #C0392B with pale red #ECBEB7
-> hatching. The threads, the moss, the fireflies and the gnome's beard in blue ink #1F4E9C with
-> pale blue #BCCBEA hatching. White only for eyeballs. Use only these colours. Flat colours, no
+> A sheet of seven separate small doodles of magic charms, laid out in a loose grid with plenty of
+> empty space between them, nothing touching or overlapping. Each one is a simple, bold shape that
+> reads clearly when very small: a pair of small scissors cutting a short piece of thread, two cut
+> ends curling away; a small glass jar with a cork and three fireflies inside, short straight lines
+> around the jar for their light; a small gnome like the one in the attached sheet, full body,
+> carrying a length of thread over its shoulder like a rope; a small magpie in flight with a short
+> thread in its beak; a small round pebble with a patch of moss on top; a small round owl asleep,
+> eyes closed, with two small curled sleep swirls above it; two small squirrels facing each other,
+> both holding one little wooden spindle with thread wound on it. Drawn as clean ballpoint pen lines
+> of even weight with round ends, shaded with straight parallel hatching, like doodles in the margin
+> of a school notebook. The scissors, the jar, the gnome's hat and clothes, the magpie, the pebble,
+> the owl and the squirrels in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. The
+> threads, the moss, the fireflies and the gnome's beard in dark moss-green ink #182C13 with pale
+> moss-green #B9C49F hatching. White only for eyeballs. Use only these colours. Flat colours, no
 > gradients, no glow. Transparent background. No paper texture, no letters, no numbers, no
 > signature.
 
@@ -156,10 +159,10 @@ like the same gnome.
 > nothing touching or overlapping: a small wooden treasure chest with metal corners, closed; the
 > same chest open, with a soft burst of short straight lines above it. Drawn as clean ballpoint pen
 > lines of even weight with round ends, shaded with straight parallel hatching, like doodles in the
-> margin of a school notebook. The chests in red ink #C0392B with pale red #ECBEB7 hatching, the
-> metal corners and the burst in blue ink #1F4E9C with pale blue #BCCBEA. Use only these four
-> colours. Flat colours, no gradients. Transparent background. No paper texture, no letters, no
-> numbers, no signature.
+> margin of a school notebook. The chests in ember-orange ink #9E470A with pale ember-orange #E3B693
+> hatching, the metal corners and the burst in dark moss-green ink #182C13 with pale moss-green
+> #B9C49F. Use only these four colours. Flat colours, no gradients. Transparent background. No paper
+> texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -171,12 +174,12 @@ A starting point for the app icon. Under the core's rules a person redraws the i
 and the draft and the final both get a reverse image search (Google Lens and TinEye). This sheet
 stays in `docs/design/` as a reference, with its register row starting "Reference:".
 
-> A square app icon concept on a plain cream background: a red pointed gnome hat with its tip bent
-> to one side, sitting on top of a triangle made of three round ink dots joined by three straight
-> pen lines. Bold, simple, centred, readable at a very small size. Drawn as clean ballpoint pen
-> lines with straight parallel hatching. Use only red ink #C0392B, blue ink #1F4E9C, pale red
-> #ECBEB7 and pale blue #BCCBEA on a cream #FBF7EE background. Flat colours, no gradients, no
-> letters, no numbers, no signature.
+> A square app icon concept on a plain warm kraft-paper background: a ember-orange pointed gnome hat
+> with its tip bent to one side, sitting on top of a triangle made of three round ink dots joined by
+> three straight pen lines. Bold, simple, centred, readable at a very small size. Drawn as clean
+> ballpoint pen lines with straight parallel hatching. Use only ember-orange ink #9E470A, dark
+> moss-green ink #182C13, pale ember-orange #E3B693 and pale moss-green #B9C49F on a warm kraft
+> #EDE1C8 background. Flat colours, no gradients, no letters, no numbers, no signature.
 
 | Picture names | Files |
 | --- | --- |
@@ -186,19 +189,20 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 
 ### Prompt 6: `boss-world-1` (themed): Thistle, the hedgehog
 
-> A character sheet of one cartoon creature, drawn three times side by side, each one separate
-> with space around it. The creature is a round hedgehog sitting up, its coat of short spines drawn
-> as many small strokes, a pointed snout with a round nose, two small front paws, and a small red
-> apple stuck on the spines on top of its head like a crown. Its face has two large round eyes with
-> white eyeballs and dark pupils and thick angry eyebrows. A small flat oval shadow of pale blue
-> hatching lies under it. Left: smug, eyes half closed, a wide toothy grin, paws folded on its
-> belly. Middle: doing its trick, leaning forward, eyes wide, mouth open in a shout, a short piece
-> of thread snapped in its paws, the two cut ends flying apart. Right: beaten, curled halfway into a
-> ball and tilted to one side, eyes closed in two small curved lines, the apple rolling off. Drawn
-> as clean ballpoint pen lines with straight parallel hatching for shading. Use only these colours:
-> blue ink #1F4E9C for the hedgehog and the thread, pale blue #BCCBEA for its belly, the shadow and
-> the hatching, red ink #C0392B and pale red #ECBEB7 for the apple, and white for the eyeballs and
-> the teeth. Transparent background. No paper texture, no letters, no numbers, no signature.
+> A character sheet of one cartoon creature, drawn three times side by side, each one separate with
+> space around it. The creature is a round hedgehog sitting up, its coat of short spines drawn as
+> many small strokes, a pointed snout with a round nose, two small front paws, and a small
+> ember-orange apple stuck on the spines on top of its head like a crown. Its face has two large
+> round eyes with white eyeballs and dark pupils and thick angry eyebrows. A small flat oval shadow
+> of pale moss-green hatching lies under it. Left: smug, eyes half closed, a wide toothy grin, paws
+> folded on its belly. Middle: doing its trick, leaning forward, eyes wide, mouth open in a shout, a
+> short piece of thread snapped in its paws, the two cut ends flying apart. Right: beaten, curled
+> halfway into a ball and tilted to one side, eyes closed in two small curved lines, the apple
+> rolling off. Drawn as clean ballpoint pen lines with straight parallel hatching for shading. Use
+> only these colours: dark moss-green ink #182C13 for the hedgehog and the thread, pale moss-green
+> #B9C49F for its belly, the shadow and the hatching, ember-orange ink #9E470A and pale ember-orange
+> #E3B693 for the apple, and white for the eyeballs and the teeth. Transparent background. No paper
+> texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -212,10 +216,10 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 > shell; a low rounded hedge; a gently rolling hill; a small fluffy cloud; three small grass tufts
 > of different heights. Drawn as clean ballpoint pen lines of even weight with round ends, shaded
 > with straight parallel hatching, like doodles in the margin of a school notebook. The clover, the
-> moss, the fern, the snail, the hedge, the cloud and the grass in blue ink #1F4E9C with pale blue
-> #BCCBEA hatching. The daisies, the ladybird and the hill in red ink #C0392B with pale red #ECBEB7
-> hatching. Use only these four colours. Flat colours, no gradients. Transparent background. No
-> paper texture, no letters, no numbers, no signature.
+> moss, the fern, the snail, the hedge, the cloud and the grass in dark moss-green ink #182C13 with
+> pale moss-green #B9C49F hatching. The daisies, the ladybird and the hill in ember-orange ink
+> #9E470A with pale ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no
+> gradients. Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -225,13 +229,14 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a big hollow log lying on the ground under a low
-> hedge, a dark round opening at one end, a small red pennant flag on a stick on top of it; the
-> same log with the flag fallen on the ground beside it; a ring of six small standing stones seen
-> from slightly above. Drawn as clean ballpoint pen lines of even weight with round ends, shaded
-> with straight parallel hatching, like doodles in the margin of a school notebook. The logs, the
-> hedges and the stones in blue ink #1F4E9C with pale blue #BCCBEA hatching. The flags in red ink
-> #C0392B with pale red #ECBEB7 hatching. Use only these four colours. Flat colours, no gradients.
-> Transparent background. No paper texture, no letters, no numbers, no signature.
+> hedge, a dark round opening at one end, a small ember-orange pennant flag on a stick on top of it;
+> the same log with the flag fallen on the ground beside it; a ring of six small standing stones
+> seen from slightly above. Drawn as clean ballpoint pen lines of even weight with round ends,
+> shaded with straight parallel hatching, like doodles in the margin of a school notebook. The logs,
+> the hedges and the stones in dark moss-green ink #182C13 with pale moss-green #B9C49F hatching.
+> The flags in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. Use only these four
+> colours. Flat colours, no gradients. Transparent background. No paper texture, no letters, no
+> numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -241,20 +246,21 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 
 ### Prompt 9: `boss-world-2` (themed): Bog Wisp
 
-> A character sheet of one cartoon creature, drawn three times side by side, each one separate
-> with space around it. The creature is a floating will-o'-the-wisp: a soft teardrop-shaped flame
-> of blue ink, round at the bottom, its tip curling over to one side, with two small wispy arms. A
-> tiny red lantern hangs from its curled tip like a crown. It is about as wide as it is tall. Its
-> face has two large round eyes with white eyeballs and dark pupils and thick angry eyebrows. A
-> small flat oval shadow of pale blue hatching lies under it. Left: smug, eyes half closed, a wide
-> toothy grin, arms crossed. Middle: doing its trick, leaning forward, cheeks puffed, blowing out
-> two small round clouds of fog drawn as curling swirls. Right: beaten, shrunk smaller and tilted
-> to one side, its flame drooping, eyes closed in two small curved lines, the lantern slipping off
-> its tip. Each wisp stands alone on the empty background, with no dark sky or marsh behind it.
-> Drawn as clean ballpoint pen lines with straight parallel hatching for shading. Use only these
-> colours: blue ink #1F4E9C for the wisp, pale blue #BCCBEA for the fog clouds, the shadow and the
-> hatching, red ink #C0392B and pale red #ECBEB7 for the lantern, and white for the eyeballs and
-> the teeth. Transparent background. No paper texture, no letters, no numbers, no signature.
+> A character sheet of one cartoon creature, drawn three times side by side, each one separate with
+> space around it. The creature is a floating will-o'-the-wisp: a soft teardrop-shaped flame of dark
+> moss-green ink, round at the bottom, its tip curling over to one side, with two small wispy arms.
+> A tiny ember-orange lantern hangs from its curled tip like a crown. It is about as wide as it is
+> tall. Its face has two large round eyes with white eyeballs and dark pupils and thick angry
+> eyebrows. A small flat oval shadow of pale moss-green hatching lies under it. Left: smug, eyes
+> half closed, a wide toothy grin, arms crossed. Middle: doing its trick, leaning forward, cheeks
+> puffed, blowing out two small round clouds of fog drawn as curling swirls. Right: beaten, shrunk
+> smaller and tilted to one side, its flame drooping, eyes closed in two small curved lines, the
+> lantern slipping off its tip. Each wisp stands alone on the empty background, with no dark sky or
+> marsh behind it. Drawn as clean ballpoint pen lines with straight parallel hatching for shading.
+> Use only these colours: dark moss-green ink #182C13 for the wisp, pale moss-green #B9C49F for the
+> fog clouds, the shadow and the hatching, ember-orange ink #9E470A and pale ember-orange #E3B693
+> for the lantern, and white for the eyeballs and the teeth. Transparent background. No paper
+> texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -263,15 +269,15 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 ### Prompt 10: `map-world-2-nature`
 
 > A sheet of separate small marsh doodles, laid out in a loose grid with plenty of empty space
-> between them, nothing touching or overlapping: a clump of tall reeds and cattails; three lily
-> pads with a small frog sitting on one; a heron standing on one leg; a bare crooked dead tree; two
+> between them, nothing touching or overlapping: a clump of tall reeds and cattails; three lily pads
+> with a small frog sitting on one; a heron standing on one leg; a bare crooked dead tree; two
 > curling swirls of fog; a dragonfly; a clump of marsh grass; a small rowing boat half hidden in
 > reeds. Drawn as clean ballpoint pen lines of even weight with round ends, shaded with straight
 > parallel hatching, like doodles in the margin of a school notebook. The reeds, the lily pads, the
-> heron, the dead tree, the fog swirls and the marsh grass in blue ink #1F4E9C with pale blue
-> #BCCBEA hatching. The frog, the dragonfly and the boat in red ink #C0392B with pale red #ECBEB7
-> hatching. Use only these four colours. Flat colours, no gradients. Transparent background. No
-> paper texture, no letters, no numbers, no signature.
+> heron, the dead tree, the fog swirls and the marsh grass in dark moss-green ink #182C13 with pale
+> moss-green #B9C49F hatching. The frog, the dragonfly and the boat in ember-orange ink #9E470A with
+> pale ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no gradients.
+> Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -282,14 +288,14 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a small crooked wooden hut standing on four stilts
 > in still water, a pointed roof, one round window, two curling swirls of fog around its stilts and
-> a red pennant flag on the roof; the same hut with the fog gone and the flag fallen; a short
-> wooden boardwalk of planks leading over the water. Each doodle stands alone on the empty
+> a ember-orange pennant flag on the roof; the same hut with the fog gone and the flag fallen; a
+> short wooden boardwalk of planks leading over the water. Each doodle stands alone on the empty
 > background. Drawn as clean ballpoint pen lines of even weight with round ends, shaded with
 > straight parallel hatching, like doodles in the margin of a school notebook. The huts, the water,
-> the fog and the boardwalk in blue ink #1F4E9C with pale blue #BCCBEA hatching. The flags and the
-> hut roofs in red ink #C0392B with pale red #ECBEB7 hatching. Use only these four colours. Flat
-> colours, no gradients. Transparent background. No paper texture, no letters, no numbers, no
-> signature.
+> the fog and the boardwalk in dark moss-green ink #182C13 with pale moss-green #B9C49F hatching.
+> The flags and the hut roofs in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching.
+> Use only these four colours. Flat colours, no gradients. Transparent background. No paper texture,
+> no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -306,21 +312,21 @@ picture.
 gnome's six moods). Add it to the same message as the prompt below, so the Gnome Gang look like
 the gnome's bigger brothers.
 
-> A character sheet of three cartoon gnomes of the same kind as in the attached sheet, but older
-> and bigger, drawn as one group three times side by side, each group separate with space around
-> it. In each group the three gnomes stand shoulder to shoulder, touching, the middle one a little
-> taller. Each has a red pointed hat worn like a crown, a big round nose, a fluffy beard, a short
+> A character sheet of three cartoon gnomes of the same kind as in the attached sheet, but older and
+> bigger, drawn as one group three times side by side, each group separate with space around it. In
+> each group the three gnomes stand shoulder to shoulder, touching, the middle one a little taller.
+> Each has a ember-orange pointed hat worn like a crown, a big round nose, a fluffy beard, a short
 > round body and two small hands. Their faces have large round eyes with white eyeballs and dark
 > pupils and thick angry eyebrows. Each group is about as wide as it is tall. A small flat oval
-> shadow of pale blue hatching lies under each group. Left: smug, eyes half closed, wide toothy
-> grins, arms folded. Middle: doing their trick, two of them carrying one long thread between them
-> like a rope, the third pointing ahead with its mouth open in a shout. Right: beaten, tumbled in a
-> heap, eyes closed in small curved lines, their red hats slipping off. Drawn as clean ballpoint
-> pen lines with straight parallel hatching for shading. Use only these colours: blue ink #1F4E9C
-> for the gnomes' bodies, outlines and the thread, pale blue #BCCBEA for the beards, the shadows
-> and the hatching, red ink #C0392B and pale red #ECBEB7 for the hats and the noses, and white for
-> the eyeballs and the teeth. Transparent background. No paper texture, no letters, no numbers, no
-> signature.
+> shadow of pale moss-green hatching lies under each group. Left: smug, eyes half closed, wide
+> toothy grins, arms folded. Middle: doing their trick, two of them carrying one long thread between
+> them like a rope, the third pointing ahead with its mouth open in a shout. Right: beaten, tumbled
+> in a heap, eyes closed in small curved lines, their ember-orange hats slipping off. Drawn as clean
+> ballpoint pen lines with straight parallel hatching for shading. Use only these colours: dark
+> moss-green ink #182C13 for the gnomes' bodies, outlines and the thread, pale moss-green #B9C49F
+> for the beards, the shadows and the hatching, ember-orange ink #9E470A and pale ember-orange
+> #E3B693 for the hats and the noses, and white for the eyeballs and the teeth. Transparent
+> background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -331,14 +337,14 @@ the gnome's bigger brothers.
 > A sheet of separate small woodland doodles, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a group of three toadstools of different heights
 > with spotted caps; a cluster of round puffballs; an old tree stump with rings on top; three
-> acorns; a round beetle; a small lantern hanging from a bent stick; a small pile of fallen
-> leaves; one tiny toadstool. Drawn as clean ballpoint pen lines of even weight with round ends,
-> shaded with straight parallel hatching, like doodles in the margin of a school notebook. The
-> puffballs, the stump, the acorns, the beetle, the stick and the leaves in blue ink #1F4E9C with
-> pale blue #BCCBEA hatching. The toadstool caps, the tiny toadstool and the lantern in red ink
-> #C0392B with pale red #ECBEB7 hatching; the toadstool stems in blue. Use only these four colours.
-> Flat colours, no gradients. Transparent background. No paper texture, no letters, no numbers, no
-> signature.
+> acorns; a round beetle; a small lantern hanging from a bent stick; a small pile of fallen leaves;
+> one tiny toadstool. Drawn as clean ballpoint pen lines of even weight with round ends, shaded with
+> straight parallel hatching, like doodles in the margin of a school notebook. The puffballs, the
+> stump, the acorns, the beetle, the stick and the leaves in dark moss-green ink #182C13 with pale
+> moss-green #B9C49F hatching. The toadstool caps, the tiny toadstool and the lantern in
+> ember-orange ink #9E470A with pale ember-orange #E3B693 hatching; the toadstool stems in moss
+> green. Use only these four colours. Flat colours, no gradients. Transparent background. No paper
+> texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -347,15 +353,16 @@ the gnome's bigger brothers.
 ### Prompt 14: `map-world-3-places`
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
-> between them, nothing touching or overlapping: a house made from one big toadstool, a round
-> wooden door and a small round window in its stem, a spotted cap for a roof, a red pennant flag on
-> top of the cap; the same toadstool house with its door open and the flag fallen; a fairy ring of
-> tiny mushrooms in a circle on the grass. Drawn as clean ballpoint pen lines of even weight with
+> between them, nothing touching or overlapping: a house made from one big toadstool, a round wooden
+> door and a small round window in its stem, a spotted cap for a roof, a ember-orange pennant flag
+> on top of the cap; the same toadstool house with its door open and the flag fallen; a fairy ring
+> of tiny mushrooms in a circle on the grass. Drawn as clean ballpoint pen lines of even weight with
 > round ends, shaded with straight parallel hatching, like doodles in the margin of a school
-> notebook. The stems, the doors, the windows, the grass and the tiny mushrooms' stems in blue ink
-> #1F4E9C with pale blue #BCCBEA hatching. The caps, the tiny mushrooms' caps and the flags in red
-> ink #C0392B with pale red #ECBEB7 hatching. Use only these four colours. Flat colours, no
-> gradients. Transparent background. No paper texture, no letters, no numbers, no signature.
+> notebook. The stems, the doors, the windows, the grass and the tiny mushrooms' stems in dark
+> moss-green ink #182C13 with pale moss-green #B9C49F hatching. The caps, the tiny mushrooms' caps
+> and the flags in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. Use only these
+> four colours. Flat colours, no gradients. Transparent background. No paper texture, no letters, no
+> numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -365,20 +372,20 @@ the gnome's bigger brothers.
 
 ### Prompt 15: `boss-world-4` (themed): Magpie
 
-> A character sheet of one cartoon creature, drawn three times side by side, each one separate
-> with space around it. The creature is a plump round magpie standing on two thin legs, a long
-> straight tail, dark feathers on its head, back and wings and pale feathers on its belly, and a red
+> A character sheet of one cartoon creature, drawn three times side by side, each one separate with
+> space around it. The creature is a plump round magpie standing on two thin legs, a long straight
+> tail, dark feathers on its head, back and wings and pale feathers on its belly, and a ember-orange
 > bottle cap worn on its head like a crown. It is about as wide as it is tall. Its face has two
 > large round eyes with white eyeballs and dark pupils and thick angry eyebrows, and a short pointed
-> beak. A small flat oval shadow of pale blue hatching lies under it. Left: smug, eyes half closed,
-> chest puffed out, a wing folded across its belly. Middle: doing its trick, wings spread wide,
-> beak open in a shout, a short thread dangling from its beak and another from one foot. Right:
-> beaten, sitting down tilted to one side, feathers ruffled, eyes closed in two small curved lines,
-> the bottle cap slipping off. Drawn as clean ballpoint pen lines with straight parallel hatching
-> for shading. Use only these colours: blue ink #1F4E9C for the dark feathers, the beak, the legs
-> and the threads, pale blue #BCCBEA for the belly, the shadow and the hatching, red ink #C0392B
-> and pale red #ECBEB7 for the bottle cap, and white for the eyeballs. Transparent background. No
-> paper texture, no letters, no numbers, no signature.
+> beak. A small flat oval shadow of pale moss-green hatching lies under it. Left: smug, eyes half
+> closed, chest puffed out, a wing folded across its belly. Middle: doing its trick, wings spread
+> wide, beak open in a shout, a short thread dangling from its beak and another from one foot.
+> Right: beaten, sitting down tilted to one side, feathers ruffled, eyes closed in two small curved
+> lines, the bottle cap slipping off. Drawn as clean ballpoint pen lines with straight parallel
+> hatching for shading. Use only these colours: dark moss-green ink #182C13 for the dark feathers,
+> the beak, the legs and the threads, pale moss-green #B9C49F for the belly, the shadow and the
+> hatching, ember-orange ink #9E470A and pale ember-orange #E3B693 for the bottle cap, and white for
+> the eyeballs. Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -392,11 +399,11 @@ the gnome's bigger brothers.
 > blowing in the wind; two curling swirls of wind; a weathervane with an arrow on a pole; a
 > dandelion clock with a few seeds flying off; a short bend of a river with ripples; a single
 > feather. Drawn as clean ballpoint pen lines of even weight with round ends, shaded with straight
-> parallel hatching, like doodles in the margin of a school notebook. The willows, the wind
-> swirls, the dandelion, the river and the feather in blue ink #1F4E9C with pale blue #BCCBEA
-> hatching. The kite, the blowing leaves and the weathervane in red ink #C0392B with pale red
-> #ECBEB7 hatching. Use only these four colours. Flat colours, no gradients. Transparent
-> background. No paper texture, no letters, no numbers, no signature.
+> parallel hatching, like doodles in the margin of a school notebook. The willows, the wind swirls,
+> the dandelion, the river and the feather in dark moss-green ink #182C13 with pale moss-green
+> #B9C49F hatching. The kite, the blowing leaves and the weathervane in ember-orange ink #9E470A
+> with pale ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no gradients.
+> Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -406,14 +413,14 @@ the gnome's bigger brothers.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a big untidy nest of twigs high in the top of a
-> willow tree, a few small shiny trinkets in it (a button, a ring, a key), a red pennant flag
-> sticking out of the nest; the same nest with the trinkets scattered on the ground below and the
-> flag fallen; a small arched wooden footbridge over a stream. Drawn as clean ballpoint pen lines of
-> even weight with round ends, shaded with straight parallel hatching, like doodles in the margin
-> of a school notebook. The trees, the nests, the stream and the bridge in blue ink #1F4E9C with
-> pale blue #BCCBEA hatching. The flags and the trinkets in red ink #C0392B with pale red #ECBEB7
-> hatching. Use only these four colours. Flat colours, no gradients. Transparent background. No
-> paper texture, no letters, no numbers, no signature.
+> willow tree, a few small shiny trinkets in it (a button, a ring, a key), a ember-orange pennant
+> flag sticking out of the nest; the same nest with the trinkets scattered on the ground below and
+> the flag fallen; a small arched wooden footbridge over a stream. Drawn as clean ballpoint pen
+> lines of even weight with round ends, shaded with straight parallel hatching, like doodles in the
+> margin of a school notebook. The trees, the nests, the stream and the bridge in dark moss-green
+> ink #182C13 with pale moss-green #B9C49F hatching. The flags and the trinkets in ember-orange ink
+> #9E470A with pale ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no
+> gradients. Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -423,19 +430,20 @@ the gnome's bigger brothers.
 
 ### Prompt 18: `boss-world-5` (themed): Mossback, the troll
 
-> A character sheet of one cartoon creature, drawn three times side by side, each one separate
-> with space around it. The creature is a squat round troll covered in moss drawn as small curly
-> strokes, a few small flat stones on its back, big hands, a wide flat nose, and a small red flower
+> A character sheet of one cartoon creature, drawn three times side by side, each one separate with
+> space around it. The creature is a squat round troll covered in moss drawn as small curly strokes,
+> a few small flat stones on its back, big hands, a wide flat nose, and a small ember-orange flower
 > growing from the moss on its head like a crown. It is about as wide as it is tall. Its face has
 > two large round eyes with white eyeballs and dark pupils and thick angry eyebrows. A small flat
-> oval shadow of pale blue hatching lies under it. Left: smug, eyes half closed, a wide toothy grin,
-> hands on its belly. Middle: doing its trick, leaning forward, mouth open in a shout, dropping two
-> small pebbles from its raised hands. Right: beaten, slumped and tilted to one side, eyes closed
-> in two small curved lines, the flower drooping and falling off. Drawn as clean ballpoint pen lines
-> with straight parallel hatching for shading. Use only these colours: blue ink #1F4E9C for the
-> troll and the pebbles, pale blue #BCCBEA for the moss, the shadow and the hatching, red ink
-> #C0392B and pale red #ECBEB7 for the flower, and white for the eyeballs and the teeth.
-> Transparent background. No paper texture, no letters, no numbers, no signature.
+> oval shadow of pale moss-green hatching lies under it. Left: smug, eyes half closed, a wide toothy
+> grin, hands on its belly. Middle: doing its trick, leaning forward, mouth open in a shout,
+> dropping two small pebbles from its raised hands. Right: beaten, slumped and tilted to one side,
+> eyes closed in two small curved lines, the flower drooping and falling off. Drawn as clean
+> ballpoint pen lines with straight parallel hatching for shading. Use only these colours: dark
+> moss-green ink #182C13 for the troll and the pebbles, pale moss-green #B9C49F for the moss, the
+> shadow and the hatching, ember-orange ink #9E470A and pale ember-orange #E3B693 for the flower,
+> and white for the eyeballs and the teeth. Transparent background. No paper texture, no letters, no
+> numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -446,13 +454,13 @@ the gnome's bigger brothers.
 > A sheet of separate small brookside doodles, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a group of rounded river stones; a short band of
 > flowing stream with ripples; a jumping fish with a small splash; a wooden water wheel; a cairn of
-> stacked flat stones; an otter floating on its back; a rock with a patch of moss; a small
-> waterfall over two rocks. Drawn as clean ballpoint pen lines of even weight with round ends,
-> shaded with straight parallel hatching, like doodles in the margin of a school notebook. The
-> stones, the stream, the cairn, the mossy rock and the waterfall in blue ink #1F4E9C with pale
-> blue #BCCBEA hatching. The fish, the water wheel and the otter in red ink #C0392B with pale red
-> #ECBEB7 hatching. Use only these four colours. Flat colours, no gradients. Transparent
-> background. No paper texture, no letters, no numbers, no signature.
+> stacked flat stones; an otter floating on its back; a rock with a patch of moss; a small waterfall
+> over two rocks. Drawn as clean ballpoint pen lines of even weight with round ends, shaded with
+> straight parallel hatching, like doodles in the margin of a school notebook. The stones, the
+> stream, the cairn, the mossy rock and the waterfall in dark moss-green ink #182C13 with pale
+> moss-green #B9C49F hatching. The fish, the water wheel and the otter in ember-orange ink #9E470A
+> with pale ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no gradients.
+> Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -462,13 +470,13 @@ the gnome's bigger brothers.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: an old arched stone bridge over a stream, a dark
-> cave opening under it, a red pennant flag on the top of the arch; the same bridge with the flag
-> fallen; a line of stepping stones across a stream. Drawn as clean ballpoint pen lines of even
-> weight with round ends, shaded with straight parallel hatching, like doodles in the margin of a
-> school notebook. The bridges, the streams and the stepping stones in blue ink #1F4E9C with pale
-> blue #BCCBEA hatching. The flags in red ink #C0392B with pale red #ECBEB7 hatching. Use only
-> these four colours. Flat colours, no gradients. Transparent background. No paper texture, no
-> letters, no numbers, no signature.
+> cave opening under it, a ember-orange pennant flag on the top of the arch; the same bridge with
+> the flag fallen; a line of stepping stones across a stream. Drawn as clean ballpoint pen lines of
+> even weight with round ends, shaded with straight parallel hatching, like doodles in the margin of
+> a school notebook. The bridges, the streams and the stepping stones in dark moss-green ink #182C13
+> with pale moss-green #B9C49F hatching. The flags in ember-orange ink #9E470A with pale
+> ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no gradients.
+> Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -478,19 +486,20 @@ the gnome's bigger brothers.
 
 ### Prompt 21: `boss-world-6` (themed): Sleepy Owl
 
-> A character sheet of one cartoon creature, drawn three times side by side, each one separate
-> with space around it. The creature is a fluffy round owl with two small ear tufts, short wings and
-> a small hooked beak, wearing a red nightcap with a bobble like a crown. It is about as wide as it
-> is tall. Its face has two large round eyes with white eyeballs and dark pupils and thick angry
-> eyebrows. A small flat oval shadow of pale blue hatching lies under it. Left: smug, eyes half
-> closed and sleepy, a wide sly smile under its beak. Middle: doing its trick, pretending to sleep
-> with one eye open and peeking, two small curled sleep swirls floating above it. Right: beaten,
-> toppled backwards and tilted to one side, eyes closed in two small curved lines, the nightcap
-> slipping off. Each owl stands alone on the empty background, with no night sky behind it. Drawn
-> as clean ballpoint pen lines with straight parallel hatching for shading. Use only these colours:
-> blue ink #1F4E9C for the owl, pale blue #BCCBEA for its chest, the sleep swirls, the shadow and
-> the hatching, red ink #C0392B and pale red #ECBEB7 for the nightcap, and white for the eyeballs.
-> Transparent background. No paper texture, no letters, no numbers, no signature.
+> A character sheet of one cartoon creature, drawn three times side by side, each one separate with
+> space around it. The creature is a fluffy round owl with two small ear tufts, short wings and a
+> small hooked beak, wearing a ember-orange nightcap with a bobble like a crown. It is about as wide
+> as it is tall. Its face has two large round eyes with white eyeballs and dark pupils and thick
+> angry eyebrows. A small flat oval shadow of pale moss-green hatching lies under it. Left: smug,
+> eyes half closed and sleepy, a wide sly smile under its beak. Middle: doing its trick, pretending
+> to sleep with one eye open and peeking, two small curled sleep swirls floating above it. Right:
+> beaten, toppled backwards and tilted to one side, eyes closed in two small curved lines, the
+> nightcap slipping off. Each owl stands alone on the empty background, with no night sky behind it.
+> Drawn as clean ballpoint pen lines with straight parallel hatching for shading. Use only these
+> colours: dark moss-green ink #182C13 for the owl, pale moss-green #B9C49F for its chest, the sleep
+> swirls, the shadow and the hatching, ember-orange ink #9E470A and pale ember-orange #E3B693 for
+> the nightcap, and white for the eyeballs. Transparent background. No paper texture, no letters, no
+> numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -500,15 +509,15 @@ the gnome's bigger brothers.
 
 > A sheet of separate small night-woodland doodles, laid out in a loose grid with plenty of empty
 > space between them, nothing touching or overlapping: a crescent moon; two five-pointed stars side
-> by side; four small twinkling stars drawn as short crosses; a moth with round spotted wings; a
-> fox curled up asleep; a stem of bell-shaped flowers; a tall pine tree; a single owl feather. Each
+> by side; four small twinkling stars drawn as short crosses; a moth with round spotted wings; a fox
+> curled up asleep; a stem of bell-shaped flowers; a tall pine tree; a single owl feather. Each
 > doodle stands alone on the empty background, with no dark sky behind it. Drawn as clean ballpoint
 > pen lines of even weight with round ends, shaded with straight parallel hatching, like doodles in
-> the margin of a school notebook. The moon, the twinkling stars, the moth, the pine and the
-> feather in blue ink #1F4E9C with pale blue #BCCBEA hatching. The two stars, the fox and the bell
-> flowers in red ink #C0392B with pale red #ECBEB7 hatching. Use only these four colours. Flat
-> colours, no gradients. Transparent background. No paper texture, no letters, no numbers, no
-> signature.
+> the margin of a school notebook. The moon, the twinkling stars, the moth, the pine and the feather
+> in dark moss-green ink #182C13 with pale moss-green #B9C49F hatching. The two stars, the fox and
+> the bell flowers in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. Use only
+> these four colours. Flat colours, no gradients. Transparent background. No paper texture, no
+> letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -518,14 +527,14 @@ the gnome's bigger brothers.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: an old hollow oak tree with a round owl hole high
-> in its trunk and a red pennant flag on its top branch; the same oak with the flag fallen; a
-> lantern on a wooden post in a small clearing. Each doodle stands alone on the empty background,
+> in its trunk and a ember-orange pennant flag on its top branch; the same oak with the flag fallen;
+> a lantern on a wooden post in a small clearing. Each doodle stands alone on the empty background,
 > with no dark sky behind it. Drawn as clean ballpoint pen lines of even weight with round ends,
-> shaded with straight parallel hatching, like doodles in the margin of a school notebook. The
-> oaks, the post and the clearing in blue ink #1F4E9C with pale blue #BCCBEA hatching. The flags
-> and the lantern in red ink #C0392B with pale red #ECBEB7 hatching. Use only these four colours.
-> Flat colours, no gradients. Transparent background. No paper texture, no letters, no numbers, no
-> signature.
+> shaded with straight parallel hatching, like doodles in the margin of a school notebook. The oaks,
+> the post and the clearing in dark moss-green ink #182C13 with pale moss-green #B9C49F hatching.
+> The flags and the lantern in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. Use
+> only these four colours. Flat colours, no gradients. Transparent background. No paper texture, no
+> letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -539,17 +548,18 @@ The two squirrels of each pose touch, so they cut as one picture.
 
 > A character sheet of two cartoon squirrels drawn as one pair three times side by side, each pair
 > separate with space around it. In each pair the two squirrels sit side by side, touching, their
-> big bushy tails curling up behind them, each wearing a red acorn cap like a crown. Each pair is
-> about as wide as it is tall. Their faces have large round eyes with white eyeballs and dark pupils
-> and thick angry eyebrows, and two big front teeth. A small flat oval shadow of pale blue hatching
-> lies under each pair. Left: smug, eyes half closed, wide toothy grins, arms folded. Middle: doing
-> their trick, both leaning forward and pointing, each holding one short thread, mouths open in a
-> shout. Right: beaten, tangled together in their tails and tilted to one side, eyes closed in small
-> curved lines, the acorn caps slipping off. Drawn as clean ballpoint pen lines with straight
-> parallel hatching for shading. Use only these colours: blue ink #1F4E9C for the squirrels and the
-> threads, pale blue #BCCBEA for their bellies, the shadows and the hatching, red ink #C0392B and
-> pale red #ECBEB7 for the acorn caps, and white for the eyeballs and the teeth. Transparent
-> background. No paper texture, no letters, no numbers, no signature.
+> big bushy tails curling up behind them, each wearing a ember-orange acorn cap like a crown. Each
+> pair is about as wide as it is tall. Their faces have large round eyes with white eyeballs and
+> dark pupils and thick angry eyebrows, and two big front teeth. A small flat oval shadow of pale
+> moss-green hatching lies under each pair. Left: smug, eyes half closed, wide toothy grins, arms
+> folded. Middle: doing their trick, both leaning forward and pointing, each holding one short
+> thread, mouths open in a shout. Right: beaten, tangled together in their tails and tilted to one
+> side, eyes closed in small curved lines, the acorn caps slipping off. Drawn as clean ballpoint pen
+> lines with straight parallel hatching for shading. Use only these colours: dark moss-green ink
+> #182C13 for the squirrels and the threads, pale moss-green #B9C49F for their bellies, the shadows
+> and the hatching, ember-orange ink #9E470A and pale ember-orange #E3B693 for the acorn caps, and
+> white for the eyeballs and the teeth. Transparent background. No paper texture, no letters, no
+> numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -562,10 +572,10 @@ The two squirrels of each pose touch, so they cut as one picture.
 > a rope swing with a plank seat hanging from a branch; a short wooden ladder; a pile of nuts; a
 > pine cone; a wooden bucket on a rope. Drawn as clean ballpoint pen lines of even weight with round
 > ends, shaded with straight parallel hatching, like doodles in the margin of a school notebook. The
-> oak tree, the swing, the ladder and the pine cone in blue ink #1F4E9C with pale blue #BCCBEA
-> hatching. The oak leaves, the nuts and the bucket in red ink #C0392B with pale red #ECBEB7
-> hatching. Use only these four colours. Flat colours, no gradients. Transparent background. No
-> paper texture, no letters, no numbers, no signature.
+> oak tree, the swing, the ladder and the pine cone in dark moss-green ink #182C13 with pale
+> moss-green #B9C49F hatching. The oak leaves, the nuts and the bucket in ember-orange ink #9E470A
+> with pale ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no gradients.
+> Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -575,13 +585,14 @@ The two squirrels of each pose touch, so they cut as one picture.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: two oak trees side by side joined by a rope bridge,
-> a small treehouse in one of them and a red pennant flag on the treehouse roof; the same two oaks
-> with the flag fallen; a tree trunk with a small arched door in a knot-hole. Drawn as clean
-> ballpoint pen lines of even weight with round ends, shaded with straight parallel hatching, like
-> doodles in the margin of a school notebook. The trees, the rope bridges, the treehouses and the
-> door in blue ink #1F4E9C with pale blue #BCCBEA hatching. The flags and the treehouse roofs in red
-> ink #C0392B with pale red #ECBEB7 hatching. Use only these four colours. Flat colours, no
-> gradients. Transparent background. No paper texture, no letters, no numbers, no signature.
+> a small treehouse in one of them and a ember-orange pennant flag on the treehouse roof; the same
+> two oaks with the flag fallen; a tree trunk with a small arched door in a knot-hole. Drawn as
+> clean ballpoint pen lines of even weight with round ends, shaded with straight parallel hatching,
+> like doodles in the margin of a school notebook. The trees, the rope bridges, the treehouses and
+> the door in dark moss-green ink #182C13 with pale moss-green #B9C49F hatching. The flags and the
+> treehouse roofs in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. Use only
+> these four colours. Flat colours, no gradients. Transparent background. No paper texture, no
+> letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -591,19 +602,20 @@ The two squirrels of each pose touch, so they cut as one picture.
 
 ### Prompt 27: `boss-world-8` (themed): the Sixth Stone
 
-> A character sheet of one cartoon creature, drawn three times side by side, each one separate
-> with space around it. The creature is an ancient standing stone, rounded on top, with a calm face
+> A character sheet of one cartoon creature, drawn three times side by side, each one separate with
+> space around it. The creature is an ancient standing stone, rounded on top, with a calm face
 > carved into it, a few cracks, small patches of moss, a few simple carved spirals and lines (no
-> letters, no runes), and a ring of small red flowers around its top like a crown. It is about as
-> wide as it is tall. Its face has two large round eyes with white eyeballs and dark pupils and
-> heavy stone eyebrows. A small flat oval shadow of pale blue hatching lies under it. Left: smug,
-> eyes half closed, a faint knowing smile. Middle: thinking hard, eyes wide, its carved spirals
-> drawn with thicker ink, two small stones floating beside it. Right: beaten, a crack running down
-> its middle, tilted to one side, eyes closed in two small curved lines, the flowers falling off.
-> Drawn as clean ballpoint pen lines with straight parallel hatching for shading. Use only these
-> colours: blue ink #1F4E9C for the stone, pale blue #BCCBEA for the moss, the shadow and the
-> hatching, red ink #C0392B and pale red #ECBEB7 for the flowers, and white for the eyeballs.
-> Transparent background. No paper texture, no letters, no numbers, no signature.
+> letters, no runes), and a ring of small ember-orange flowers around its top like a crown. It is
+> about as wide as it is tall. Its face has two large round eyes with white eyeballs and dark pupils
+> and heavy stone eyebrows. A small flat oval shadow of pale moss-green hatching lies under it.
+> Left: smug, eyes half closed, a faint knowing smile. Middle: thinking hard, eyes wide, its carved
+> spirals drawn with thicker ink, two small stones floating beside it. Right: beaten, a crack
+> running down its middle, tilted to one side, eyes closed in two small curved lines, the flowers
+> falling off. Drawn as clean ballpoint pen lines with straight parallel hatching for shading. Use
+> only these colours: dark moss-green ink #182C13 for the stone, pale moss-green #B9C49F for the
+> moss, the shadow and the hatching, ember-orange ink #9E470A and pale ember-orange #E3B693 for the
+> flowers, and white for the eyeballs. Transparent background. No paper texture, no letters, no
+> numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -616,11 +628,11 @@ The two squirrels of each pose touch, so they cut as one picture.
 > tree with a wide trunk; a tall standing stone carved with a spiral; a cluster of tall thin
 > mushrooms; a trailing stem of ivy; a fallen log with moss; a small bush with round berries. Drawn
 > as clean ballpoint pen lines of even weight with round ends, shaded with straight parallel
-> hatching, like doodles in the margin of a school notebook. The roots, the tree, the stone, the
-> ivy and the log in blue ink #1F4E9C with pale blue #BCCBEA hatching. The mushrooms and the berry
-> bush in red ink #C0392B with pale red #ECBEB7 hatching. Use only these four colours. Flat
-> colours, no gradients. Transparent background. No paper texture, no letters, no numbers, no
-> signature.
+> hatching, like doodles in the margin of a school notebook. The roots, the tree, the stone, the ivy
+> and the log in dark moss-green ink #182C13 with pale moss-green #B9C49F hatching. The mushrooms
+> and the berry bush in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. Use only
+> these four colours. Flat colours, no gradients. Transparent background. No paper texture, no
+> letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
@@ -630,13 +642,13 @@ The two squirrels of each pose touch, so they cut as one picture.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a giant hollow tree with a wide opening, a small
-> ring of standing stones inside it and a red pennant flag on its top; the same tree with the flag
-> fallen; an archway formed by two tree roots arching over a path. Drawn as clean ballpoint pen
-> lines of even weight with round ends, shaded with straight parallel hatching, like doodles in the
-> margin of a school notebook. The trees, the stones, the roots and the path in blue ink #1F4E9C
-> with pale blue #BCCBEA hatching. The flags in red ink #C0392B with pale red #ECBEB7 hatching. Use
-> only these four colours. Flat colours, no gradients. Transparent background. No paper texture, no
-> letters, no numbers, no signature.
+> ring of standing stones inside it and a ember-orange pennant flag on its top; the same tree with
+> the flag fallen; an archway formed by two tree roots arching over a path. Drawn as clean ballpoint
+> pen lines of even weight with round ends, shaded with straight parallel hatching, like doodles in
+> the margin of a school notebook. The trees, the stones, the roots and the path in dark moss-green
+> ink #182C13 with pale moss-green #B9C49F hatching. The flags in ember-orange ink #9E470A with pale
+> ember-orange #E3B693 hatching. Use only these four colours. Flat colours, no gradients.
+> Transparent background. No paper texture, no letters, no numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |

@@ -370,18 +370,18 @@ without help.
 
 ## Look
 
-Six Stones launches with its own look, not Pinfold's Notebook theme: its own paper, its own two
-inks for the two sides, its own pale inks for shading, and its own fonts. Decision X-06 settles
-them in D-01. A starting idea to test: moss green and ember red on warm kraft paper. More board
-themes can come after launch as Shop cosmetics; which ones is decided then.
+Six Stones launches with its own look, not Pinfold's Notebook theme: **Moss and Ember**
+([decision 0003](decisions/0003-look-moss-and-ember.md)). Warm kraft paper, the player's ember
+orange against the computer's deep moss green, their pale inks for hatching and shading, Fraunces
+for headings and Figtree for everything else. Every hex code, and the checks behind them, are in
+the decision and on [`design/looks.md`](design/looks.md). D-01 puts the look on the canvas. More
+board themes can come after launch as Shop cosmetics; which ones is decided then.
 
-**Settle X-06 before any picture is generated.** The prompts in
-[`design/illustrations.md`](design/illustrations.md) name Pinfold's four Notebook inks. The core's
-picture script can recolour sheets afterwards, but the pictures should be checked in their final
-colours. Once X-06 is settled, the hex codes in every prompt change to Six Stones' inks.
+The prompts in [`design/illustrations.md`](design/illustrations.md) name the look's four inks, so
+the pictures are generated and checked in their final colours.
 
-- **The player and the computer each have one ink**, from X-06. Two players on one phone use the
-  same two inks.
+- **The player draws in Ember, the computer in Moss.** Two players on one phone use the same two
+  inks.
 - **The board frame:** the round board in the middle, the boss or the gnome facing the player
   across it, like a duel.
 - **Points** are small ink circles, each with its own rune mark drawn in code (a later piece style
@@ -527,7 +527,7 @@ Build with the default until each is settled.
 | X-03 | 7 points earlier than World 6? | Answered by the POC |
 | X-04 | Turn timer (the design doc's World 7) | Dropped. If it comes back, Settings can switch it off |
 | X-05 | A second language | English only, all text in resources |
-| X-06 | Six Stones' look: paper, inks, fonts, board frame | Its own look; to test first: moss green and ember red on warm kraft paper. Settled before any picture is generated |
+| X-06 | Six Stones' look: paper, inks, fonts, board frame | Settled: Moss and Ember ([decision 0003](decisions/0003-look-moss-and-ember.md)) |
 
 Decisions for the whole series (the studio brand, separate apps, what is shared and what each game
 owns) are recorded in the series repository, not here.

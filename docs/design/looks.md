@@ -2,7 +2,8 @@
 
 Three candidate looks for Six Stones (task X-06). Each gives the paper, the two side inks, the two
 pale inks, the fonts and the board frame, in a light and a dark version, with a sample board drawn
-in code and its checks. The owner picks one, and the pick is recorded in `docs/decisions/`.
+in code and its checks. The owner chose **Moss and Ember**
+([decision 0003](../decisions/0003-look-moss-and-ember.md)).
 
 None of them is Pinfold's Notebook (red and blue ink on cream, Caveat and Nunito).
 
