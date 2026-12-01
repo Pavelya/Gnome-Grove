@@ -427,9 +427,10 @@ player has 2 safe lines or fewer, using the core's music fades.
 
 ## Audience, money and store
 
-- **Audience:** casual adults and teens, as for Pinfold. The design doc's "10 and up, families"
-  would bring in Google Play's Families policy (target-age declaration, limits on ads). Decision
-  X-02 confirms adults, or takes on the Families work.
+- **Audience:** casual adults and teens, as for Pinfold, not "Designed for Families"
+  ([decision 0002](decisions/0002-audience-teens-and-adults.md)). The store page must read as a
+  strategy game for grown-ups, because the gnome and the forest could make it look like a
+  children's game.
 - **Money:** the core's model: cosmetics for sale and to earn, optional rewarded ads, nothing for
   sale that helps you win, charms never sold.
 - **Store:** the core's pipeline: privacy policy, Data safety, screenshots drawn from the app's
@@ -522,7 +523,7 @@ Build with the default until each is settled.
 | ID | Decision | Default |
 | --- | --- | --- |
 | X-01 | Name | Six Stones, working title |
-| X-02 | Audience | Casual adults and teens |
+| X-02 | Audience | Settled: casual adults and teens ([decision 0002](decisions/0002-audience-teens-and-adults.md)) |
 | X-03 | 7 points earlier than World 6? | Answered by the POC |
 | X-04 | Turn timer (the design doc's World 7) | Dropped. If it comes back, Settings can switch it off |
 | X-05 | A second language | English only, all text in resources |
