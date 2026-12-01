@@ -45,19 +45,54 @@ the other).
 or draw, and stops at the first line that wins. It searches far fewer positions. Its counts are the
 ones start-here quotes as "positions searched".
 
+### Folding the renumberings
+
+`FoldedSolver(board)` answers the same calls as `Solver`, and `outcome` as `OutcomeSearch` does,
+but keeps one entry for a position and every renumbering of its points. That is what makes 7
+points possible: a 7-point position has 5,040 renumberings
+([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)).
+
+To find a position's entry, it gives each point a fingerprint that renumbering can't change: how
+many lines of each side and pebbles meet there, and the same for its neighbours. It puts the
+points in order of fingerprint and tries every order of the points whose fingerprints are equal.
+The smallest key wins. This tries a handful of orders instead of all 5,040. Tests check that every
+renumbering gives the same key, and that every 6-point position folds into exactly the 6,617
+entries of the 6-point table.
+
 ### Measured
 
-From `cli solve 4`, `cli solve 5` and `cli solve 6` on an Apple M1 with JDK 21. Tests pin every
-count.
+From `cli solve 4` to `cli solve 7` on an Apple M1 with JDK 21. Tests pin every count.
 
-| Board | Result | Reference search | Full search, with lines to the end |
-| --- | --- | --- | --- |
-| 4 points | Draw (in 6 lines) | 247 positions, under 0.01 s | 247 positions, under 0.01 s |
-| 5 points | Draw (in 10 lines) | 10,758 positions, 0.01 s | 11,793 positions, 0.01 s |
-| 6 points | Second player wins (loss in 15 for the first) | 112,096 positions, 0.04 s | 1,350,022 positions, 1.1 s |
+| Board | Result | Reference search | Full search, with lines to the end | Both, folded |
+| --- | --- | --- | --- | --- |
+| 4 points | Draw (in 6 lines) | 247 positions, under 0.01 s | 247 positions, under 0.01 s | 18 and 18 positions |
+| 5 points | Draw (in 10 lines) | 10,758 positions, 0.01 s | 11,793 positions, 0.01 s | 114 and 136 positions |
+| 6 points | Second player wins (loss in 15 for the first) | 112,096 positions, 0.04 s | 1,350,022 positions, 1.1 s | 988 and 2,250 positions, 0.02 s |
+| 7 points | Second player wins (loss in 19 for the first) | 10,355,867 positions, 2.5 s | Runs out of memory: 359,421,531 positions | 24,242 positions, 0.04 s; 77,608 positions, 0.24 to 0.37 s |
 
 The full 6-point search meets exactly the 1,350,022 positions both sides can reach without closing
-their own triangle. 7 points is G-04's question.
+their own triangle. On 7 points that number is 359,421,531, found by unfolding the folded search.
+
+With pebbles on 7 points (`cli solve 7 --pebbles 0-1,0-2`), folding saves less, because pebbles
+break the symmetry. Over 8 layouts of 1 to 4 pebbles, every one is a second-player win:
+
+| Search | Positions | Time |
+| --- | --- | --- |
+| Win or loss only, folded | 5,895 to 203,802 | 0.01 to 0.36 s |
+| Full, folded | 210,029 to 2,381,059 | 0.8 to 8.6 s |
+
+### 7 points: search, not a table
+
+A table of every 7-point position without pebbles would hold 243,895 entries, a 1.7 MB file with
+6-byte keys, and take about 3 s to build. The computer searches instead
+([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)). From `cli table 7`,
+with a new solver for each of 200 games against a careful beginner:
+
+| | Time |
+| --- | --- |
+| The computer's first move | 0.29 s on average, 0.33 s at most; 0.36 s first in a new process |
+| Every later move | Under 0.2 ms |
+| A lookup, once every position is valued | 8 µs |
 
 ## The 6-point table
 
@@ -132,7 +167,7 @@ either way. The dial table in [`start-here.md`](start-here.md#the-difficulty-dia
 with the switch off.
 
 **Where values come from.** The 6-point table on 6 points without pebbles; the solver on 4 and 5
-points and with pebbles. 7 points has no values until G-04, so there the computer always draws a
+points and with pebbles. 7 points has no values until G-12, so there the computer always draws a
 random safe line. The computer sees through fog and doesn't use charms.
 
 **Seeds.** Every random choice comes from the seed and the turn number. The same seed and the same
@@ -180,8 +215,10 @@ from the start and holding out rarely comes into play: every cell moves by less 
 ```sh
 cli/build/install/cli/bin/cli play      # play a game against the computer (options: cli help)
 cli/build/install/cli/bin/cli play --hold-out  # against a computer that holds out when losing, like a boss
-cli/build/install/cli/bin/cli solve 6   # result, positions searched, time (4 to 6 points)
+cli/build/install/cli/bin/cli solve 6   # result, positions searched, time (4 to 7 points)
+cli/build/install/cli/bin/cli solve 7 --pebbles 0-1,0-2  # the same with pebbles
 cli/build/install/cli/bin/cli table     # the table's size, load time and lookup time
+cli/build/install/cli/bin/cli table 7   # a 7-point table's cost, beside searching during play
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
 ```
