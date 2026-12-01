@@ -1,11 +1,11 @@
-# Six Stones
+# Sixth Stone
 
-**Six Stones** (working title) is a future Android game built on the paper-and-pencil game *Sim*:
+**Sixth Stone** is a future Android game built on the paper-and-pencil game *Sim*:
 two players take turns drawing lines between six points, and whoever closes a triangle in their
 own colour loses. It is the second game in a series of paper games, after
 [Pinfold](https://github.com/Pavelya/dots).
 
-This repository is Six Stones' workspace until the series repository exists. It holds the game's
+This repository is Sixth Stone's workspace until the series repository exists. It holds the game's
 rules, solver and computer opponent as plain Kotlin, a terminal version, and the design pages.
 The Android app comes later, built on the series' shared core.
 

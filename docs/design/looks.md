@@ -1,6 +1,6 @@
 # Three looks
 
-Three candidate looks for Six Stones (task X-06). Each gives the paper, the two side inks, the two
+Three candidate looks for Sixth Stone (task X-06). Each gives the paper, the two side inks, the two
 pale inks, the fonts and the board frame, in a light and a dark version, with a sample board drawn
 in code and its checks. The owner chose **Moss and Ember**
 ([decision 0003](../decisions/0003-look-moss-and-ember.md)).

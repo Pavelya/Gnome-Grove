@@ -1,19 +1,17 @@
-# Six Stones: start here
+# Sixth Stone: start here
 
-Six Stones is a future Android game built on the paper-and-pencil game *Sim*: two players take
+Sixth Stone is a future Android game built on the paper-and-pencil game *Sim*: two players take
 turns drawing lines between six points, and whoever closes a triangle in their own colour loses.
 It is the second game in a series of paper games, after Pinfold (*Dots*). Every game in the series
 is built on one shared core, which comes out of Pinfold's task G-30. The core brings everything
-any paper game needs. Six Stones adds only what is Sim's: the rules, the computer opponent, the
+any paper game needs. Sixth Stone adds only what is Sim's: the rules, the computer opponent, the
 charms, the worlds and levels, its own look, the pictures and the sounds.
 
-This repository is Six Stones' workspace until the series repository exists. Then everything in
+This repository is Sixth Stone's workspace until the series repository exists. Then everything in
 it moves there ([Where this repository fits](#where-this-repository-fits)).
 
 Read this page whole before planning anything. Then do the first tasks
 ([First tasks](#first-tasks)) in order.
-
-"Six Stones" is a working title (open decision [X-01](#open-decisions)).
 
 ## Background
 
@@ -21,14 +19,14 @@ Three documents came before this page. This page wins wherever they disagree.
 
 | Document | What to take from it | What to ignore |
 | --- | --- | --- |
-| [Six Stones — Design Solution](https://claude.ai/artifact/2m1AmehcNFonHGjaAQAoQY) | Rules (section 3), solver and AI measurements (4), charm measurements (5), worlds and bosses (6), the first five minutes (7), the reference solver (appendix B) | The "animated film" direction (8), painted art and rigs (9, 10, 13), the libGDX engine (14), adaptive music layers (11) |
-| [Six Stones — Discovery review](https://claude.ai/artifact/2UMQA2Xb1whFvjP8dLtRSc) | The game-design gaps in section 3, which this page settles | The art pipeline and libGDX issues, which no longer apply |
+| [Design Solution](https://claude.ai/artifact/2m1AmehcNFonHGjaAQAoQY) | Rules (section 3), solver and AI measurements (4), charm measurements (5), worlds and bosses (6), the first five minutes (7), the reference solver (appendix B) | The "animated film" direction (8), painted art and rigs (9, 10, 13), the libGDX engine (14), adaptive music layers (11) |
+| [Discovery review](https://claude.ai/artifact/2UMQA2Xb1whFvjP8dLtRSc) | The game-design gaps in section 3, which this page settles | The art pipeline and libGDX issues, which no longer apply |
 | [Pinfold](https://github.com/Pavelya/dots) | How the work runs: `CLAUDE.md`, task cards, decision records, the asset register, the POC gate | Dots rules and Dots levels |
 
 The first two links are private claude.ai artifacts. Open them with the Artifact tool (`read`), not
 a web fetch.
 
-Six Stones' own design pages, in this repository:
+Sixth Stone's own design pages, in this repository:
 
 | Page | What it holds |
 | --- | --- |
@@ -50,16 +48,16 @@ paper-games/                 the series repository (Pinfold's repository, rename
     pinfold/
       engine/                Dots rules and its computer opponent
       app/                   the Pinfold app
-    sixstones/
+    sixthstone/
       engine/                Sim rules, solver, charms: the code this repository starts
-      app/                   the Six Stones app
+      app/                   the Sixth Stone app
       docs/                  this page and the design pages
   docs/                      the series' own decisions
 ```
 
 ### The order of work
 
-1. **Now, here.** Six Stones' rules, solver and computer opponent (G-01 to G-04) are plain Kotlin
+1. **Now, here.** Sixth Stone's rules, solver and computer opponent (G-01 to G-04) are plain Kotlin
    with no Android code, like Pinfold's engine, so they don't need the core. They are built in
    this repository, shaped like Pinfold's `engine` and `cli` modules, so they move over unchanged.
    The decisions that need no code (name, audience, look) are settled here too.
@@ -68,20 +66,20 @@ paper-games/                 the series repository (Pinfold's repository, rename
    at a time, into `core/` and `games/pinfold/`. Pinfold keeps building and releasing at every
    step. Then the repository is renamed, for example to `paper-games`; GitHub redirects the old
    links.
-4. **Six Stones moves in (F-03).** This repository's engine, CLI and docs move to
-   `games/sixstones/`. This repository is then archived on GitHub: read-only, not deleted.
-5. **Six Stones' app is built on the core** in the series repository: the board view, then the
+4. **Sixth Stone moves in (F-03).** This repository's engine, CLI and docs move to
+   `games/sixthstone/`. This repository is then archived on GitHub: read-only, not deleted.
+5. **Sixth Stone's app is built on the core** in the series repository: the board view, then the
    campaign.
 
 ### Releases
 
-- **Build one game:** `./gradlew :games:sixstones:app:bundleRelease` builds only Six Stones and the
-  core it uses.
-- **Release one game:** each game has its own tag prefix. A tag `sixstones-v0.2.0` makes CI build
-  Six Stones and upload it to Six Stones' listing in Play Console; `pinfold-v1.3.0` does the same
+- **Build one game:** `./gradlew :games:sixthstone:app:bundleRelease` builds only Sixth Stone and
+  the core it uses.
+- **Release one game:** each game has its own tag prefix. A tag `sixthstone-v0.2.0` makes CI build
+  Sixth Stone and upload it to Sixth Stone's listing in Play Console; `pinfold-v1.3.0` does the same
   for Pinfold. Pinfold's `v*` tags (its decision 0031) gain the game's name.
 - **Each game keeps its own** version numbers, signing key, store listing, release notes and issue
-  label (`game:sixstones`).
+  label (`game:sixthstone`).
 - **Every pull request runs every game's tests,** so a core change made for one game can't quietly
   break another.
 - **Google Play:** one developer account, one app per game. Store listing, Data safety, age
@@ -90,25 +88,25 @@ paper-games/                 the series repository (Pinfold's repository, rename
 
 ## The game in one paragraph
 
-Six Stones is Sim on 4 to 7 points ("stones"), drawn in ink on paper. Solo play is a campaign of
+Sixth Stone is Sim on 4 to 7 points ("stones"), drawn in ink on paper. Solo play is a campaign of
 worlds in an enchanted forest: each world teaches one new idea and ends with an announced boss, a
 forest trickster whose trick becomes the player's next charm. Two people can play on one phone. A
 daily puzzle comes every day. It works like every game in the series, because it uses the same
 core: its screens, motion rules, shop and release pipeline. It looks like itself: its own paper
 and inks, its own characters, its own signature moments and its own music.
 
-## Shared with the series, owned by Six Stones
+## Shared with the series, owned by Sixth Stone
 
 The series shares how the games work. Each game owns how it looks, sounds and feels. A player who
-knows Pinfold should feel at home in Six Stones, but never think it's Pinfold with a new board.
+knows Pinfold should feel at home in Sixth Stone, but never think it's Pinfold with a new board.
 
 **The series shares:** pen on paper as the medium; the motion rules (a tap finishes the animation,
 nothing moves for more than 5 seconds); how the screens are laid out and flow; the sound rules;
 the money rules (nothing for sale helps you win); accessibility; a small studio mark.
 
-**Six Stones owns:**
+**Sixth Stone owns:**
 
-| Part | Six Stones' |
+| Part | Sixth Stone's |
 | --- | --- |
 | Paper and inks | Its own palette and paper (X-06). The core's picture script recolours every sheet into them |
 | Medium | Thread and ink: lines are spun like thread, not ruled |
@@ -128,9 +126,9 @@ G-30 sorts Pinfold into three groups: **core** (any paper game needs it), **kit*
 use it, with settings) and **Pinfold only** (the rules of Dots). The table below is the expected
 split. Task F-02 checks it against the real G-30 write-up and corrects this table.
 
-| Area | From the core (reuse as it is) | Sim adds in `games/sixstones/` |
+| Area | From the core (reuse as it is) | Sim adds in `games/sixthstone/` |
 | --- | --- | --- |
-| Game look | A look object the whole game reads: palette, paper, fonts, board frame, how the opponent is shown (asked of G-30) | Six Stones' look (X-06) |
+| Game look | A look object the whole game reads: palette, paper, fonts, board frame, how the opponent is shown (asked of G-30) | Sixth Stone's look (X-06) |
 | Rules | Turns, game state, game record, notation, undo, game log | Points on a polygon, lines between them, triangle check, pebbles, fog, draws on 4 and 5 points |
 | Computer opponent | Background thinking with a time limit, strength steps, varied moves | The exact solver, the best-move-share dial, charm use |
 | Campaign | Worlds, levels as data, missions, stars, boosters, bosses, chests, puzzle checker, difficulty bench | Sim's level format, the 7 charms as boosters, boss tricks, Sim missions |
@@ -144,7 +142,7 @@ split. Task F-02 checks it against the real G-30 write-up and corrects this tabl
 | Release and quality | CI, screenshot tests, asset register, store pipeline, privacy policy, crash reports, analytics | Sim's store listing |
 
 If the core lacks something Sim needs, the fix goes into `core/` in its own pull request, never
-into a copy inside `games/sixstones/`. Before the series repository exists, note the gap as an
+into a copy inside `games/sixthstone/`. Before the series repository exists, note the gap as an
 issue in Pinfold's repository, linked to G-30.
 
 ## Rules
@@ -276,7 +274,7 @@ One good charm is worth almost a whole game, so charms stay scarce. They are nev
 Pinfold.
 
 **Against Pinfold's boosters.** Snip, Gnome and Magpie exist only because owning a line is bad in
-Sim: they are Six Stones' own. Firefly does what Pinfold's Hint does, Pebble what its Wall does,
+Sim: they are Sixth Stone's own. Firefly does what Pinfold's Hint does, Pebble what its Wall does,
 and Twin Spin echoes its Double dot. At launch only Firefly overlaps; it is shown as a creature
 moment (fireflies swarming out of a jar), never as Pinfold's lightbulb.
 
@@ -370,7 +368,7 @@ without help.
 
 ## Look
 
-Six Stones launches with its own look, not Pinfold's Notebook theme: **Moss and Ember**
+Sixth Stone launches with its own look, not Pinfold's Notebook theme: **Moss and Ember**
 ([decision 0003](decisions/0003-look-moss-and-ember.md)). Warm kraft paper, the player's ember
 orange against the computer's deep moss green, their pale inks for hatching and shading, Fraunces
 for headings and Figtree for everything else. Every hex code, and the checks behind them, are in
@@ -437,7 +435,7 @@ player has 2 safe lines or fewer, using the core's music fades.
   own screenshots. A personal Play account must run a closed test with 12 testers for 14 days. It
   may apply to every new app, not only the first: a release task checks this early, before the
   launch date is planned.
-- **Brand:** Six Stones is released under the series' studio brand, decided for the whole series
+- **Brand:** Sixth Stone is released under the series' studio brand, decided for the whole series
   in the series repository.
 
 ## How we work
@@ -482,7 +480,7 @@ POC decision (P-03).
 | G-04 | 7-point feasibility | A decision record with timings: full solve, or heuristic plus offline checks |
 | X-01 | Decision: the game's name | A record with a name nobody else owns for a game |
 | X-02 | Decision: audience (adults, or families with the Families policy) | A record |
-| X-06 | Decision: Six Stones' look: paper, the two inks, the pale inks, fonts, the board frame | A record with the hex codes, and the prompts in `design/illustrations.md` updated to them |
+| X-06 | Decision: Sixth Stone's look: paper, the two inks, the pale inks, fonts, the board frame | A record with the hex codes, and the prompts in `design/illustrations.md` updated to them |
 | P-01 | POC charter: the four questions above and their pass marks | The owner approves the charter |
 | P-03 | POC decision | A decision record: go, change and test again, or stop |
 
@@ -491,8 +489,8 @@ POC decision (P-03).
 | ID | Task | Done when |
 | --- | --- | --- |
 | F-02 | Check the core/Sim table on this page against the G-30 write-up | The table matches the core, and every gap is an issue for `core/` |
-| F-03 | Move this repository into `games/sixstones/`: engine, CLI, docs, decisions; then archive this repository | The series CI runs Six Stones' tests green, and this repository is archived |
-| A-01 | The board view: points, lines, drag and two-tap input, danger line, closed triangle, in Six Stones' look | Screenshot tests of each board state, light and dark |
+| F-03 | Move this repository into `games/sixthstone/`: engine, CLI, docs, decisions; then archive this repository | The series CI runs Sixth Stone's tests green, and this repository is archived |
+| A-01 | The board view: points, lines, drag and two-tap input, danger line, closed triangle, in Sixth Stone's look | Screenshot tests of each board state, light and dark |
 
 After "go": G-05 (measure Pebble, Twin Spin and the boss tricks' counterplay), G-06 (the level
 checker and difficulty bench for Sim), G-07 (the daily puzzle list), D-01 (board, pieces and the
@@ -524,12 +522,12 @@ Build with the default until each is settled.
 
 | ID | Decision | Default |
 | --- | --- | --- |
-| X-01 | Name | Six Stones, working title |
+| X-01 | Name | Settled: Sixth Stone ([decision 0001](decisions/0001-name-sixth-stone.md)) |
 | X-02 | Audience | Settled: casual adults and teens ([decision 0002](decisions/0002-audience-teens-and-adults.md)) |
 | X-03 | 7 points earlier than World 6? | No. The bench's numbers on 6 and 7 points inform it; the closed test settles it |
 | X-04 | Turn timer (the design doc's World 7) | Dropped. If it comes back, Settings can switch it off |
 | X-05 | A second language | English only, all text in resources |
-| X-06 | Six Stones' look: paper, inks, fonts, board frame | Settled: Moss and Ember ([decision 0003](decisions/0003-look-moss-and-ember.md)) |
+| X-06 | Sixth Stone's look: paper, inks, fonts, board frame | Settled: Moss and Ember ([decision 0003](decisions/0003-look-moss-and-ember.md)) |
 
 Decisions for the whole series (the studio brand, separate apps, what is shared and what each game
 owns) are recorded in the series repository, not here.

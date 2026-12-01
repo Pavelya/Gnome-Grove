@@ -1,6 +1,6 @@
 # Worlds: investigation and shopping list
 
-Six Stones has 8 worlds: 4 at launch and 4 after it. Each world brings three picture sheets (its
+Sixth Stone has 8 worlds: 4 at launch and 4 after it. Each world brings three picture sheets (its
 boss, and two sheets of doodles for its map page), one music track, four small doodles drawn in
 code, and its levels. Everything else comes from shared items made once for the whole game, or
 from the paper-games core. This page defines each world and lists everything to make. The prompts
@@ -20,14 +20,14 @@ These words mean what they mean in Pinfold (its decision 0028), and this reposit
   board, the lines or the board sounds.
 - **A theme is what the player picks for the board:** how the paper, points, lines and closed
   triangles look, and the sounds made on the board. It is the same in every world. At launch
-  there is one: Six Stones' own look (decision X-06 in [`start-here.md`](../start-here.md)). More
+  there is one: Sixth Stone's own look (decision X-06 in [`start-here.md`](../start-here.md)). More
   themes can come later as cosmetics in the Shop.
 
 So a world never needs board art, and a theme never needs a map page.
 
 ## Decisions to approve
 
-The design doc ([Six Stones — Design Solution](https://claude.ai/artifact/2m1AmehcNFonHGjaAQAoQY))
+The design doc ([Design Solution](https://claude.ai/artifact/2m1AmehcNFonHGjaAQAoQY))
 assumed painted art. On the core's ink look, some of it changes. Each choice below has a default;
 the shopping list counts the default.
 
@@ -38,7 +38,7 @@ the shopping list counts the default.
 | 3 | Does Lumi, the moon-moth guide, stay? | **No.** The tutorial uses the core's notes and pointing hand, as Pinfold does | One character fewer, and the core's tutorial already works |
 | 4 | Are the points' rune marks pictures? | **No.** They're 7 short pen paths drawn in code | They stay crisp at any size and follow every theme |
 | 5 | Is the chest the same in every world? | **Yes**, taken from the core if it ships one | It's already drawn in the same ink style |
-| 6 | Which board themes at launch? | **One: Six Stones' own look (X-06).** Shop themes come after launch | So Six Stones doesn't look like Pinfold. Which Shop themes come later, and whether any are reused from other games of the series, is decided then |
+| 6 | Which board themes at launch? | **One: Sixth Stone's own look (X-06).** Shop themes come after launch | So Sixth Stone doesn't look like Pinfold. Which Shop themes come later, and whether any are reused from other games of the series, is decided then |
 | 7 | Do the four after-launch worlds keep the design doc's names and bosses? | **Yes**, as listed below | They're already designed and measured |
 
 ## What every world brings
@@ -200,7 +200,7 @@ has 2 safe lines or fewer, worried when the gnome does).
 A board theme sets how Sim's board pieces look and sound. Sim adds the same list of values to
 every theme. D-01 writes them for the launch look; X-06 gives their colours and paper.
 
-| Board element | Six Stones' own look (launch) |
+| Board element | Sixth Stone's own look (launch) |
 | --- | --- |
 | Point | A small ink circle with its rune mark |
 | Line | Spun out like thread from point to point, with a slight sag that settles |

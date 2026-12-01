@@ -1,4 +1,4 @@
-# Six Stones POC: charter
+# Sixth Stone POC: charter
 
 The POC asks four questions about people playing Sim. Campaign work went ahead without a test
 with people ([decision 0004](../decisions/0004-poc-go-without-a-human-test.md)). So the closed
@@ -133,7 +133,7 @@ consistent, and prints each question's numbers per tester and overall.
 **In the POC:** free play on 5, 6 and 7 points against the computer, with the k dial as a
 difficulty setting; two players on one phone; Snip; the turning-point replay after a loss; the
 danger warning with a setting; the core's rules page with Sim's text; the log, the in-app survey
-and "Send". The board in Six Stones' look as A-01 builds it; no pictures.
+and "Send". The board in Sixth Stone's look as A-01 builds it; no pictures.
 
 **Not in the POC:** campaign, worlds, bosses, charms other than Snip, the tutorial, pictures,
 music, the daily puzzle, the shop, the store release.
