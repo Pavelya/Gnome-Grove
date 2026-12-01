@@ -1,8 +1,11 @@
 # Six Stones POC: charter
 
-The POC is a plain Sim game on the series core, with no campaign and no pictures, played for one
-week by 5 to 10 people. It answers four questions. Campaign work waits for its answer (the "go"
-gate in [start-here](../start-here.md#gates)).
+The POC asks four questions about people playing Sim. Campaign work went ahead without a test
+with people ([decision 0004](../decisions/0004-poc-go-without-a-human-test.md)). So the closed
+test before launch measures the questions instead, with this page's log, survey and pass marks.
+The closed test task fits the week and the tester numbers below to the closed test (12 testers
+or more for 14 days). At the closed test, "go" means launch as planned; "change and test again"
+and "stop" hold the launch until the fix is tested.
 
 This page sets each question's pass mark before anyone plays, says how each is measured, and
 what the build must record so the numbers can be counted. The test is kept light on purpose:
