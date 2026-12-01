@@ -1,0 +1,492 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="478" viewBox="0 0 932 478">
+<g transform="translate(0.0,0.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#EAE5DB"/>
+<clipPath id="trilightseen"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchlightseen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#D2BFDE" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#F4F0E9"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#5A5459" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#FBF9F5" stroke="#29252A" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#D2BFDE"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#3A1A4E"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#3A1A4E" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#3A1A4E" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#29252A"/>
+<circle cx="187" cy="52" r="1.6" fill="#29252A"/>
+<path d="M168,57 Q180,69 192,57" fill="#D2BFDE" stroke="#3A1A4E" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#FBF9F5" stroke="#29252A" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#29252A"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#29252A"/>
+<rect x="171" y="417" width="18" height="22" fill="#36741F"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#B3CEA0" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#B3CEA0" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#B3CEA0" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#B3CEA0" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#36741F" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchlightseen)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#3A1A4E" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#3A1A4E" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#3A1A4E" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#3A1A4E" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#36741F" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#36741F" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#36741F" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#3A1A4E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#trilightseen)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#F4F0E9" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#36741F" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#F4F0E9" stroke="#29252A" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#29252A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#F4F0E9" stroke="#29252A" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#29252A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#F4F0E9" stroke="#29252A" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#29252A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#F4F0E9" stroke="#29252A" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#29252A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#F4F0E9" stroke="#29252A" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#29252A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#F4F0E9" stroke="#29252A" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#29252A" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(188.0,0.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#E5E5E5"/>
+<clipPath id="trilightgreyscale"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchlightgreyscale" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#C6C6C6" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#F0F0F0"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#565656" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#F9F9F9" stroke="#262626" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#C6C6C6"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#292929"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#292929" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#292929" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#262626"/>
+<circle cx="187" cy="52" r="1.6" fill="#262626"/>
+<path d="M168,57 Q180,69 192,57" fill="#C6C6C6" stroke="#292929" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#F9F9F9" stroke="#262626" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#262626"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#262626"/>
+<rect x="171" y="417" width="18" height="22" fill="#666666"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#C6C6C6" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#C6C6C6" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#C6C6C6" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#C6C6C6" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchlightgreyscale)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#292929" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#292929" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#292929" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#292929" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#666666" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#666666" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#666666" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#292929" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#trilightgreyscale)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#F0F0F0" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#666666" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#F0F0F0" stroke="#262626" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#262626" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#F0F0F0" stroke="#262626" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#262626" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#F0F0F0" stroke="#262626" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#262626" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#F0F0F0" stroke="#262626" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#262626" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#F0F0F0" stroke="#262626" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#262626" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#F0F0F0" stroke="#262626" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#262626" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(376.0,0.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#E8E5DA"/>
+<clipPath id="trilightprotanopia"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchlightprotanopia" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#BBC5DF" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#F2F0E9"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#545559" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#FAF9F5" stroke="#25262A" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#BBC5DF"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#062750"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#062750" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#062750" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#25262A"/>
+<circle cx="187" cy="52" r="1.6" fill="#25262A"/>
+<path d="M168,57 Q180,69 192,57" fill="#BBC5DF" stroke="#062750" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#FAF9F5" stroke="#25262A" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#25262A"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#25262A"/>
+<rect x="171" y="417" width="18" height="22" fill="#786A12"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#D2C79D" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#D2C79D" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#D2C79D" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#D2C79D" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#786A12" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchlightprotanopia)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#062750" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#062750" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#062750" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#062750" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#786A12" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#786A12" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#786A12" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#062750" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#trilightprotanopia)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#F2F0E9" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#786A12" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#F2F0E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#F2F0E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#F2F0E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#F2F0E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#F2F0E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#F2F0E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(564.0,0.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#E9E6DB"/>
+<clipPath id="trilightdeuteranopia"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchlightdeuteranopia" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#BFC6DD" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#F3F1E9"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#555659" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#FBF9F5" stroke="#25262A" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#BFC6DD"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#14294D"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#14294D" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#14294D" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#25262A"/>
+<circle cx="187" cy="52" r="1.6" fill="#25262A"/>
+<path d="M168,57 Q180,69 192,57" fill="#BFC6DD" stroke="#14294D" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#FBF9F5" stroke="#25262A" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#25262A"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#25262A"/>
+<rect x="171" y="417" width="18" height="22" fill="#706427"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#CEC5A2" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#CEC5A2" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#CEC5A2" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#CEC5A2" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#706427" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchlightdeuteranopia)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#14294D" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#14294D" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#14294D" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#14294D" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#706427" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#706427" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#706427" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#14294D" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#trilightdeuteranopia)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#F3F1E9" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#706427" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#F3F1E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#F3F1E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#F3F1E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#F3F1E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#F3F1E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#F3F1E9" stroke="#25262A" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#25262A" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(752.0,0.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#EDE3E2"/>
+<clipPath id="trilighttritanopia"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchlighttritanopia" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#D1C2C9" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#F6EFEE"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#5B5456" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#FCF8F8" stroke="#292527" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#D1C2C9"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#372431"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#372431" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#372431" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#292527"/>
+<circle cx="187" cy="52" r="1.6" fill="#292527"/>
+<path d="M168,57 Q180,69 192,57" fill="#D1C2C9" stroke="#372431" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#FCF8F8" stroke="#292527" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#292527"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#292527"/>
+<rect x="171" y="417" width="18" height="22" fill="#317063"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#B4CAC1" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#B4CAC1" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#B4CAC1" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#B4CAC1" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#317063" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchlighttritanopia)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#372431" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#372431" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#372431" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#372431" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#317063" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#317063" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#317063" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#372431" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#trilighttritanopia)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#F6EFEE" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#317063" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#F6EFEE" stroke="#292527" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#292527" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#F6EFEE" stroke="#292527" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#292527" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#F6EFEE" stroke="#292527" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#292527" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#F6EFEE" stroke="#292527" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#292527" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#F6EFEE" stroke="#292527" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#292527" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#F6EFEE" stroke="#292527" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#292527" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(0.0,243.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#1B181D"/>
+<clipPath id="tridarkseen"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchdarkseen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#463358" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#211D24"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#A69DA9" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#252128" stroke="#ECE6EE" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#463358"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#AE86CA"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#AE86CA" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#AE86CA" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#ECE6EE"/>
+<circle cx="187" cy="52" r="1.6" fill="#ECE6EE"/>
+<path d="M168,57 Q180,69 192,57" fill="#463358" stroke="#AE86CA" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#252128" stroke="#ECE6EE" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#ECE6EE"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#ECE6EE"/>
+<rect x="171" y="417" width="18" height="22" fill="#ADE38E"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#2E4125" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#2E4125" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#2E4125" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#2E4125" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#ADE38E" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchdarkseen)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#AE86CA" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#AE86CA" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#AE86CA" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#AE86CA" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#ADE38E" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#ADE38E" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#ADE38E" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#AE86CA" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#tridarkseen)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#211D24" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#ADE38E" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#211D24" stroke="#ECE6EE" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#ECE6EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#211D24" stroke="#ECE6EE" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#ECE6EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#211D24" stroke="#ECE6EE" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#ECE6EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#211D24" stroke="#ECE6EE" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#ECE6EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#211D24" stroke="#ECE6EE" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#ECE6EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#211D24" stroke="#ECE6EE" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#ECE6EE" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(188.0,243.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#191919"/>
+<clipPath id="tridarkgreyscale"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchdarkgreyscale" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#3B3B3B" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#1E1E1E"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#A0A0A0" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#222222" stroke="#E8E8E8" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#3B3B3B"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#969696"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#969696" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#969696" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#E8E8E8"/>
+<circle cx="187" cy="52" r="1.6" fill="#E8E8E8"/>
+<path d="M168,57 Q180,69 192,57" fill="#3B3B3B" stroke="#969696" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#222222" stroke="#E8E8E8" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#E8E8E8"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#E8E8E8"/>
+<rect x="171" y="417" width="18" height="22" fill="#D4D4D4"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#3C3C3C" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#3C3C3C" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#3C3C3C" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#3C3C3C" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#D4D4D4" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchdarkgreyscale)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#969696" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#969696" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#969696" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#969696" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#D4D4D4" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#D4D4D4" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#D4D4D4" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#969696" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#tridarkgreyscale)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#1E1E1E" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#D4D4D4" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#1E1E1E" stroke="#E8E8E8" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#E8E8E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#1E1E1E" stroke="#E8E8E8" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#E8E8E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#1E1E1E" stroke="#E8E8E8" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#E8E8E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#1E1E1E" stroke="#E8E8E8" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#E8E8E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#1E1E1E" stroke="#E8E8E8" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#E8E8E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#1E1E1E" stroke="#E8E8E8" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#E8E8E8" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(376.0,243.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#17191D"/>
+<clipPath id="tridarkprotanopia"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchdarkprotanopia" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2B3A59" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#1C1E24"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#9C9FAA" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#202228" stroke="#E5E8EE" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#2B3A59"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#7A94CD"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#7A94CD" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#7A94CD" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#E5E8EE"/>
+<circle cx="187" cy="52" r="1.6" fill="#E5E8EE"/>
+<path d="M168,57 Q180,69 192,57" fill="#2B3A59" stroke="#7A94CD" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#202228" stroke="#E5E8EE" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#E5E8EE"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#E5E8EE"/>
+<rect x="171" y="417" width="18" height="22" fill="#E9D788"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#433D23" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#433D23" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#433D23" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#433D23" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#E9D788" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchdarkprotanopia)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#7A94CD" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#7A94CD" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#7A94CD" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#7A94CD" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#E9D788" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#E9D788" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#E9D788" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#7A94CD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#tridarkprotanopia)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#1C1E24" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#E9D788" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#1C1E24" stroke="#E5E8EE" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#E5E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#1C1E24" stroke="#E5E8EE" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#E5E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#1C1E24" stroke="#E5E8EE" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#E5E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#1C1E24" stroke="#E5E8EE" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#E5E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#1C1E24" stroke="#E5E8EE" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#E5E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#1C1E24" stroke="#E5E8EE" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#E5E8EE" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(564.0,243.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#18191D"/>
+<clipPath id="tridarkdeuteranopia"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchdarkdeuteranopia" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2F3B57" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#1D1F24"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#9EA0A9" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#212328" stroke="#E6E8EE" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#2F3B57"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#8396C8"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#8396C8" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#8396C8" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#E6E8EE"/>
+<circle cx="187" cy="52" r="1.6" fill="#E6E8EE"/>
+<path d="M168,57 Q180,69 192,57" fill="#2F3B57" stroke="#8396C8" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#212328" stroke="#E6E8EE" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#E6E8EE"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#E6E8EE"/>
+<rect x="171" y="417" width="18" height="22" fill="#E1D293"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#403B27" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#403B27" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#403B27" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#403B27" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#E1D293" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchdarkdeuteranopia)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#8396C8" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#8396C8" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#8396C8" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#8396C8" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#E1D293" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#E1D293" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#E1D293" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#8396C8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#tridarkdeuteranopia)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#1D1F24" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#E1D293" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#1D1F24" stroke="#E6E8EE" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#E6E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#1D1F24" stroke="#E6E8EE" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#E6E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#1D1F24" stroke="#E6E8EE" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#E6E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#1D1F24" stroke="#E6E8EE" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#E6E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#1D1F24" stroke="#E6E8EE" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#E6E8EE" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#1D1F24" stroke="#E6E8EE" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#E6E8EE" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(752.0,243.0) scale(0.5)">
+<g transform="translate(0,0)">
+<rect width="360" height="470" fill="#1B191A"/>
+<clipPath id="tridarktritanopia"><path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z"/></clipPath>
+<pattern id="hatchdarktritanopia" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" stroke="#433941" stroke-width="1.2"/></pattern>
+<circle cx="180" cy="240" r="150" fill="#211E1F"/>
+<circle cx="180" cy="240" r="150" fill="none" stroke="#A69EA1" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180" cy="42" r="30" fill="#252223" stroke="#ECE7E8" stroke-width="1.5"/>
+<ellipse cx="180" cy="64" rx="16" ry="3" fill="#433941"/>
+<path d="M165,46 Q180,8 186,12 Q202,18 198,28 Q190,20 195,46 Z" fill="#AB8F9F"/>
+<circle cx="174" cy="51" r="4" fill="#FFFFFF" stroke="#AB8F9F" stroke-width="1.2"/>
+<circle cx="186" cy="51" r="4" fill="#FFFFFF" stroke="#AB8F9F" stroke-width="1.2"/>
+<circle cx="175" cy="52" r="1.6" fill="#ECE7E8"/>
+<circle cx="187" cy="52" r="1.6" fill="#ECE7E8"/>
+<path d="M168,57 Q180,69 192,57" fill="#433941" stroke="#AB8F9F" stroke-width="1.5"/>
+<circle cx="180" cy="428" r="30" fill="#252223" stroke="#ECE7E8" stroke-width="1.5"/>
+<rect x="168" y="412" width="24" height="5" rx="2" fill="#ECE7E8"/>
+<rect x="168" y="439" width="24" height="5" rx="2" fill="#ECE7E8"/>
+<rect x="171" y="417" width="18" height="22" fill="#ADDDCE"/>
+<line x1="171" y1="420.0" x2="189" y2="423.0" stroke="#2E3F3A" stroke-width="1"/>
+<line x1="171" y1="425.5" x2="189" y2="428.5" stroke="#2E3F3A" stroke-width="1"/>
+<line x1="171" y1="431.0" x2="189" y2="434.0" stroke="#2E3F3A" stroke-width="1"/>
+<line x1="171" y1="436.5" x2="189" y2="439.5" stroke="#2E3F3A" stroke-width="1"/>
+<path d="M189,432 Q202,434 206,422" fill="none" stroke="#ADDDCE" stroke-width="2" stroke-linecap="round"/>
+<path d="M282.2,181.0 L282.2,299.0 L77.8,299.0 Z" fill="url(#hatchdarktritanopia)"/>
+<path d="M180.0,122.0 Q231.1,155.6 282.2,181.0" fill="none" stroke="#AB8F9F" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q282.2,244.1 282.2,299.0" fill="none" stroke="#AB8F9F" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q180.0,306.2 77.8,299.0" fill="none" stroke="#AB8F9F" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,181.0 Q180.0,248.3 77.8,299.0" fill="none" stroke="#AB8F9F" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,122.0 Q180.0,248.3 180.0,358.0" fill="none" stroke="#ADDDCE" stroke-width="3" stroke-linecap="round"/>
+<path d="M180.0,358.0 Q128.9,276.7 77.8,181.0" fill="none" stroke="#ADDDCE" stroke-width="3" stroke-linecap="round"/>
+<path d="M282.2,299.0 Q231.1,332.6 180.0,358.0" fill="none" stroke="#ADDDCE" stroke-width="3" stroke-linecap="round"/>
+<path d="M83.8,191.0 L276.2,202.0 L83.8,213.0 L276.2,224.0 L83.8,235.0 L276.2,246.0 L83.8,257.0 L276.2,268.0 L83.8,279.0 L276.2,290.0" fill="none" stroke="#AB8F9F" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#tridarktritanopia)"/>
+<path d="M282.2,181.0 L260.2,200.7 L253.1,220.3 L226.1,240.0 L219.1,259.7 L192.0,279.3 L180.0,299.0" fill="none" stroke="#211E1F" stroke-width="2.2" stroke-linejoin="miter"/>
+<path d="M180.0,122.0 Q128.9,155.6 77.8,181.0" fill="none" stroke="#ADDDCE" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="180.0" cy="122.0" r="9" fill="#211E1F" stroke="#ECE7E8" stroke-width="2.2"/>
+<path d="M-3,-3 L3,3" transform="translate(180.0,122.0)" fill="none" stroke="#ECE7E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="181.0" r="9" fill="#211E1F" stroke="#ECE7E8" stroke-width="2.2"/>
+<path d="M0,-4 L0,4 M0,0 L3,-3" transform="translate(282.2,181.0)" fill="none" stroke="#ECE7E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="282.2" cy="299.0" r="9" fill="#211E1F" stroke="#ECE7E8" stroke-width="2.2"/>
+<path d="M-3,3 L0,-4 L3,3" transform="translate(282.2,299.0)" fill="none" stroke="#ECE7E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="180.0" cy="358.0" r="9" fill="#211E1F" stroke="#ECE7E8" stroke-width="2.2"/>
+<path d="M-3,0 L3,0 M0,-4 L0,4" transform="translate(180.0,358.0)" fill="none" stroke="#ECE7E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="299.0" r="9" fill="#211E1F" stroke="#ECE7E8" stroke-width="2.2"/>
+<path d="M-3,-3 L0,0 L-3,3 M3,-3 L3,3" transform="translate(77.8,299.0)" fill="none" stroke="#ECE7E8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="77.8" cy="181.0" r="9" fill="#211E1F" stroke="#ECE7E8" stroke-width="2.2"/>
+<path d="M-3,4 L-3,-4 L3,0" transform="translate(77.8,181.0)" fill="none" stroke="#ECE7E8" stroke-width="1.4" stroke-linecap="round"/>
+</g>
+</g>
+</svg>
