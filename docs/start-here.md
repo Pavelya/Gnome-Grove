@@ -70,8 +70,8 @@ paper-games/                 the series repository (Pinfold's repository, rename
    links.
 4. **Six Stones moves in (F-03).** This repository's engine, CLI and docs move to
    `games/sixstones/`. This repository is then archived on GitHub: read-only, not deleted.
-5. **Six Stones' app is built on the core** in the series repository: the board view, the POC,
-   then the campaign.
+5. **Six Stones' app is built on the core** in the series repository: the board view, then the
+   campaign.
 
 ### Releases
 
@@ -451,12 +451,15 @@ C money, Q quality, R release, X open decisions).
 
 ## Gates
 
-- **POC "go" (P-03).** A plain Sim game on the core, with no campaign and no pictures, played by 5
-  to 10 people. Campaign work waits for "go".
+- **POC "go" (P-03).** Given without a test with people
+  ([decision 0004](decisions/0004-poc-go-without-a-human-test.md)). Simulated players tune the
+  engine and every level: the solver proves each level can be won, and the difficulty bench
+  plays it with its weak, average and strong stand-ins.
 - **Design gate (D-04).** The owner approves the board, the faces and the map pages on the canvas.
   Visual work waits for it.
 
-The POC answers four questions. Each one needs a pass mark set in P-01, before anyone plays.
+Four questions about people stay open. The closed test before launch measures them, with the
+log, survey and pass marks in the [POC charter](poc/README.md).
 
 1. Do people come back for another game?
 2. After a loss, can they say why they lost?
@@ -466,7 +469,7 @@ The POC answers four questions. Each one needs a pass mark set in P-01, before a
 ## First tasks
 
 Open these as issues with Pinfold's task template, in this order. Later tasks follow from the
-POC.
+POC decision (P-03).
 
 **Now, in this repository** (no core needed):
 
@@ -481,6 +484,7 @@ POC.
 | X-02 | Decision: audience (adults, or families with the Families policy) | A record |
 | X-06 | Decision: Six Stones' look: paper, the two inks, the pale inks, fonts, the board frame | A record with the hex codes, and the prompts in `design/illustrations.md` updated to them |
 | P-01 | POC charter: the four questions above and their pass marks | The owner approves the charter |
+| P-03 | POC decision | A decision record: go, change and test again, or stop |
 
 **After G-30, in the series repository:**
 
@@ -489,8 +493,6 @@ POC.
 | F-02 | Check the core/Sim table on this page against the G-30 write-up | The table matches the core, and every gap is an issue for `core/` |
 | F-03 | Move this repository into `games/sixstones/`: engine, CLI, docs, decisions; then archive this repository | The series CI runs Six Stones' tests green, and this repository is archived |
 | A-01 | The board view: points, lines, drag and two-tap input, danger line, closed triangle, in Six Stones' look | Screenshot tests of each board state, light and dark |
-| P-02 | POC build: free play on 5, 6 and 7 points, the k dial, two players on one phone, Snip, the turning-point replay | A tester can install it and play every mode |
-| P-03 | POC test and decision | A decision record: go, change and test again, or stop |
 
 After "go": G-05 (measure Pebble, Twin Spin and the boss tricks' counterplay), G-06 (the level
 checker and difficulty bench for Sim), G-07 (the daily puzzle list), D-01 (board, pieces and the
@@ -524,7 +526,7 @@ Build with the default until each is settled.
 | --- | --- | --- |
 | X-01 | Name | Six Stones, working title |
 | X-02 | Audience | Settled: casual adults and teens ([decision 0002](decisions/0002-audience-teens-and-adults.md)) |
-| X-03 | 7 points earlier than World 6? | Answered by the POC |
+| X-03 | 7 points earlier than World 6? | No. The bench's numbers on 6 and 7 points inform it; the closed test settles it |
 | X-04 | Turn timer (the design doc's World 7) | Dropped. If it comes back, Settings can switch it off |
 | X-05 | A second language | English only, all text in resources |
 | X-06 | Six Stones' look: paper, inks, fonts, board frame | Settled: Moss and Ember ([decision 0003](decisions/0003-look-moss-and-ember.md)) |
