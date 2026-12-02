@@ -72,6 +72,36 @@ class FoldedSolverTest {
         }
     }
 
+    /**
+     * G-16: the computer values 6 points with pebbles through one folded solver. On positions from
+     * games with each of start-here's 7 pebble layouts, one folded solver for all of them, as the
+     * computer keeps one, values every line as the plain solver does.
+     */
+    @Test
+    fun onSixPointsWithPebblesTheFoldedSolverAgreesWithTheSolverOnEveryLayout() {
+        val board = Board.of(6)
+        val folded = FoldedSolver(board)
+        val random = Random(8)
+        for (layout in SIX_POINT_PEBBLE_LAYOUTS) {
+            val pebbles = lines(layout)
+            val solver = Solver(board)
+            val start = GameSettings(points = 6, pebbles = pebbles).newGame()
+            assertEquals(solver.lineValues(start), folded.lineValues(start), layout)
+            var checked = 0
+            while (checked < 300) {
+                var state = GameSettings(points = 6, first = Player.entries.random(random), pebbles = pebbles).newGame()
+                repeat(random.nextInt(board.lineCount - pebbles.size)) {
+                    val safe = state.safeLines(state.toMove)
+                    if (!state.isOver && safe.isNotEmpty()) state = state.apply(Action.Draw(safe.random(random))).state
+                }
+                if (state.isOver) continue
+                assertEquals(solver.value(state), folded.value(state), "$layout: $state")
+                assertEquals(solver.lineValues(state), folded.lineValues(state), "$layout: $state")
+                checked++
+            }
+        }
+    }
+
     @Test
     fun theFoldedSolverAgreesWithTheSolver() {
         val random = Random(2)

@@ -342,6 +342,52 @@ class ComputerTest {
     }
 
     /**
+     * G-16: with pebbles on 6 points the computer plays from the folded solver. For the same seed
+     * it draws every line the plain solver would have it draw, holding out or not, on each of
+     * start-here's 7 pebble layouts.
+     */
+    @Test
+    fun withPebblesOnSixPointsTheComputerPlaysAsThePlainSolverWould() {
+        val board = Board.of(6)
+        val memory = ComputerMemory()
+        var moves = 0
+        for (layout in SIX_POINT_PEBBLE_LAYOUTS) {
+            val pebbles = lines(layout)
+            val solver = Solver(board)
+            for (game in 0L until 20L) {
+                val settings = ComputerSettings(0.8, 0.4, holdsOut = game % 2 == 0L)
+                val computer = Computer(settings, game, memory)
+                val random = Random(game)
+                var state = GameSettings(points = 6, first = Player.entries.random(random), pebbles = pebbles).newGame()
+                while (!state.isOver) {
+                    val action = if (state.toMove == Player.RED) computer.move(state) else carefulMove(state, random)
+                    if (state.toMove == Player.RED) {
+                        assertEquals(plainMove(solver, settings, game, state), action, "$layout: $state")
+                        moves++
+                    }
+                    state = state.apply(action).state
+                }
+            }
+        }
+        assertTrue(moves > 500, "Only $moves moves checked")
+    }
+
+    /** The computer's move as it was with the plain solver: the same seed, the same dial, the same best lines. */
+    private fun plainMove(solver: Solver, settings: ComputerSettings, seed: Long, state: GameState): Action {
+        val random = Random(Computer.mix(seed, state.history.size.toLong()))
+        val safe = state.safeLines(state.toMove)
+        if (random.nextDouble() >= settings.shareAt(state)) return Action.Draw(safe.ifEmpty { state.freeLines() }.random(random))
+        if (safe.isEmpty()) return Action.Draw(state.freeLines().random(random))
+        val values = solver.lineValues(state)
+        val best = safe.map(values::getValue).reduce { a, b -> if (b.betterThan(a)) b else a }
+        val lines = safe.filter { line ->
+            val value = values.getValue(line)
+            if (best.outcome == Outcome.LOSS && settings.holdsOut) value == best else value.outcome == best.outcome
+        }
+        return Action.Draw(lines.random(random))
+    }
+
+    /**
      * A position from a game of random safe lines on [points] points, with 1 to [mostPebbles]
      * pebbles if asked, after at least [atLeast] lines.
      */

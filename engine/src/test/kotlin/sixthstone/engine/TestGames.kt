@@ -37,3 +37,10 @@ fun randomSettings(points: Int, random: Random): GameSettings {
         if (runCatching { settings.newGame() }.isSuccess) return settings
     }
 }
+
+/**
+ * The 7 pebble layouts on 6 points that start-here's "Pebbles and draws" measures: 1 pebble, 2
+ * sharing a point, 2 not touching, 3 at one point, in a path, in a triangle, not touching.
+ */
+val SIX_POINT_PEBBLE_LAYOUTS: List<String> =
+    listOf("0-1", "0-1 0-2", "0-1 2-3", "0-1 0-2 0-3", "0-1 1-2 2-3", "0-1 1-2 0-2", "0-1 2-3 4-5")

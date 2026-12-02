@@ -118,19 +118,25 @@ games against a careful beginner:
 | Positions kept after a game | 2,248 on average, 2,249 at most |
 | Valuing every position | 48 to 61 ms |
 
-With pebbles, the computer uses the plain solver. The folded one gives the same values, 3 to 9
-times faster and keeping 4 to 45 times fewer positions. The computer's first move on the empty
-board, each search new:
+**With pebbles.** The computer uses the same folded solver, so one solver holds every 6-point
+position it meets, with or without pebbles, and holding out works with pebbles as without them.
+The plain solver gives the same values but is 2 to 7 times slower and keeps 4 to 45 times more
+positions. Its memory reaches 9.4 MB on 0-1; the folded solver's stays under 0.6 MB on every
+layout below (9 bytes a place, at most two thirds of the places full). Tests check that the
+folded solver values every line as the plain one does on positions from each of these layouts,
+and that the computer draws the same lines for the same seed.
 
-| Pebbles | Result | Plain search | Folded search |
+From `cli table 6`, three runs: the computer's first move on the empty board, each search new.
+
+| Pebbles | Result | Folded search (the computer's) | Plain search, to compare |
 | --- | --- | --- | --- |
-| 0-1 | Second player wins | 570,839 positions, 108 to 115 ms | 12,771 positions, 14 ms |
-| 0-1 0-2 | Second player wins | 230,018 positions, 36 to 38 ms | 20,162 positions, 9 ms |
-| 0-1 2-3 | Second player wins | 241,340 positions, 40 to 43 ms | 15,869 positions, 8 to 9 ms |
-| 0-1 0-2 0-3 | Draw | 88,443 positions, 14 ms | 7,989 positions, 3 to 4 ms |
-| 0-1 1-2 2-3 | Draw | 92,897 positions, 14 to 15 ms | 23,535 positions, 6 to 7 ms |
-| 0-1 1-2 0-2 | Draw | 92,449 positions, 14 to 15 ms | 2,964 positions, 3 ms |
-| 0-1 2-3 4-5 | Draw | 102,357 positions, 16 to 17 ms | 2,299 positions, 2 ms |
+| 0-1 | Second player wins | 12,771 positions, 14 to 15 ms | 570,839 positions, 105 to 107 ms |
+| 0-1 0-2 | Second player wins | 20,162 positions, 9 ms | 230,018 positions, 36 to 37 ms |
+| 0-1 2-3 | Second player wins | 15,869 positions, 8 ms | 241,340 positions, 39 to 40 ms |
+| 0-1 0-2 0-3 | Draw | 7,989 positions, 3 to 4 ms | 88,443 positions, 13 ms |
+| 0-1 1-2 2-3 | Draw | 23,535 positions, 6 to 7 ms | 92,897 positions, 14 ms |
+| 0-1 1-2 0-2 | Draw | 2,964 positions, 3 ms | 92,449 positions, 14 ms |
+| 0-1 2-3 4-5 | Draw | 2,299 positions, 2 ms | 102,357 positions, 16 ms |
 
 ### 7 points: search, not a table
 
@@ -175,10 +181,11 @@ lines to the end), picked at random among equals. Winning and drawing positions 
 either way. The dial table in [`start-here.md`](start-here.md#the-difficulty-dial) was measured
 with the switch off.
 
-**Where values come from.** The folded solver on 6 points without pebbles
-([decision 0007](decisions/0007-six-point-table.md)) and on 7 points
-([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)); the solver on 4 and
-5 points and on 6 points with pebbles. The computer sees through fog and doesn't use charms.
+**Where values come from.** One folded solver on 6 points, with or without pebbles
+([decision 0007](decisions/0007-six-point-table.md)), and one on 7 points
+([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)); the plain solver on
+4 and 5 points, where a whole game is 11,793 positions or fewer. The computer sees through fog and
+doesn't use charms.
 
 **7 points with pebbles.** The computer knows only win, loss or draw, which is all a best line
 needs when it doesn't hold out. To pick a line there, it tries its safe lines in a random order and

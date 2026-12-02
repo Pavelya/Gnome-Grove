@@ -45,6 +45,7 @@ data class ComputerSettings(
  * new computer, shares one. Not safe to use from two threads at once.
  */
 class ComputerMemory {
+    // The plain solvers, on 4 and 5 points only.
     private val solvers = HashMap<Board, Solver>()
     internal val sixPoints: FoldedSolver by lazy { FoldedSolver(Board.of(6)) }
     internal val sevenPoints: FoldedSolver by lazy { FoldedSolver(Board.of(7)) }
@@ -57,12 +58,12 @@ class ComputerMemory {
  * [best line][bestLines], picked at random among equal ones. Otherwise it draws a random safe
  * line. It closes its own triangle only when every free line does.
  *
- * Values come from one [FoldedSolver] on 6 points without pebbles (decision 0007) and one on 7
- * points (decision 0006), and from the [Solver] on 4 and 5 points and on 6 points with pebbles.
- * The solvers live in [memory], which lasts as long as the computer: its first move on a board
- * solves the whole game, about 20 ms on 6 points and 0.3 s on 7, and later moves read memory, so
- * the app keeps one computer for the session. Computers given the same [ComputerMemory] share what
- * it has solved.
+ * Values come from one [FoldedSolver] on 6 points, with or without pebbles (decision 0007), and
+ * one on 7 points (decision 0006), and from the [Solver] on 4 and 5 points, where a whole game is
+ * 11,793 positions or fewer. The solvers live in [memory], which lasts as long as the computer:
+ * its first move on a board solves the whole game, about 20 ms on 6 points and 0.3 s on 7, and
+ * later moves read memory, so the app keeps one computer for the session. Computers given the
+ * same [ComputerMemory] share what it has solved.
  * The computer sees through fog and doesn't use charms.
  *
  * Everything random comes from [seed] and the turn number, so the same seed and the same
@@ -129,9 +130,9 @@ class Computer(val settings: ComputerSettings, val seed: Long, private val memor
             val best = safe.values.maxOf(::rank)
             return safe.filterValues { rank(it) == best }.keys.toList()
         }
-        val values = when {
-            state.points == 6 && state.pebbles == 0 -> memory.sixPoints.lineValues(state)
-            state.points == 7 -> sevenPoints.lineValues(state)
+        val values = when (state.points) {
+            6 -> memory.sixPoints.lineValues(state)
+            7 -> sevenPoints.lineValues(state)
             else -> memory.solver(state.board).lineValues(state)
         }
         val safe = values.filterKeys { !state.closesTriangle(state.toMove, it) }.ifEmpty { return values.keys.toList() }
