@@ -128,7 +128,8 @@ val SIX_POINT_PEBBLE_LAYOUTS: List<List<Line>> = listOf(
  * `cli table 6`: what searching 6 points during play costs (decision 0007). How long the
  * computer's moves take with a new folded solver for each of [games] games against a careful
  * beginner, how many positions it keeps, and how long valuing every position takes. Then, for
- * each pebble layout, the computer's first move with the plain search and with the folded one.
+ * each pebble layout, the computer's first move with the folded search it uses, beside the plain
+ * search, to compare.
  */
 fun measureSixPoints(games: Int = 200): String {
     val board = Board.of(6)
@@ -194,7 +195,8 @@ fun measureSixPoints(games: Int = 200): String {
         |  Every later move:             ${spreadMicros(later)} over ${later.size} moves
         |  Positions kept after a game:  mean ${count(kept.average().toInt())}, largest ${count(kept.max())}
         |  Valuing every position:       ${count(everyPosition)} positions, ${millis(everySeconds)}
-        |With pebbles, the computer's first move on the empty board, each search new:
+        |With pebbles, the computer's first move on the empty board, each search new. The computer
+        |uses the folded search; the plain one is there to compare:
         |  Pebbles      Plain search                  Result              Folded search
         |${pebbleRows.joinToString("\n|")}
     """.trimMargin()
