@@ -24,6 +24,7 @@ internal class Folding(val board: Board) {
     private val countOf = IntArray(KINDS)
     private val print = LongArray(n)
     private val next = LongArray(n)
+    private val salted = Array(KINDS) { LongArray(n) }
     private val order = IntArray(n)
     private val classStart = IntArray(n)
     private val classEnd = IntArray(n)
@@ -43,13 +44,17 @@ internal class Folding(val board: Board) {
      * side's, then the pebbles, from the highest bits down.
      */
     fun key(mine: Int, theirs: Int, pebbles: Int = 0): Long {
-        val masks = intArrayOf(mine, theirs, pebbles)
         for (kind in 0 until KINDS) {
             adjacent[kind].fill(0)
             countOf[kind] = 0
-            val mask = masks[kind]
-            for (i in 0 until lineCount) {
-                if (mask and (1 shl i) == 0) continue
+            var rest = when (kind) {
+                0 -> mine
+                1 -> theirs
+                else -> pebbles
+            }
+            while (rest != 0) {
+                val i = rest.countTrailingZeroBits()
+                rest = rest and (rest - 1)
                 adjacent[kind][lineA[i]] = adjacent[kind][lineA[i]] or (1 shl lineB[i])
                 adjacent[kind][lineB[i]] = adjacent[kind][lineB[i]] or (1 shl lineA[i])
                 linesOf[kind][countOf[kind]++] = i
@@ -62,11 +67,16 @@ internal class Folding(val board: Board) {
         // Two rounds of refinement: a point's fingerprint takes in its neighbours' fingerprints,
         // kind by kind.
         repeat(2) {
+            for (kind in 0 until KINDS) for (q in 0 until n) salted[kind][q] = mix(print[q] + SALT[kind])
             for (p in 0 until n) {
                 var sum = print[p] * 31
                 for (kind in 0 until KINDS) {
                     var s = 0L
-                    for (q in 0 until n) if (adjacent[kind][p] and (1 shl q) != 0) s += mix(print[q] + SALT[kind])
+                    var neighbours = adjacent[kind][p]
+                    while (neighbours != 0) {
+                        s += salted[kind][neighbours.countTrailingZeroBits()]
+                        neighbours = neighbours and (neighbours - 1)
+                    }
                     sum = sum * 17 + s
                 }
                 next[p] = mix(sum)
@@ -147,5 +157,83 @@ internal class Folding(val board: Board) {
     private companion object {
         const val KINDS = 3
         val SALT = longArrayOf(0x2545F491L, 0x5BD1E995L, 0x1B873593L)
+    }
+}
+
+/**
+ * Folds the renumberings of a board's points that leave [pebbles] where they are. Pebbles never
+ * move during a search, so only these renumberings turn one of its positions into another, and
+ * folding over them alone joins exactly the positions [Folding] joins. Pebbles leave few such
+ * renumberings (12 for pebbles on 0-1 1-2 2-3 of 7 points, at most 240), so trying each one
+ * through lookup tables is faster than [Folding]'s fingerprints.
+ *
+ * Its keys have [Folding]'s layout and keep the pebbles as they are. Every key from either class
+ * is the masks of a renumbering of its position, so one memory can hold keys from both.
+ */
+internal class PebbleFolding(val board: Board, val pebbles: Int) {
+    private val lineCount = board.lineCount
+    private val chunks = (lineCount + CHUNK - 1) / CHUNK
+
+    // maps[(r * chunks + c) * 2^CHUNK + v]: where renumbering r sends the bits v of chunk c.
+    private val maps: IntArray
+    private val count: Int
+
+    init {
+        val kept = Relabelling.permutations(board.points).map { perm ->
+            IntArray(lineCount) { i ->
+                val line = board.line(i)
+                board.index(Line.between(perm[line.a], perm[line.b]))
+            }
+        }.filter { lineMap -> map(lineMap, pebbles) == pebbles }
+        count = kept.size
+        maps = IntArray(count * chunks shl CHUNK)
+        for ((r, lineMap) in kept.withIndex()) {
+            for (c in 0 until chunks) {
+                for (v in 0 until (1 shl CHUNK)) maps[((r * chunks + c) shl CHUNK) or v] = map(lineMap, v shl (c * CHUNK))
+            }
+        }
+    }
+
+    /** How many renumberings leave the pebbles where they are, the identity included. */
+    val renumberings: Int get() = count
+
+    /** The same key for every renumbering of the position that keeps the pebbles in place. */
+    fun key(mine: Int, theirs: Int): Long {
+        // The smallest image of the mover's lines first, then the smallest image of the other side's among those.
+        var bestMine = Int.MAX_VALUE
+        for (r in 0 until count) {
+            val m = apply(r, mine)
+            if (m < bestMine) bestMine = m
+        }
+        var bestTheirs = Int.MAX_VALUE
+        for (r in 0 until count) {
+            if (apply(r, mine) != bestMine) continue
+            val t = apply(r, theirs)
+            if (t < bestTheirs) bestTheirs = t
+        }
+        return (bestMine.toLong() shl (2 * lineCount)) or (bestTheirs.toLong() shl lineCount) or pebbles.toLong()
+    }
+
+    private fun apply(r: Int, mask: Int): Int {
+        var out = 0
+        var rest = mask
+        var at = r * chunks shl CHUNK
+        while (rest != 0) {
+            out = out or maps[at or (rest and CHUNK_MASK)]
+            rest = rest ushr CHUNK
+            at += 1 shl CHUNK
+        }
+        return out
+    }
+
+    private fun map(lineMap: IntArray, mask: Int): Int {
+        var out = 0
+        for (i in 0 until lineCount) if (mask and (1 shl i) != 0) out = out or (1 shl lineMap[i])
+        return out
+    }
+
+    private companion object {
+        const val CHUNK = 7
+        const val CHUNK_MASK = (1 shl CHUNK) - 1
     }
 }

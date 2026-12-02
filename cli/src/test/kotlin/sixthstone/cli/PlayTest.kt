@@ -57,7 +57,7 @@ class PlayTest {
     fun aPersonPlaysAWholeGameOnSevenPoints() {
         val (text, state) = game(PlayOptions(points = 7, seed = 12), typist(7))
         assertTrue(state.isOver, text)
-        assertContains(text, "random safe lines")
+        assertContains(text, "Computer: best-move share 50%. Seed 12.")
     }
 
     @Test

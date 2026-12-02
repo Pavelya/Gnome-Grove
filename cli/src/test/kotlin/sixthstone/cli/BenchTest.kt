@@ -36,4 +36,39 @@ class BenchTest {
         assertContains(holdOut, "holds out when losing")
         assertContains(holdOut, "At k = 100% with the beginner moving second, the beginner wins")
     }
+
+    /** G-12: on 7 points a perfect computer moving second never loses to the careful beginner. */
+    @Test
+    fun onSevenPointsAPerfectComputerMovingSecondNeverLoses() {
+        for (holdsOut in listOf(false, true)) {
+            val cell = sevenPointCell(beginnerFirst = true, holdsOut = holdsOut, games = 1000, seed = 1)
+            assertEquals(0, cell.beginnerWins, "holds out: $holdsOut")
+        }
+    }
+
+    /** G-12 and decision 0005: moving first, a perfect computer that holds out is harder to beat and loses later. */
+    @Test
+    fun onSevenPointsHoldingOutMovingFirstLetsTheBeginnerWinLess() {
+        val plain = sevenPointCell(beginnerFirst = false, holdsOut = false, games = 1000, seed = 1)
+        val holdsOut = sevenPointCell(beginnerFirst = false, holdsOut = true, games = 1000, seed = 1)
+        assertTrue(holdsOut.winShare < plain.winShare - 5, "Holding out: ${holdsOut.winShare}%, without: ${plain.winShare}%")
+        assertTrue(holdsOut.meanLines > plain.meanLines, "Holding out: ${holdsOut.meanLines} lines, without: ${plain.meanLines}")
+    }
+
+    @Test
+    fun theSevenPointLayoutsAreTheEightOfDecision0006() {
+        assertEquals(8, SEVEN_POINT_PEBBLE_LAYOUTS.size)
+        assertEquals((1..4).toSet(), SEVEN_POINT_PEBBLE_LAYOUTS.map { it.size }.toSet())
+    }
+
+    @Test
+    fun theSevenPointReportShowsBothParts() {
+        val text = benchSeven(games = 20, seed = 2, pebbleGames = 1, layouts = listOf(SEVEN_POINT_PEBBLE_LAYOUTS[5]))
+        assertContains(text, "20 games per cell, seed 2")
+        assertContains(text, "| Doesn't hold out   |")
+        assertContains(text, "| Holds out          |")
+        assertContains(text, "Moving second, the computer never lost.")
+        assertContains(text, "| 0-1 1-2 0-2     |")
+        assertContains(text, "The longest move took")
+    }
 }

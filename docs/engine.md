@@ -59,6 +59,14 @@ The smallest key wins. This tries a handful of orders instead of all 5,040. Test
 renumbering gives the same key, and that every 6-point position folds into exactly the 6,617
 entries of the 6-point table.
 
+**With pebbles.** Pebbles never move during a search, so only the renumberings that leave every
+pebble where it is can turn one of its positions into another. There are few of them: 12 for
+pebbles on 0-1 1-2 2-3 of 7 points, 48 for most layouts, 240 at most. When there are 48 or fewer,
+the solver tries each of them through lookup tables instead of using fingerprints. On the 7-point
+layouts below that have 48 or fewer, it is two to four times faster. It joins exactly the same positions, so every count
+stays the same. With more than 48, the pebbles leave many symmetries, which the fingerprints find
+faster. Tests check that both ways join the same positions.
+
 ### Measured
 
 From `cli solve 4` to `cli solve 7` on an Apple M1 with JDK 21. Tests pin every count.
@@ -74,12 +82,20 @@ The full 6-point search meets exactly the 1,350,022 positions both sides can rea
 their own triangle. On 7 points that number is 359,421,531, found by unfolding the folded search.
 
 With pebbles on 7 points (`cli solve 7 --pebbles 0-1,0-2`), folding saves less, because pebbles
-break the symmetry. Over 8 layouts of 1 to 4 pebbles, every one is a second-player win:
+break the symmetry. These 8 layouts of 1 to 4 pebbles take the shapes start-here's
+[Pebbles and draws](start-here.md#pebbles-and-draws) tries on 6 points, and 4 around one point.
+Every one is a second-player win. Times are for the first search in a new process.
 
-| Search | Positions | Time |
+| Pebbles | Win or loss only, folded | Full, folded |
 | --- | --- | --- |
-| Win or loss only, folded | 5,895 to 203,802 | 0.01 to 0.36 s |
-| Full, folded | 210,029 to 2,381,059 | 0.8 to 8.6 s |
+| 0-1 | 36,768 positions, 0.04 s | 688,562 positions, 2.0 s |
+| 0-1 0-2 | 30,291 positions, 0.02 s | 1,434,215 positions, 3.5 s |
+| 0-1 2-3 | 80,638 positions, 0.06 s | 1,499,339 positions, 3.7 s |
+| 0-1 0-2 0-3 | 25,103 positions, 0.01 s | 774,634 positions, 1.4 s |
+| 0-1 1-2 2-3 | 152,701 positions, 0.05 s | 2,381,059 positions, 2.3 s |
+| 0-1 1-2 0-2 | 5,895 positions, 0.01 s | 210,029 positions, 0.7 s |
+| 0-1 2-3 4-5 | 203,802 positions, 0.21 s | 665,341 positions, 1.6 s |
+| 0-1 0-2 0-3 0-4 | 19,278 positions, 0.01 s | 227,930 positions, 0.5 s |
 
 ### 7 points: search, not a table
 
@@ -167,8 +183,19 @@ either way. The dial table in [`start-here.md`](start-here.md#the-difficulty-dia
 with the switch off.
 
 **Where values come from.** The 6-point table on 6 points without pebbles; the solver on 4 and 5
-points and with pebbles. 7 points has no values until G-12, so there the computer always draws a
-random safe line. The computer sees through fog and doesn't use charms.
+points and on 6 points with pebbles; the folded solver on 7 points
+([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)). The computer sees
+through fog and doesn't use charms.
+
+**7 points.** A computer keeps one folded solver for its whole life, so the app keeps one computer
+for the session. Its first 7-point move solves the whole game, about 0.3 s; every later move reads
+memory. With pebbles it knows only win, loss or draw, which is all a best line needs when it
+doesn't hold out. To pick a line there, it tries its safe lines in a random order and stops at the
+first that wins. That picks each winning line as often as choosing among all of them would, but
+proves only one, which takes about half the time. If no line wins, it takes the first that draws, else the
+first safe line. `bestLines`, which lists every best line, still proves them all. A computer that
+holds out refuses 7 points with pebbles, with a message naming decision 0006: holding out needs
+lines to the end, which take seconds to search there.
 
 **Seeds.** Every random choice comes from the seed and the turn number. The same seed and the same
 opponent's lines give the same game, and asking twice in one position gives the same answer.
@@ -210,6 +237,41 @@ Where the beginner moves second, the computer moves first and starts in a losing
 holding out matters, more the higher k is. Where the beginner moves first, the computer is winning
 from the start and holding out rarely comes into play: every cell moves by less than half a point.
 
+### Measured, 7 points
+
+From `cli bench seven` (seed 1) on an Apple M1 with JDK 21. The careful beginner against a perfect
+computer (k = 100%) on 7 points, 1,000 games per cell, one computer per cell: the beginner's wins,
+and how many lines a game lasts on average. All 4,000 games take about 1.5 s.
+
+| Computer | Beginner moving first | Beginner moving second |
+| --- | --- | --- |
+| Doesn't hold out | 0.0%, 18.2 lines | 22.1%, 17.9 lines |
+| Holds out | 0.0%, 18.2 lines | 13.3%, 18.1 lines |
+
+Moving second, the computer never loses. Moving first, it starts in a losing position, and the
+beginner wins 22.1%, twice the 11.0% on 6 points. Holding out cuts that to 13.3% (1.7% on 6
+points). Both rows play the same beginner. Tests check that the computer moving second never loses
+in 1,000 games, with the switch on or off, and that holding out cuts the beginner's wins.
+
+With pebbles, on the 8 layouts above. Each cell is the longest call, in milliseconds. First move:
+a new computer on the empty board. First reply: a new computer after each possible first line.
+Later: every later move in 20 games against the beginner, with one computer. Every best line:
+`bestLines` on the same positions as the first two.
+
+| Pebbles | First move | First reply | Later | Every best line |
+| --- | --- | --- | --- | --- |
+| 0-1 | 34 | 58 | 145 | 221 |
+| 0-1 0-2 | 40 | 20 | 66 | 132 |
+| 0-1 2-3 | 50 | 184 | 133 | 328 |
+| 0-1 0-2 0-3 | 17 | 16 | 18 | 74 |
+| 0-1 1-2 2-3 | 42 | 122 | 37 | 186 |
+| 0-1 1-2 0-2 | 10 | 10 | 17 | 47 |
+| 0-1 2-3 4-5 | 184 | 283 | 170 | 473 |
+| 0-1 0-2 0-3 0-4 | 16 | 22 | 19 | 39 |
+
+Every move takes under 0.3 s, and even listing every best line under 0.5 s. The slowest moves come
+when the computer is winning: to prove a line wins, it must search every reply to it.
+
 ## Commands
 
 ```sh
@@ -221,4 +283,5 @@ cli/build/install/cli/bin/cli table     # the table's size, load time and lookup
 cli/build/install/cli/bin/cli table 7   # a 7-point table's cost, beside searching during play
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
+cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
 ```

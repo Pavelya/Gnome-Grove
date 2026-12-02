@@ -23,7 +23,9 @@ private const val USAGE = """Sixth Stone - terminal tools
   table 7         what a 7-point table would cost, beside searching during play (decision 0006)
   bench dial [--hold-out]
                   the careful beginner against the computer at each k, beside the table in
-                  docs/start-here.md; --hold-out measures a computer that holds out when losing"""
+                  docs/start-here.md; --hold-out measures a computer that holds out when losing
+  bench seven     the careful beginner against a perfect computer on 7 points, with and without
+                  holding out, and how long its moves take with pebbles"""
 
 /** The version from build.gradle.kts, or "dev" when the generated resource is missing. */
 fun version(): String =
@@ -60,6 +62,7 @@ fun main(args: Array<String>) {
         args[0] == "table" && args.size == 2 && args[1] == "7" -> println(measureSevenPoints())
         args[0] == "bench" && args.size == 2 && args[1] == "dial" -> println(benchDial())
         args[0] == "bench" && args.size == 3 && args[1] == "dial" && args[2] == "--hold-out" -> println(benchDial(holdsOut = true))
+        args[0] == "bench" && args.size == 2 && args[1] == "seven" -> println(benchSeven())
         else -> {
             System.err.println(USAGE)
             exitProcess(1)
