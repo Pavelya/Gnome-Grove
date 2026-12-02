@@ -37,7 +37,8 @@ so a position met twice is solved once. Its main calls:
 | `lineValues(state)` | The value of drawing each free line |
 | `bestLines(state)` | The lines perfect play would draw: every line with the best value |
 
-The solver sees through fog and ignores charms. It works on any board, with any pebbles, and with
+The solver sees through fog and ignores charms (`CharmSolver` searches with them: [Charms](#charms)).
+It works on any board, with any pebbles, and with
 start lines that no game would reach by turns (for example three lines for one side and none for
 the other).
 
@@ -150,6 +151,84 @@ with a new solver for each of 200 games against a careful beginner:
 | The computer's first move | 0.29 s on average, 0.33 s at most; 0.36 s first in a new process |
 | Every later move | Under 0.2 ms |
 | A lookup, once every position is valued | 8 µs |
+
+## Charms
+
+The rules of the seven charms are in [`start-here.md`](start-here.md#charms). In the engine:
+
+| Charm | Action | Targets |
+| --- | --- | --- |
+| Snip | `Action.Snip(line)` | One of your own lines |
+| Firefly | `Action.Firefly` | None. Doesn't end the turn |
+| Gnome | `Action.Gnome(from, to)` | Any drawn line, then a free path that doesn't close a triangle for its owner |
+| Magpie | `Action.Magpie(line)` | One of your own lines that doesn't close a triangle for the opponent |
+| Pebble | `Action.Pebble(line)` | A free path |
+| Snooze | `Action.Snooze` | None. Once per game for each side |
+| Twin Spin | `Action.TwinSpin` | None. Needs two free lines |
+
+- `state.charmUses(charm)` lists every legal use of a charm by the side to move.
+- `state.unusable(charm)` says why there is none, as a code (`Unusable`), or null when there is
+  one. The app greys the charm out and says why in its own words.
+- `state.twinSpinLines` is 2, then 1, while a Twin Spin makes the side to move draw two lines.
+  No charm can be used until that turn ends.
+- A game record writes a charm as its word with its target: `snip:0-3`, `gnome:0-3>1-2`,
+  `snooze`.
+
+### Searching with charms
+
+`CharmSolver(board)` values a position with the charms both sides hold. Each turn it tries every
+line and every legal use of every charm in hand, by the same rules as the game. It answers:
+
+| Call | What it answers |
+| --- | --- |
+| `value(state)` | The value for the side to move, charms included |
+| `actionValue(state, action)` | The value of one action: a line or a charm use |
+| `actionValues(state)` | Every legal action and its value |
+| `bestActions(state)` | The actions perfect play would take |
+| `fireflyLines(state)` | The lines a Firefly marks: every line that still wins; if none, every line that draws; if none, the lines that put the loss off longest |
+
+- Lines to the end count lines drawn; a charm draws none.
+- A Firefly changes nothing on the board, so the search leaves it out. A second Snooze in one hand
+  is worth nothing, since each side can Snooze once.
+- Positions where no charm is left come from the folded solver, and positions with charms are
+  folded the same way.
+
+From a test run on an Apple M1 with JDK 21: the first player on the empty 6-point board, holding
+the charms named, against an opponent with none unless named. Each search new.
+
+| First player's charms | Opponent's | Value for the first player | Positions with charms | Time |
+| --- | --- | --- | --- | --- |
+| Snip | | Win in 15 | 2,250 | 30 ms |
+| Gnome | | Win in 13 | 2,250 | 96 ms |
+| Magpie | | Win in 13 | 2,250 | 42 ms |
+| Pebble | | Win in 13 | 2,250 | 334 ms |
+| Snooze | | Win in 15 | 2,250 | 11 ms |
+| Twin Spin | | Win in 14 | 4,499 | 13 ms |
+| Snip, Gnome | | Win in 12 | 6,353 | 52 ms |
+| Snip | Snip | Loss in 17 | 5,368 | 23 ms |
+| Snip, Pebble | | Win in 12 | 195,670 | 0.5 s |
+| Pebble | Pebble | Loss in 13 | 335,679 | 1.8 s |
+| Gnome, Magpie | Gnome | Win in 13 | 12,434 | 147 ms |
+
+Pebbles cost the most: every pebble layout is a new set of positions to search.
+
+### Measured: the charm table
+
+From `cli charms`, as start-here's appendix describes: every position both sides reach on 6
+points without closing their own triangle, where each side has at least 2 lines and the side to
+move loses with perfect play. The side to move holds one charm and tries every legal use of it
+instead of a line. A position counts if one use leaves the opponent lost. Positions are counted
+before folding: the folded solver's `reachablePositions()` gives each folded position with how
+many it stands for. A test fails if a charm is more than 1 point off start-here's table.
+
+| Charm | Lost positions turned into wins | start-here |
+| --- | --- | --- |
+| Snip | 504,471 of 508,251: 99.3% | 99% |
+| Gnome | 499,521: 98.3% | 98% |
+| Magpie | 465,237: 91.5% | 92% |
+| Snooze | 198,831: 39.1% | 39% |
+
+The whole measurement takes 0.2 s.
 
 ## The computer
 
@@ -282,4 +361,5 @@ cli/build/install/cli/bin/cli table 7   # a 7-point table's cost, beside searchi
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
+cli/build/install/cli/bin/cli charms    # Snip, Gnome, Magpie and Snooze in lost 6-point positions
 ```

@@ -23,6 +23,12 @@ sealed interface MoveResult {
 
     /** [by] drew [line], the last free line, and nobody closed a triangle: the game is a draw. */
     data class Draw(override val state: GameState, override val by: Player, val line: Line) : MoveResult
+
+    /**
+     * [by] used a charm ([action]). A charm never closes a triangle, but a pebble on the last free
+     * path ends the game in a draw: then [state] is over.
+     */
+    data class CharmUsed(override val state: GameState, override val by: Player, val action: Action.UseCharm) : MoveResult
 }
 
 /** How a game ended. */

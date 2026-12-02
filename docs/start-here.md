@@ -313,6 +313,10 @@ Rules for every charm:
 - The player brings 1 charm into a level in Worlds 1 to 4, and 2 from World 5 on.
 - The computer announces every charm one full turn ahead, with a note and a mark on the target.
 - A charm with nothing to target is greyed out and says why.
+- Twin Spin needs at least two free lines, so the opponent can draw two.
+- A pebble on the last free path ends the game in a draw.
+- A line moved by a Gnome stays fogged if it was. A line erased by a Snip or given away by a
+  Magpie is no longer fogged.
 - Pebble and Twin Spin are not measured yet. G-05 measures them, and measures whether the player
   can answer each announced boss trick at all. A trick with no answer is changed.
 

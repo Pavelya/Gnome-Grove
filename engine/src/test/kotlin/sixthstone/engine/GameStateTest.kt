@@ -226,7 +226,7 @@ class GameStateTest {
     }
 
     @Test
-    fun charmsInHandAreKeptButCantBeUsedYet() {
+    fun charmsInHandAreKept() {
         val settings = GameSettings(points = 6, charms = mapOf(Player.RED to listOf(Charm.SNIP, Charm.FIREFLY)))
         val state = settings.newGame().play("0-1 2-3")
         assertEquals(listOf(Charm.SNIP, Charm.FIREFLY), state.charmsInHand(Player.RED))
