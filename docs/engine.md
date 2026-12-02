@@ -221,14 +221,111 @@ instead of a line. A position counts if one use leaves the opponent lost. Positi
 before folding: the folded solver's `reachablePositions()` gives each folded position with how
 many it stands for. A test fails if a charm is more than 1 point off start-here's table.
 
-| Charm | Lost positions turned into wins | start-here |
-| --- | --- | --- |
-| Snip | 504,471 of 508,251: 99.3% | 99% |
-| Gnome | 499,521: 98.3% | 98% |
-| Magpie | 465,237: 91.5% | 92% |
-| Snooze | 198,831: 39.1% | 39% |
+The appendix's second measurement uses the charm as a **free extra action**: in the 840,180
+positions where the side to move wins (each side with at least 2 lines), it uses the charm and
+then still takes its turn. A use throws the win away if the side to move no longer wins after it.
+"Uses" is the share of all legal uses that throw the win away; "every use" is the share of
+positions where no use is safe. A Twin Spin used this way makes the opponent draw two lines after
+the mover's own line.
 
-The whole measurement takes 0.2 s.
+| Charm | Lost positions turned into wins | start-here | Free: uses that throw the win away | Free: every use does |
+| --- | --- | --- | --- | --- |
+| Snip | 504,471 of 508,251: 99.3% | 99% | 4.1% | 0% |
+| Gnome | 499,521: 98.3% | 98% | 22.5% | 0% |
+| Magpie | 465,237: 91.5% | 92% | 0% | 0% |
+| Pebble | 394,449: 77.6% | 78% | 20.0% | 0.15% |
+| Snooze | 198,831: 39.1% | 39% | 0% | 0% |
+| Twin Spin | 297,981: 58.6% | 59% | 5.4% | 5.4% |
+
+Pebble and Twin Spin sit between Magpie and Snooze. Like Gnome, a Pebble put in the wrong place
+can cost a won game, but almost always some place is safe. The Twin Spin has one use, so its two
+columns are the same. The whole measurement takes under 1 s.
+
+### Measured: the boss tricks
+
+From `cli tricks`. Each boss's trick is the charm it uses: Thistle a Snip of its own line, the
+Gnome Gang a Gnome that moves one of the player's lines, Magpie a Magpie, Mossback a Pebble, the
+Sleepy Owl a Snooze, the Twin Squirrels a Twin Spin. Bog Wisp's fog changes no line, and fog
+levels are proved with the fog lifted, so the solver can't tell it from no trick. The Sixth Stone
+has no trick.
+
+**How.** The positions are the charm table's, with each side holding at least 2 lines. The player
+is to move and holds a hand they can bring to that boss (below). The boss has just drawn its line
+and announced its trick, with a mark on the target worst for the player. Only positions the player
+wins are kept: with that hand, against a boss holding nothing. The player takes one action, a line
+or a charm, knowing the mark. On its next turn the boss uses the trick instead of a line, and from
+there both sides play perfectly with what is left. The trick has **no answer** in a position if
+every action leaves the player not winning.
+
+start-here doesn't say what happens when the player's answer makes the marked target illegal, for
+example by drawing on the path a Gnome was to move to. So there are two readings:
+
+- **Fizzles:** the trick is lost and the boss draws a line instead.
+- **Picks again:** the boss uses the trick on another legal target, the one worst for the player.
+
+**Hands.** One charm from each boss already beaten, Firefly left out (it changes no value): 1 in
+Worlds 1 to 4, 2 from World 5. In World 1 the player owns no charm; a Snip is measured there to
+show what a Snip handed over for the fight would do. Each trick is measured once per
+announcement; it is not measured on 7 points (World 6, and World 7 in part): the search there
+takes over 15 minutes for one hand.
+
+The share of won positions where the trick has no answer. With two charms, every pair of owned
+charms was measured; the table gives the best and the worst pair.
+
+| World | Boss | Player's hand | Won positions | No answer: fizzles | No answer: picks again |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Thistle | None | 840,180 | 97.5% | 97.5% |
+| 1 | Thistle | Snip | 1,345,371 | 12.0% | 12.0% |
+| 3 | Gnome Gang | None | 840,180 | 65.1% | 88.6% |
+| 3 | Gnome Gang | Snip | 1,345,371 | 1.0% | 12.9% |
+| 4 | Magpie | None | 840,180 | 59.8% | 79.5% |
+| 4 | Magpie | Snip | 1,345,371 | 14.1% | 28.5% |
+| 4 | Magpie | Gnome | 1,344,021 | 1.6% | 25.9% |
+| 5 | Mossback | None | 840,180 | 60.7% | 71.2% |
+| 5 | Mossback | One of Snip, Gnome, Magpie | 1,316,037 to 1,345,371 | 0.8% to 4.1% | 3.0% to 4.0% |
+| 5 | Mossback | Best pair: Snip and Snip, or Snip and Gnome | 1,348,431 | 0% | 0% |
+| 5 | Mossback | Worst pair: Magpie and Magpie | 1,341,237 | 1.0% | 0.7% |
+| 6 | Sleepy Owl | None | 840,180 | 42.9% | 42.9% |
+| 6 | Sleepy Owl | One of Snip, Gnome, Magpie, Pebble | 1,316,037 to 1,345,371 | 0.4% to 6.5% | the same |
+| 6 | Sleepy Owl | Best pairs: any with Snip or Gnome | 1,348,251 to 1,348,431 | 0% | 0% |
+| 6 | Sleepy Owl | Worst pair: Pebble and Pebble | 1,333,149 | 0.8% | 0.8% |
+| 7 | Twin Squirrels | None | 840,180 | 66.8% | 66.8% |
+| 7 | Twin Squirrels | One of Snip, Gnome, Magpie, Pebble, Snooze | 1,178,811 to 1,345,371 | 2.2% to 41.5% | the same |
+| 7 | Twin Squirrels | Best pair: Snip and Pebble | 1,348,431 | 0.4% | 0.4% |
+| 7 | Twin Squirrels | Worst pair: Pebble and Pebble | 1,333,149 | 17.4% | 17.4% |
+
+- **With no charm, every trick wins most positions.** A charm is worth almost a whole game, and a
+  trick is a charm. In World 1 the player owns none, so Thistle's Snip has no answer in 97.5% of
+  the player's won positions.
+- **Breaking the mark is the main answer** to the Gnome Gang and Magpie: drawing on the path the
+  Gnome was to move to, or making the line the Magpie was to hand over close the player's own
+  triangle. Where the trick fizzles, one charm leaves 1.0% and 1.6% with no answer; where the boss
+  picks again, 12.9% and 25.9%.
+- **From World 5, two charms answer almost everything.** The Sleepy Owl's Snooze and the Twin
+  Squirrels' Twin Spin have no target, so the two readings agree. A Snooze alone is a poor answer
+  to a Twin Spin (41.5%), and so is a Pebble alone (25.2%).
+
+**One use against a whole round.** The table counts one announcement. Several tricks come more
+than once a round: the Gnome Gang every 4th turn, Magpie two lines a round and three in round 3.
+`CharmSolver` can't announce, so `cli tricks` also bounds a whole round from the boss's side: from
+the empty board, the boss holds 1 to 3 uses of its trick's charm and plays each whenever it likes,
+unannounced (a Gnome may move any line). If the player wins there, they win against the announced
+trick too. If they lose, announcing might still save them. The player's result with no charm, a
+Snip, a Gnome, Snip and Gnome, or two Snips:
+
+- **Fewer uses than the player's charms:** the player wins moving first or second, every time.
+- **As many:** the player wins moving second and loses moving first, as in Sim without charms,
+  with four exceptions. A Snooze loses to one Snip or one Gnome from either side. Two Gnome uses
+  lose to two Snips from either side. One Magpie beats one Gnome, and two Magpies or two Twin
+  Spins beat two Snips, from either side.
+- **More uses:** the boss wins from either side, except three Gnome uses against two Snips, where
+  the player wins moving second.
+
+So unannounced, the Gnome Gang (two or more moves a round) and Magpie (two or three lines) beat a
+player with one charm from either side. Whether announcing gives the player those rounds back
+needs a search that knows about announcements.
+
+The whole bench, 53 hands and 70 bounds, takes about 38 s.
 
 ## The computer
 
@@ -361,5 +458,6 @@ cli/build/install/cli/bin/cli table 7   # a 7-point table's cost, beside searchi
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
-cli/build/install/cli/bin/cli charms    # Snip, Gnome, Magpie and Snooze in lost 6-point positions
+cli/build/install/cli/bin/cli charms    # every charm but Firefly in lost 6-point positions, and as a free extra action
+cli/build/install/cli/bin/cli tricks    # each boss's announced trick against the hands the player can bring
 ```
