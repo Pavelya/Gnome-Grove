@@ -131,9 +131,111 @@ fun measureSevenPoints(games: Int = 200, lookups: Int = 100_000): String {
     """.trimMargin()
 }
 
+/**
+ * The 7 pebble layouts on 6 points that start-here's "Pebbles and draws" measures: 1 pebble, 2
+ * sharing a point, 2 not touching, 3 at one point, in a path, in a triangle, not touching.
+ */
+val SIX_POINT_PEBBLE_LAYOUTS: List<List<Line>> = listOf(
+    "0-1",
+    "0-1 0-2",
+    "0-1 2-3",
+    "0-1 0-2 0-3",
+    "0-1 1-2 2-3",
+    "0-1 1-2 0-2",
+    "0-1 2-3 4-5",
+).map { layout -> layout.split(' ').map(Line::parse) }
+
+/**
+ * `cli table 6`: the two ways the computer could get 6-point values (G-13). The table: a computer
+ * turn's lookups. Or a search during play, as on 7 points (decision 0006): how long the
+ * computer's moves take with a new folded solver for each of [games] games against a careful
+ * beginner, how many positions it keeps, and how long valuing every position takes. Then, for
+ * each pebble layout, the computer's first move with today's search and with the folded one.
+ * The table's load time is `cli table`'s: each tool measures its own first call in a new process.
+ */
+fun measureSixPoints(games: Int = 200): String {
+    val board = Board.of(6)
+    val settings = GameSettings(points = 6)
+
+    // Searching during play. The first move in a new process includes the JIT's warm-up.
+    val (_, coldSeconds) = timed { FoldedSolver(board).lineValues(settings.newGame()) }
+    val table = SixPointTable.load()
+    val random = Random(6)
+    val first = mutableListOf<Double>()
+    val second = mutableListOf<Double>()
+    val later = mutableListOf<Double>()
+    val lookups = mutableListOf<Double>()
+    val kept = mutableListOf<Int>()
+    repeat(games) { game ->
+        val solver = FoldedSolver(board)
+        val computerFirst = game % 2 == 0
+        var state = settings.newGame()
+        var computerMoves = 0
+        while (!state.isOver) {
+            val computersTurn = (state.history.size % 2 == 0) == computerFirst
+            val line = if (computersTurn) {
+                val (values, seconds) = timed { solver.lineValues(state) }
+                when {
+                    computerMoves > 0 -> later
+                    computerFirst -> first
+                    else -> second
+                } += seconds
+                lookups += timed { table.lineValues(state) }.second
+                check(values == table.lineValues(state)) { "The search and the table disagree on $state" }
+                computerMoves++
+                val best = values.values.reduce { a, b -> if (b.betterThan(a)) b else a }
+                values.filterValues { it == best }.keys.random(random)
+            } else {
+                state.safeLines(state.toMove).ifEmpty { state.freeLines() }.random(random)
+            }
+            state = state.apply(Action.Draw(line)).state
+        }
+        kept += solver.valuePositions
+    }
+    val (everyPosition, everySeconds) = timed { FoldedSolver(board).valueEveryPosition() }
+
+    // Pebbles: today's search (not folded) against the folded one, each new, the computer first.
+    // One pass to warm up the JIT, then the timed pass.
+    fun pebbleRow(pebbles: List<Line>): String {
+        val start = GameSettings(points = 6, pebbles = pebbles).newGame()
+        val plain = Solver(board)
+        val folded = FoldedSolver(board)
+        val (_, plainSeconds) = timed { plain.lineValues(start) }
+        val (_, foldedSeconds) = timed { folded.lineValues(start) }
+        val outcome = plain.value(start).outcome
+        return "  %-12s %-29s %-19s %s".format(
+            pebbles.joinToString(" "),
+            "${count(plain.positionsSearched)} positions, ${millis(plainSeconds)}",
+            resultText(outcome).removePrefix("the ").removePrefix("a "),
+            "${count(folded.valuePositions)} positions, ${millis(foldedSeconds)}",
+        )
+    }
+    SIX_POINT_PEBBLE_LAYOUTS.forEach(::pebbleRow)
+    val pebbleRows = SIX_POINT_PEBBLE_LAYOUTS.map(::pebbleRow)
+
+    return """
+        |Searching during play, with the relabellings folded (a new solver for each game):
+        |  First move in a new process:  ${millis(coldSeconds)} (the computer moves first; includes the JIT's warm-up)
+        |  First move, computer first:   ${spread(first)} over ${first.size} games
+        |  First move, computer second:  ${spread(second)} over ${second.size} games
+        |  Every later move:             ${spreadMicros(later)} over ${later.size} moves
+        |  Positions kept after a game:  mean ${count(kept.average().toInt())}, largest ${count(kept.max())}
+        |  Valuing every position:       ${count(everyPosition)} positions, ${millis(everySeconds)}
+        |The 6-point table, on the same moves (load time: cli table):
+        |  A computer turn's lookups:    ${spreadMicros(lookups)} over ${lookups.size} moves
+        |With pebbles, the computer's first move on the empty board, each search new:
+        |  Pebbles      Today's search (not folded)   Result              Folded search
+        |${pebbleRows.joinToString("\n|")}
+    """.trimMargin()
+}
+
 /** Mean and largest of [times], in milliseconds. */
 private fun spread(times: List<Double>): String =
     "mean ${millis(times.average())}, largest ${millis(times.max())}"
+
+/** Mean and largest of [times], in microseconds. */
+private fun spreadMicros(times: List<Double>): String =
+    "mean ${"%,.0f µs".format(times.average() * 1e6)}, largest ${"%,.0f µs".format(times.max() * 1e6)}"
 
 /** A position from a game on [points] points where both sides drew random safe lines. */
 private fun randomPosition(random: Random, points: Int = 6): GameState {

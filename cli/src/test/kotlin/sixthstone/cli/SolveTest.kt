@@ -48,6 +48,17 @@ class SolveTest {
     }
 
     @Test
+    fun sixPointsIsMeasuredBesideTheTable() {
+        val text = measureSixPoints(games = 4)
+        assertContains(text, "First move, computer first:")
+        assertContains(text, "Valuing every position:       6,617 positions")
+        assertContains(text, "A computer turn's lookups:")
+        assertContains(text, "0-1          570,839 positions")
+        assertContains(text, "0-1 2-3 4-5  102,357 positions")
+        assertContains(text, "2,299 positions")
+    }
+
+    @Test
     fun theTableIsMeasured() {
         val text = measureTable(lookups = 20_000)
         assertContains(text, "File size:")

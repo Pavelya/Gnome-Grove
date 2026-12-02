@@ -159,6 +159,19 @@ On Android the file travels inside the engine's jar and loads the same way. If r
 resources turns out slow there, the app can ship the file as an asset and pass its stream to
 `SixPointTable.read`.
 
+### Search or table
+
+[Decision 0007](decisions/0007-six-point-table.md) drops the table: the folded solver searches 6
+points during play, as on 7 points. `cli table 6` measures both ways, and the plain and folded
+searches with pebbles. From `cli table 6` on an Apple M1 with JDK 21, with a new folded solver for
+each of 200 games against a careful beginner:
+
+| | Folded search | Table |
+| --- | --- | --- |
+| The computer's first move, first in a new process | 20 to 29 ms | 10 ms to load (`cli table`) |
+| The computer's first move | 5 ms on average | 1.2 to 1.5 ms to load |
+| Every later computer turn | 5 to 6 µs on average | 40 to 49 µs on average |
+
 ## The computer
 
 `Computer(settings, seed)` plays one side. `move(state)` gives its action at once; the 400 to
@@ -280,6 +293,7 @@ cli/build/install/cli/bin/cli play --hold-out  # against a computer that holds o
 cli/build/install/cli/bin/cli solve 6   # result, positions searched, time (4 to 7 points)
 cli/build/install/cli/bin/cli solve 7 --pebbles 0-1,0-2  # the same with pebbles
 cli/build/install/cli/bin/cli table     # the table's size, load time and lookup time
+cli/build/install/cli/bin/cli table 6   # the 6-point table beside searching during play, and searches with pebbles
 cli/build/install/cli/bin/cli table 7   # a 7-point table's cost, beside searching during play
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
