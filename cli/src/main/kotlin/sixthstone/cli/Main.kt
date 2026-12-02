@@ -19,8 +19,8 @@ private const val USAGE = """Sixth Stone - terminal tools
   solve <points> [--pebbles 0-1,0-2]
                   solve the empty board of 4 to 7 points, with pebbles if given: who wins,
                   positions searched, time
-  table           measure the 6-point table: file size, load time, lookup time
-  table 6         the 6-point table beside searching during play, with and without pebbles (G-13)
+  table 6         searching 6 points during play: move times, with and without pebbles
+                  (decision 0007)
   table 7         what a 7-point table would cost, beside searching during play (decision 0006)
   bench dial [--hold-out]
                   the careful beginner against the computer at each k, beside the table in
@@ -59,7 +59,6 @@ fun main(args: Array<String>) {
             }
             println(solve(points!!, pebbles))
         }
-        args[0] == "table" && args.size == 1 -> println(measureTable())
         args[0] == "table" && args.size == 2 && args[1] == "6" -> println(measureSixPoints())
         args[0] == "table" && args.size == 2 && args[1] == "7" -> println(measureSevenPoints())
         args[0] == "bench" && args.size == 2 && args[1] == "dial" -> println(benchDial())

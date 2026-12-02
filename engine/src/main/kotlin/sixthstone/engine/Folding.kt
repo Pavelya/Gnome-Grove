@@ -2,14 +2,12 @@ package sixthstone.engine
 
 /**
  * Folds the relabellings of a board's points into one, fast enough for 7 points (5,040
- * relabellings). [Relabelling] tries every relabelling. This one tries only those that put the
- * points in order of a fingerprint that renumbering can't change (how many lines of each kind
- * meet at the point, and the same for its neighbours), with every order of points whose
- * fingerprints are equal. Positions that differ only in how the points are numbered get the same
- * [key].
+ * relabellings). It doesn't try every relabelling, only those that put the points in order of a
+ * fingerprint that renumbering can't change (how many lines of each kind meet at the point, and
+ * the same for its neighbours), with every order of points whose fingerprints are equal. Positions
+ * that differ only in how the points are numbered get the same [key].
  *
- * Its keys are not [Relabelling]'s: the two pick different representatives. One instance is not
- * safe to share between threads.
+ * One instance is not safe to share between threads.
  */
 internal class Folding(val board: Board) {
     private val n = board.points

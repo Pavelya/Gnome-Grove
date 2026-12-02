@@ -299,14 +299,45 @@ class ComputerTest {
         assertEquals(computer.move(state), Computer(ComputerSettings(0.5), 9).move(state))
     }
 
+    /** Computers that share a memory play every game as computers with their own memory do. */
     @Test
-    fun theTableValuesLinesAsTheSolverDoes() {
+    fun aSharedMemoryChangesNoMove() {
+        val memory = ComputerMemory()
+        for (points in 4..7) {
+            for (game in 0L until if (points == 7) 4L else 20L) {
+                val settings = ComputerSettings(0.8, 0.4, holdsOut = game % 2 == 0L)
+                val shared = Computer(settings, game, memory)
+                val own = Computer(settings, game)
+                val random = Random(game)
+                var state = GameSettings(points = points, first = Player.entries.random(random), pebbles = if (points < 7 && game % 3 == 0L) lines("0-1") else emptyList()).newGame()
+                while (!state.isOver) {
+                    val action = if (state.toMove == Player.RED) shared.move(state) else carefulMove(state, random)
+                    if (state.toMove == Player.RED) assertEquals(own.move(state), action, "$state")
+                    state = state.apply(action).state
+                }
+            }
+        }
+    }
+
+    /**
+     * Decision 0007: one computer keeps one 6-point folded solver for its life. Across many
+     * positions its best lines stay the plain solver's, losses held out to the same length.
+     */
+    @Test
+    fun oneComputerPlaysSixPointsAsTheSolverAcrossManyPositions() {
         val random = Random(10)
-        val table = SixPointTable.load()
         val solver = Solver(Board.of(6))
+        val computer = Computer(ComputerSettings(1.0, holdsOut = true), 0)
         repeat(500) {
             val state = randomPosition(6, random, pebbles = false)
-            assertEquals(solver.lineValues(state), table.lineValues(state), "$state")
+            val values = solver.lineValues(state)
+            val safe = state.safeLines(state.toMove)
+            val best = safe.map(values::getValue).reduceOrNull { a, b -> if (b.betterThan(a)) b else a }
+            val expected = if (best == null) state.freeLines() else safe.filter { line ->
+                val value = values.getValue(line)
+                if (best.outcome == Outcome.LOSS) value == best else value.outcome == best.outcome
+            }
+            assertEquals(expected, computer.bestLines(state), "$state")
         }
     }
 

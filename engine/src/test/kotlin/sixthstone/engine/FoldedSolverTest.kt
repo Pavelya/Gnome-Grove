@@ -27,12 +27,49 @@ class FoldedSolverTest {
 
     /**
      * The fold splits no set of renumberings (the test above) and joins none: every 6-point
-     * position folds into exactly as many keys as the 6-point table, which tries all 720.
+     * position folds into 6,617 keys, the count found by trying all 720 renumberings of each.
      */
     @Test
-    fun theFoldMatchesTheSixPointTable() {
-        assertEquals(SixPointTable.load().size, FoldedSolver(Board.of(6)).everyPositionCount())
+    fun everySixPointPositionFoldsIntoAsManyKeysAsTryingEveryRenumbering() {
         assertEquals(6_617, FoldedSolver(Board.of(6)).everyPositionCount())
+    }
+
+    /** One folded solver, as the computer keeps one, values reachable 6-point positions as the solver does. */
+    @Test
+    fun onSixPointsTheFoldedSolverAgreesWithTheSolverOn10000ReachablePositions() {
+        val board = Board.of(6)
+        val solver = Solver(board)
+        val folded = FoldedSolver(board)
+        val random = Random(6)
+        var checked = 0
+        while (checked < 10_000) {
+            val state = randomSafePosition(6, random)
+            if (state.isOver) continue
+            assertEquals(solver.value(state), folded.value(state), "$state")
+            checked++
+        }
+    }
+
+    /** Positions no game reaches by turns, as a level's start lines or a charm can make them. */
+    @Test
+    fun onSixPointsTheFoldedSolverAgreesWithTheSolverOn2000UnevenPositions() {
+        val board = Board.of(6)
+        val solver = Solver(board)
+        val folded = FoldedSolver(board)
+        val random = Random(7)
+        repeat(2_000) {
+            var mine = 0
+            var theirs = 0
+            for (line in board.lines.shuffled(random).take(random.nextInt(12))) {
+                val i = board.index(line)
+                if (random.nextBoolean()) {
+                    if (!board.closes(i, mine)) mine = mine or (1 shl i)
+                } else {
+                    if (!board.closes(i, theirs)) theirs = theirs or (1 shl i)
+                }
+            }
+            assertEquals(solver.value(mine, theirs), folded.value(mine, theirs), "${board.linesIn(mine)} / ${board.linesIn(theirs)}")
+        }
     }
 
     @Test
