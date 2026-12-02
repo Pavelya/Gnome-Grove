@@ -102,8 +102,8 @@ class FoldedSolver(val board: Board) {
 
     /**
      * How many folded positions a table of every position without pebbles would hold: every way
-     * to share lines between the two sides with no triangle in either colour, whatever the counts,
-     * as the 6-point table holds them.
+     * to share lines between the two sides with no triangle in either colour, whatever the counts.
+     * Start lines and charms can make positions no game reaches by turns, so they count too.
      */
     fun everyPositionCount(): Int = everyPosition().size
 

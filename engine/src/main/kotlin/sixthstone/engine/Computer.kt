@@ -39,23 +39,38 @@ data class ComputerSettings(
 }
 
 /**
+ * The solvers a [Computer] searches with, and every position they have valued. Values never
+ * change, so computers that share one memory play exactly as they would with their own, and
+ * only the first of them pays for the search: a bench that plays thousands of games, each with a
+ * new computer, shares one. Not safe to use from two threads at once.
+ */
+class ComputerMemory {
+    private val solvers = HashMap<Board, Solver>()
+    internal val sixPoints: FoldedSolver by lazy { FoldedSolver(Board.of(6)) }
+    internal val sevenPoints: FoldedSolver by lazy { FoldedSolver(Board.of(7)) }
+
+    internal fun solver(board: Board): Solver = solvers.getOrPut(board) { Solver(board) }
+}
+
+/**
  * The computer opponent. Each turn, with probability k ([ComputerSettings.shareAt]), it draws a
  * [best line][bestLines], picked at random among equal ones. Otherwise it draws a random safe
  * line. It closes its own triangle only when every free line does.
  *
- * Values come from the 6-point table on 6 points without pebbles, from the [Solver] on 4 and 5
- * points and on 6 points with pebbles, and from one [FoldedSolver] on 7 points (decision 0006).
- * The folded solver lasts as long as the computer: its first 7-point move solves the whole game,
- * about 0.3 s, and later moves read its memory, so the app keeps one computer for the session.
+ * Values come from one [FoldedSolver] on 6 points without pebbles (decision 0007) and one on 7
+ * points (decision 0006), and from the [Solver] on 4 and 5 points and on 6 points with pebbles.
+ * The solvers live in [memory], which lasts as long as the computer: its first move on a board
+ * solves the whole game, about 20 ms on 6 points and 0.3 s on 7, and later moves read memory, so
+ * the app keeps one computer for the session. Computers given the same [ComputerMemory] share what
+ * it has solved.
  * The computer sees through fog and doesn't use charms.
  *
  * Everything random comes from [seed] and the turn number, so the same seed and the same
  * opponent's lines give the same game, and asking twice in one position gives the same answer.
  * The computer answers at once; showing it "thinking" is the app's job.
  */
-class Computer(val settings: ComputerSettings, val seed: Long) {
-    private val solvers = HashMap<Board, Solver>()
-    private val sevenPoints: FoldedSolver by lazy { FoldedSolver(Board.of(7)) }
+class Computer(val settings: ComputerSettings, val seed: Long, private val memory: ComputerMemory = ComputerMemory()) {
+    private val sevenPoints: FoldedSolver get() = memory.sevenPoints
 
     /** The computer's action for the side to move in [state]. The game must not be over. */
     fun move(state: GameState): Action {
@@ -115,9 +130,9 @@ class Computer(val settings: ComputerSettings, val seed: Long) {
             return safe.filterValues { rank(it) == best }.keys.toList()
         }
         val values = when {
-            state.points == 6 && state.pebbles == 0 -> sixPointTable.lineValues(state)
+            state.points == 6 && state.pebbles == 0 -> memory.sixPoints.lineValues(state)
             state.points == 7 -> sevenPoints.lineValues(state)
-            else -> solvers.getOrPut(state.board) { Solver(state.board) }.lineValues(state)
+            else -> memory.solver(state.board).lineValues(state)
         }
         val safe = values.filterKeys { !state.closesTriangle(state.toMove, it) }.ifEmpty { return values.keys.toList() }
         val best = safe.values.maxOf { rank(it.outcome) }
@@ -145,9 +160,6 @@ class Computer(val settings: ComputerSettings, val seed: Long) {
         state.safeLines(state.toMove).ifEmpty { state.freeLines() }.random(random)
 
     companion object {
-        /** Read once, on the first 6-point game, and shared: the table never changes. */
-        private val sixPointTable: SixPointTable by lazy { SixPointTable.load() }
-
         /** Mixes two numbers into one seed (SplitMix64's finaliser), so nearby seeds give unrelated choices. */
         fun mix(a: Long, b: Long): Long {
             var z = a + (b + 1) * -0x61c8864680b583ebL

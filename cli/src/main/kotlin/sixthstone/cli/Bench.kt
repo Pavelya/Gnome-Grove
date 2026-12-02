@@ -2,6 +2,7 @@ package sixthstone.cli
 
 import sixthstone.engine.Action
 import sixthstone.engine.Computer
+import sixthstone.engine.ComputerMemory
 import sixthstone.engine.ComputerSettings
 import sixthstone.engine.GameSettings
 import sixthstone.engine.GameState
@@ -47,13 +48,15 @@ fun measureDial(games: Int = 4000, seed: Long = 1, holdsOut: Boolean = false): L
 /**
  * One cell of the bench: the beginner's share of wins in percent, over [games] games against the
  * computer at best-move share [k]. Each cell has its own seeds, the same with the switch on or
- * off, so the two benches play the same beginner.
+ * off, so the two benches play the same beginner. Each game has a new computer; they share one
+ * [ComputerMemory], so the cell searches 6 points once, not once a game.
  */
 fun measureCell(k: Double, beginnerFirst: Boolean, games: Int = 4000, seed: Long = 1, holdsOut: Boolean = false): Double {
     val cellSeed = Computer.mix(seed, (k * 1000).roundToInt() * 2L + if (beginnerFirst) 0 else 1)
+    val memory = ComputerMemory()
     var wins = 0
     repeat(games) { game ->
-        if (dialGame(k, beginnerFirst, Computer.mix(cellSeed, game.toLong()), holdsOut) == BEGINNER) wins++
+        if (dialGame(k, beginnerFirst, Computer.mix(cellSeed, game.toLong()), holdsOut, memory) == BEGINNER) wins++
     }
     return 100.0 * wins / games
 }
@@ -62,10 +65,10 @@ private val BEGINNER = Player.RED
 
 /**
  * One 6-point game between the beginner (red) and the computer at best-move share [k], holding
- * out when losing if [holdsOut]. Returns the winner.
+ * out when losing if [holdsOut], searching with [memory]. Returns the winner.
  */
-fun dialGame(k: Double, beginnerFirst: Boolean, seed: Long, holdsOut: Boolean = false): Player? {
-    val computer = Computer(ComputerSettings(k, holdsOut = holdsOut), seed)
+fun dialGame(k: Double, beginnerFirst: Boolean, seed: Long, holdsOut: Boolean = false, memory: ComputerMemory = ComputerMemory()): Player? {
+    val computer = Computer(ComputerSettings(k, holdsOut = holdsOut), seed, memory)
     val random = Random(Computer.mix(seed, -1))
     var state = GameSettings(points = 6, first = if (beginnerFirst) BEGINNER else BEGINNER.opponent, seed = seed).newGame()
     while (!state.isOver) {

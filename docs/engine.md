@@ -1,7 +1,7 @@
 # The engine
 
 The `engine` module holds Sixth Stone's rules, solver and computer opponent as plain Kotlin, package
-`sixthstone.engine`. This page explains the solver, the 6-point table and the computer. The rules
+`sixthstone.engine`. This page explains the solver and the computer. The rules
 are in [`start-here.md`](start-here.md#rules).
 
 ## Positions as bit masks
@@ -56,8 +56,8 @@ To find a position's entry, it gives each point a fingerprint that renumbering c
 many lines of each side and pebbles meet there, and the same for its neighbours. It puts the
 points in order of fingerprint and tries every order of the points whose fingerprints are equal.
 The smallest key wins. This tries a handful of orders instead of all 5,040. Tests check that every
-renumbering gives the same key, and that every 6-point position folds into exactly the 6,617
-entries of the 6-point table.
+renumbering gives the same key, and that every 6-point position folds into 6,617 entries, the
+count that trying all 720 renumberings of each gives.
 
 **With pebbles.** Pebbles never move during a search, so only the renumberings that leave every
 pebble where it is can turn one of its positions into another. There are few of them: 12 for
@@ -97,6 +97,41 @@ Every one is a second-player win. Times are for the first search in a new proces
 | 0-1 2-3 4-5 | 203,802 positions, 0.21 s | 665,341 positions, 1.6 s |
 | 0-1 0-2 0-3 0-4 | 19,278 positions, 0.01 s | 227,930 positions, 0.5 s |
 
+### 6 points: search, not a table
+
+The computer searches 6 points during play with one folded solver
+([decision 0007](decisions/0007-six-point-table.md)). Its first move solves the whole game, 2,250
+positions, and every later move reads memory. Positions no game reaches by turns, such as a
+level's start lines or what a charm makes, are searched when the game meets them. Every 6-point
+position without pebbles folds into 6,617 entries; valuing them all takes about 50 ms. Tests check
+that one folded solver agrees with the plain solver on 10,000 positions from random games and
+2,000 uneven ones.
+
+From `cli table 6` on an Apple M1 with JDK 21, three runs, with a new folded solver for each of 200
+games against a careful beginner:
+
+| | Time |
+| --- | --- |
+| The computer's first move, first in a new process | 19 to 20 ms, with the JIT's warm-up |
+| The computer's first move | 4.5 to 5.0 ms on average, 54 ms at most |
+| Every later move | 5 to 6 µs on average, under 0.1 ms at most |
+| Positions kept after a game | 2,248 on average, 2,249 at most |
+| Valuing every position | 48 to 61 ms |
+
+With pebbles, the computer uses the plain solver. The folded one gives the same values, 3 to 9
+times faster and keeping 4 to 45 times fewer positions. The computer's first move on the empty
+board, each search new:
+
+| Pebbles | Result | Plain search | Folded search |
+| --- | --- | --- | --- |
+| 0-1 | Second player wins | 570,839 positions, 108 to 115 ms | 12,771 positions, 14 ms |
+| 0-1 0-2 | Second player wins | 230,018 positions, 36 to 38 ms | 20,162 positions, 9 ms |
+| 0-1 2-3 | Second player wins | 241,340 positions, 40 to 43 ms | 15,869 positions, 8 to 9 ms |
+| 0-1 0-2 0-3 | Draw | 88,443 positions, 14 ms | 7,989 positions, 3 to 4 ms |
+| 0-1 1-2 2-3 | Draw | 92,897 positions, 14 to 15 ms | 23,535 positions, 6 to 7 ms |
+| 0-1 1-2 0-2 | Draw | 92,449 positions, 14 to 15 ms | 2,964 positions, 3 ms |
+| 0-1 2-3 4-5 | Draw | 102,357 positions, 16 to 17 ms | 2,299 positions, 2 ms |
+
 ### 7 points: search, not a table
 
 A table of every 7-point position without pebbles would hold 243,895 entries, a 1.7 MB file with
@@ -110,72 +145,17 @@ with a new solver for each of 200 games against a careful beginner:
 | Every later move | Under 0.2 ms |
 | A lookup, once every position is valued | 8 µs |
 
-## The 6-point table
-
-On the phone, 6-point values come from a table, not a search. `SixPointTable.load()` reads it, and
-`value(state)` or `value(mine, theirs)` answers for any 6-point position without pebbles.
-
-**What it holds.** Every way to share lines between the two sides with no triangle in either
-colour, whatever the counts. So it also answers for a level's start lines and for positions a charm
-creates, not only for positions reached by turns.
-
-**Folding.** Renumbering the points doesn't change how a position plays. Each position has 720
-renumberings (relabellings); the table keeps only the one with the smallest key. A lookup computes
-that smallest key (all 720 renumberings, a few table lookups each), then finds it by binary search.
-Every 6-point position folds into **6,617** entries.
-
-**How it is built.** The Gradle task `:engine:sixPointTable` runs the generator in
-`engine/src/tablegen`, which solves every folded position and writes
-`sixthstone/engine/six-points.bin` into the engine's resources. It runs with every build of the
-engine whose code changed and takes about 1.3 s. The file is not checked in. A test checks that the
-shipped file is the one the builder writes, and that the table agrees with the solver on 10,000
-random positions from games and 2,000 uneven ones.
-
-**File format.** Big-endian.
-
-| Bytes | What |
-| --- | --- |
-| 4 | `SIX1`, the format |
-| 4 | n, the number of entries |
-| 4 × n | The keys, in increasing order: the mover's 15 lines above the other side's 15 |
-| n | The values, one byte each: outcome × 32 + lines to the end (outcome 0 win, 1 loss, 2 draw) |
-
-### Measured
-
-From `cli table` on an Apple M1 with JDK 21, three runs.
-
-| | |
-| --- | --- |
-| File size | 33,093 bytes (8 header + 6,617 × 5) |
-| Load time, first in the process | 22 to 33 ms, most of it loading classes and building the 720 renumberings |
-| Load time, after that | 2.5 to 3.5 ms |
-| One lookup | 12 µs on average, over 100,000 positions from random games |
-| Memory once loaded | About 33 KB of entries and 280 KB of renumbering tables |
-
-A computer turn looks up at most 15 lines, so a full turn of lookups costs well under a
-millisecond.
-
-On Android the file travels inside the engine's jar and loads the same way. If reading Java
-resources turns out slow there, the app can ship the file as an asset and pass its stream to
-`SixPointTable.read`.
-
-### Search or table
-
-[Decision 0007](decisions/0007-six-point-table.md) drops the table: the folded solver searches 6
-points during play, as on 7 points. `cli table 6` measures both ways, and the plain and folded
-searches with pebbles. From `cli table 6` on an Apple M1 with JDK 21, with a new folded solver for
-each of 200 games against a careful beginner:
-
-| | Folded search | Table |
-| --- | --- | --- |
-| The computer's first move, first in a new process | 20 to 29 ms | 10 ms to load (`cli table`) |
-| The computer's first move | 5 ms on average | 1.2 to 1.5 ms to load |
-| Every later computer turn | 5 to 6 µs on average | 40 to 49 µs on average |
-
 ## The computer
 
 `Computer(settings, seed)` plays one side. `move(state)` gives its action at once; the 400 to
 1,200 ms of "thinking" on screen is the app's job.
+
+**Memory.** A computer's solvers, and every position they have valued, live in a `ComputerMemory`
+that lasts as long as the computer, so the app keeps one computer for the session. Its first move
+on 6 or 7 points solves the whole game, about 20 ms on 6 points and 0.3 s on 7; every later move
+reads memory. `Computer(settings, seed, memory)` lets computers share one memory. Values never
+change, so they play exactly as they would with their own; only the first pays for the search.
+The dial bench shares one memory among the games of a cell.
 
 **The dial.** `ComputerSettings(bestMoveShare, earlyBestMoveShare, holdsOut)` holds k as a plain
 number from 0 to 1, and a second k for the first third of the game, when mistakes cluster. The
@@ -195,20 +175,18 @@ lines to the end), picked at random among equals. Winning and drawing positions 
 either way. The dial table in [`start-here.md`](start-here.md#the-difficulty-dial) was measured
 with the switch off.
 
-**Where values come from.** The 6-point table on 6 points without pebbles; the solver on 4 and 5
-points and on 6 points with pebbles; the folded solver on 7 points
-([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)). The computer sees
-through fog and doesn't use charms.
+**Where values come from.** The folded solver on 6 points without pebbles
+([decision 0007](decisions/0007-six-point-table.md)) and on 7 points
+([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)); the solver on 4 and
+5 points and on 6 points with pebbles. The computer sees through fog and doesn't use charms.
 
-**7 points.** A computer keeps one folded solver for its whole life, so the app keeps one computer
-for the session. Its first 7-point move solves the whole game, about 0.3 s; every later move reads
-memory. With pebbles it knows only win, loss or draw, which is all a best line needs when it
-doesn't hold out. To pick a line there, it tries its safe lines in a random order and stops at the
-first that wins. That picks each winning line as often as choosing among all of them would, but
-proves only one, which takes about half the time. If no line wins, it takes the first that draws, else the
-first safe line. `bestLines`, which lists every best line, still proves them all. A computer that
-holds out refuses 7 points with pebbles, with a message naming decision 0006: holding out needs
-lines to the end, which take seconds to search there.
+**7 points with pebbles.** The computer knows only win, loss or draw, which is all a best line
+needs when it doesn't hold out. To pick a line there, it tries its safe lines in a random order and
+stops at the first that wins. That picks each winning line as often as choosing among all of them
+would, but proves only one, which takes about half the time. If no line wins, it takes the first
+that draws, else the first safe line. `bestLines`, which lists every best line, still proves them
+all. A computer that holds out refuses 7 points with pebbles, with a message naming decision 0006:
+holding out needs lines to the end, which take seconds to search there.
 
 **Seeds.** Every random choice comes from the seed and the turn number. The same seed and the same
 opponent's lines give the same game, and asking twice in one position gives the same answer.
@@ -229,7 +207,7 @@ off.
 | 90% | 6.1% (5%) | 15.0% (14%) |
 | 100% | 0.0% (0%) | 11.0% (11%) |
 
-The whole bench, 48,000 games, takes about 6 s.
+The whole bench, 48,000 games, takes about 1.5 s.
 
 ### Measured, holding out
 
@@ -292,8 +270,7 @@ cli/build/install/cli/bin/cli play      # play a game against the computer (opti
 cli/build/install/cli/bin/cli play --hold-out  # against a computer that holds out when losing, like a boss
 cli/build/install/cli/bin/cli solve 6   # result, positions searched, time (4 to 7 points)
 cli/build/install/cli/bin/cli solve 7 --pebbles 0-1,0-2  # the same with pebbles
-cli/build/install/cli/bin/cli table     # the table's size, load time and lookup time
-cli/build/install/cli/bin/cli table 6   # the 6-point table beside searching during play, and searches with pebbles
+cli/build/install/cli/bin/cli table 6   # searching 6 points during play, and searches with pebbles
 cli/build/install/cli/bin/cli table 7   # a 7-point table's cost, beside searching during play
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out

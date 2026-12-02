@@ -158,8 +158,8 @@ class OutcomeSearch internal constructor(
 }
 
 /**
- * The search behind [Solver] and the 6-point table. [key] names a position in the memory; the
- * table's key folds the relabellings of the points into one.
+ * The search behind [Solver] and [FoldedSolver]. [key] names a position in the memory; the folded
+ * solver's key folds the relabellings of the points into one.
  */
 internal class Search(val board: Board, private val key: (mine: Int, theirs: Int, pebbles: Int) -> Long) {
     private val memo = LongByteMap()

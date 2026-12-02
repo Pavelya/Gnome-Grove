@@ -8,7 +8,6 @@ import sixthstone.engine.GameState
 import sixthstone.engine.Line
 import sixthstone.engine.Outcome
 import sixthstone.engine.OutcomeSearch
-import sixthstone.engine.SixPointTable
 import sixthstone.engine.Solver
 import kotlin.random.Random
 
@@ -48,32 +47,11 @@ fun solve(points: Int, pebbles: List<Line> = emptyList()): String {
     return lines.joinToString("\n")
 }
 
-/** `cli table`: the 6-point table's size, load time and lookup time on this machine. */
-fun measureTable(lookups: Int = 100_000): String {
-    val bytes = SixPointTable::class.java.getResourceAsStream(SixPointTable.RESOURCE)!!.use { it.readBytes() }.size
-    val (table, firstLoad) = timed { SixPointTable.load() }
-    val loads = 20
-    val (_, laterLoads) = timed { repeat(loads) { SixPointTable.load() } }
-
-    val random = Random(1)
-    val positions = List(lookups) { randomPosition(random) }
-    positions.take(10_000).forEach { table.value(it) } // Warm up the JIT before timing.
-    var wins = 0
-    val (_, lookupSeconds) = timed { for (state in positions) if (table.value(state).outcome == Outcome.WIN) wins++ }
-
-    return """
-        |6-point table: ${"%,d".format(table.size)} positions, one for each set of 720 relabellings
-        |File size:   ${"%,d".format(bytes)} bytes
-        |Load time:   ${millis(firstLoad)} the first time, ${millis(laterLoads / loads)} on average after that ($loads loads)
-        |Lookup time: ${"%.1f".format(lookupSeconds / lookups * 1e6)} µs on average (${"%,d".format(lookups)} positions from random games)
-    """.trimMargin()
-}
-
 /**
  * `cli table 7`: the two ways the computer could get 7-point values (decision 0006). A table of
- * every position, as on 6 points: how many positions, how long valuing them takes, the file's
- * size and a lookup. Or a search during play: how long the computer's moves take with a new
- * folded solver for each of [games] games against a careful beginner.
+ * every position: how many positions, how long valuing them takes, the file's
+ * size and a lookup. Or a search during play, as the computer does: how long its moves take with
+ * a new folded solver for each of [games] games against a careful beginner.
  */
 fun measureSevenPoints(games: Int = 200, lookups: Int = 100_000): String {
     val board = Board.of(7)
@@ -111,7 +89,8 @@ fun measureSevenPoints(games: Int = 200, lookups: Int = 100_000): String {
     // A table of every position without pebbles.
     val tableSolver = FoldedSolver(board)
     val (entries, valueSeconds) = timed { tableSolver.valueEveryPosition() }
-    // The 6-point table's format with 6-byte keys: 7 points' keys have 42 bits.
+    // A header of 8 bytes, then for each position a 6-byte key (7 points' keys have 42 bits) and
+    // a 1-byte value.
     val fileBytes = 8L + entries * 7L
     val positions = List(lookups) { randomPosition(random, 7) }
     positions.take(10_000).forEach { tableSolver.value(it) } // Warm up the JIT before timing.
@@ -123,7 +102,7 @@ fun measureSevenPoints(games: Int = 200, lookups: Int = 100_000): String {
         |  First move, computer first:   ${spread(first)} over ${first.size} games
         |  First move, computer second:  ${spread(second)} over ${second.size} games
         |  Every later move:             ${spread(later)} over ${later.size} moves
-        |A table of every 7-point position without pebbles, as the 6-point table:
+        |A table of every 7-point position without pebbles:
         |  Positions:     ${count(entries)}, one for each set of 5,040 relabellings
         |  Valuing them:  ${seconds(valueSeconds)}
         |  File size:     ${count(fileBytes)} bytes, with 6-byte keys
@@ -146,12 +125,10 @@ val SIX_POINT_PEBBLE_LAYOUTS: List<List<Line>> = listOf(
 ).map { layout -> layout.split(' ').map(Line::parse) }
 
 /**
- * `cli table 6`: the two ways the computer could get 6-point values (G-13). The table: a computer
- * turn's lookups. Or a search during play, as on 7 points (decision 0006): how long the
+ * `cli table 6`: what searching 6 points during play costs (decision 0007). How long the
  * computer's moves take with a new folded solver for each of [games] games against a careful
  * beginner, how many positions it keeps, and how long valuing every position takes. Then, for
- * each pebble layout, the computer's first move with today's search and with the folded one.
- * The table's load time is `cli table`'s: each tool measures its own first call in a new process.
+ * each pebble layout, the computer's first move with the plain search and with the folded one.
  */
 fun measureSixPoints(games: Int = 200): String {
     val board = Board.of(6)
@@ -159,12 +136,10 @@ fun measureSixPoints(games: Int = 200): String {
 
     // Searching during play. The first move in a new process includes the JIT's warm-up.
     val (_, coldSeconds) = timed { FoldedSolver(board).lineValues(settings.newGame()) }
-    val table = SixPointTable.load()
     val random = Random(6)
     val first = mutableListOf<Double>()
     val second = mutableListOf<Double>()
     val later = mutableListOf<Double>()
-    val lookups = mutableListOf<Double>()
     val kept = mutableListOf<Int>()
     repeat(games) { game ->
         val solver = FoldedSolver(board)
@@ -180,8 +155,6 @@ fun measureSixPoints(games: Int = 200): String {
                     computerFirst -> first
                     else -> second
                 } += seconds
-                lookups += timed { table.lineValues(state) }.second
-                check(values == table.lineValues(state)) { "The search and the table disagree on $state" }
                 computerMoves++
                 val best = values.values.reduce { a, b -> if (b.betterThan(a)) b else a }
                 values.filterValues { it == best }.keys.random(random)
@@ -194,7 +167,7 @@ fun measureSixPoints(games: Int = 200): String {
     }
     val (everyPosition, everySeconds) = timed { FoldedSolver(board).valueEveryPosition() }
 
-    // Pebbles: today's search (not folded) against the folded one, each new, the computer first.
+    // Pebbles: the plain search against the folded one, each new, the computer first.
     // One pass to warm up the JIT, then the timed pass.
     fun pebbleRow(pebbles: List<Line>): String {
         val start = GameSettings(points = 6, pebbles = pebbles).newGame()
@@ -221,10 +194,8 @@ fun measureSixPoints(games: Int = 200): String {
         |  Every later move:             ${spreadMicros(later)} over ${later.size} moves
         |  Positions kept after a game:  mean ${count(kept.average().toInt())}, largest ${count(kept.max())}
         |  Valuing every position:       ${count(everyPosition)} positions, ${millis(everySeconds)}
-        |The 6-point table, on the same moves (load time: cli table):
-        |  A computer turn's lookups:    ${spreadMicros(lookups)} over ${lookups.size} moves
         |With pebbles, the computer's first move on the empty board, each search new:
-        |  Pebbles      Today's search (not folded)   Result              Folded search
+        |  Pebbles      Plain search                  Result              Folded search
         |${pebbleRows.joinToString("\n|")}
     """.trimMargin()
 }
