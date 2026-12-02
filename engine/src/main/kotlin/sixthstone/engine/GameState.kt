@@ -6,13 +6,16 @@ package sixthstone.engine
  *
  * - A **free** line is one nobody has drawn and no pebble blocks.
  * - On their turn a player draws one free line in their colour ([Action.Draw]) or uses a charm
- *   ([Action.UseCharm], from G-08). Then the other side moves.
+ *   they hold ([Action.UseCharm]). Then the other side moves. Firefly is the only charm that
+ *   doesn't end the turn.
  * - A player loses the moment a line they draw closes a triangle of their own colour. A player
- *   with no [safe line][safeLines] must still draw one, and lose.
+ *   with no [safe line][safeLines] must still draw one, and lose, unless they can use a charm.
  * - When no free line is left and nobody has lost, the game is a draw.
  * - A **pebble** belongs to nobody, can't be drawn and never counts toward a triangle.
  * - A **fogged** line is drawn and owned as usual; only the other side's [view] hides its owner.
  *   The rules don't change.
+ * - **Charms** never close a triangle, for anyone ("Rules for every charm" in docs/start-here.md).
+ *   [charmUses] lists every legal use of a charm, and [unusable] says why there is none.
  */
 class GameState private constructor(
     val board: Board,
@@ -27,6 +30,11 @@ class GameState private constructor(
     /** How the game ended, or null while it goes on. */
     val ending: Ending?,
     private val charms: List<List<Charm>>,
+    /**
+     * How many lines [toMove] still has to draw in a turn the opponent's Twin Spin doubled: 2,
+     * then 1. 0 in an ordinary turn. No charm can be used while it isn't 0.
+     */
+    val twinSpinLines: Int,
 ) {
     val points: Int get() = board.points
 
@@ -61,18 +69,85 @@ class GameState private constructor(
 
     fun charmsInHand(player: Player): List<Charm> = charms[player.ordinal]
 
+    /** True if [player] has used their one Snooze of the game. */
+    fun hasSnoozed(player: Player): Boolean = history.any { it.player == player && it.action == Action.Snooze }
+
     /** What [viewer] can see of this position: fog hides the owner of the opponent's fogged lines. */
     fun view(viewer: Player): PlayerView = PlayerView(this, viewer)
 
+    /**
+     * Why [toMove] can't use [charm] now, or null if they can: then [charmUses] lists at least one
+     * use. The checks come in the order of [Unusable]'s entries, and the first that fails is named.
+     */
+    fun unusable(charm: Charm): Unusable? {
+        if (isOver) return Unusable.GAME_OVER
+        if (charm !in charmsInHand(toMove)) return Unusable.NOT_IN_HAND
+        if (twinSpinLines != 0) return Unusable.TWIN_SPIN_TURN
+        val mine = mask(toMove)
+        val theirs = mask(toMove.opponent)
+        return when (charm) {
+            Charm.SNIP -> if (mine == 0) Unusable.NO_OWN_LINE else null
+            Charm.FIREFLY -> null
+            Charm.GNOME -> when {
+                mine or theirs == 0 -> Unusable.NO_DRAWN_LINE
+                gnomeMoves().none { it.value != 0 } -> Unusable.EVERY_TARGET_CLOSES_A_TRIANGLE
+                else -> null
+            }
+            Charm.MAGPIE -> when {
+                mine == 0 -> Unusable.NO_OWN_LINE
+                CharmRules.magpieTargets(board, mine, theirs) == 0 -> Unusable.EVERY_TARGET_CLOSES_A_TRIANGLE
+                else -> null
+            }
+            // A game still going has a free path, so a pebble always has somewhere to go.
+            Charm.PEBBLE -> null
+            Charm.SNOOZE -> if (hasSnoozed(toMove)) Unusable.SNOOZE_USED else null
+            Charm.TWIN_SPIN -> if (freeMask.countOneBits() < CharmRules.TWIN_SPIN_FREE_LINES) Unusable.TOO_FEW_FREE_LINES else null
+        }
+    }
+
+    /** Every legal use of [charm] by [toMove], in line order. Empty when it is [unusable]. */
+    fun charmUses(charm: Charm): List<Action.UseCharm> {
+        if (unusable(charm) != null) return emptyList()
+        val mine = mask(toMove)
+        val theirs = mask(toMove.opponent)
+        return when (charm) {
+            Charm.SNIP -> board.linesIn(mine).map(Action::Snip)
+            Charm.FIREFLY -> listOf(Action.Firefly)
+            Charm.GNOME -> gnomeMoves().flatMap { (from, targets) ->
+                board.linesIn(targets).map { Action.Gnome(board.line(from), it) }
+            }
+            Charm.MAGPIE -> board.linesIn(CharmRules.magpieTargets(board, mine, theirs)).map(Action::Magpie)
+            Charm.PEBBLE -> freeLines().map(Action::Pebble)
+            Charm.SNOOZE -> listOf(Action.Snooze)
+            Charm.TWIN_SPIN -> listOf(Action.TwinSpin)
+        }
+    }
+
+    // For each drawn line's index, the free paths it can move to.
+    private fun gnomeMoves(): Map<Int, Int> {
+        val free = freeMask
+        return (0 until board.lineCount).mapNotNull { i ->
+            val owner = Player.entries.firstOrNull { mask(it) and (1 shl i) != 0 } ?: return@mapNotNull null
+            i to CharmRules.gnomeTargets(board, i, mask(owner), free)
+        }.toMap()
+    }
+
     fun isLegal(action: Action): Boolean = !isOver && when (action) {
         is Action.Draw -> isFree(action.line)
-        is Action.UseCharm -> false // charms arrive in G-08
+        is Action.UseCharm -> action in charmUses(action.charm)
     }
 
     /** Plays [action] for [toMove]. Throws if it is not [legal][isLegal]. */
     fun apply(action: Action): MoveResult {
         require(isLegal(action)) { "Illegal action $action in $this" }
-        val line = (action as Action.Draw).line
+        return when (action) {
+            is Action.Draw -> draw(action)
+            is Action.UseCharm -> useCharm(action)
+        }
+    }
+
+    private fun draw(action: Action.Draw): MoveResult {
+        val line = action.line
         val by = toMove
         val index = board.index(line)
         val triangle = board.triangleClosedBy(index, mask(by))
@@ -83,7 +158,12 @@ class GameState private constructor(
             noneFree -> Ending.Draw
             else -> null
         }
-        val next = GameState(board, newOwned, pebbles, fog, by.opponent, history + Turn(by, action), ending, charms)
+        // The first line of a doubled turn leaves the turn with the same side.
+        val again = twinSpinLines == 2
+        val next = GameState(
+            board, newOwned, pebbles, fog, if (again) by else by.opponent, history + Turn(by, action), ending, charms,
+            if (again) 1 else 0,
+        )
         return when {
             triangle != null -> MoveResult.TriangleClosed(next, by, line, triangle)
             noneFree -> MoveResult.Draw(next, by, line)
@@ -91,21 +171,65 @@ class GameState private constructor(
         }
     }
 
+    private fun useCharm(action: Action.UseCharm): MoveResult {
+        val by = toMove
+        val newOwned = owned.copyOf()
+        var newPebbles = pebbles
+        var newFog = fog
+        var twin = 0
+        when (action) {
+            is Action.Snip -> {
+                newOwned[by.ordinal] = newOwned[by.ordinal] and bit(action.line).inv()
+                newFog = newFog and bit(action.line).inv()
+            }
+            is Action.Gnome -> {
+                val owner = ownerOf(action.from)!!.ordinal
+                newOwned[owner] = newOwned[owner] and bit(action.from).inv() or bit(action.to)
+                if (isFogged(action.from)) newFog = newFog and bit(action.from).inv() or bit(action.to)
+            }
+            is Action.Magpie -> {
+                newOwned[by.ordinal] = newOwned[by.ordinal] and bit(action.line).inv()
+                newOwned[by.opponent.ordinal] = newOwned[by.opponent.ordinal] or bit(action.line)
+                // The giver knows whose it is now, so it isn't hidden from anyone.
+                newFog = newFog and bit(action.line).inv()
+            }
+            is Action.Pebble -> newPebbles = newPebbles or bit(action.line)
+            Action.TwinSpin -> twin = 2
+            Action.Firefly, Action.Snooze -> {}
+        }
+        val newCharms = charms.toMutableList().also { hands ->
+            hands[by.ordinal] = hands[by.ordinal].toMutableList().also { it.remove(action.charm) }
+        }
+        val noneFree = board.allLines and (newOwned[0] or newOwned[1] or newPebbles).inv() == 0
+        val next = GameState(
+            board, newOwned, newPebbles, newFog, if (action == Action.Firefly) by else by.opponent,
+            history + Turn(by, action), if (noneFree) Ending.Draw else null, newCharms, twin,
+        )
+        return MoveResult.CharmUsed(next, by, action)
+    }
+
     private fun bit(line: Line): Int = if (board.contains(line)) 1 shl board.index(line) else 0
 
     override fun equals(other: Any?): Boolean =
         other is GameState && board == other.board && owned.contentEquals(other.owned) &&
             pebbles == other.pebbles && fog == other.fog && toMove == other.toMove &&
-            history == other.history && ending == other.ending && charms == other.charms
+            history == other.history && ending == other.ending && charms == other.charms &&
+            twinSpinLines == other.twinSpinLines
 
-    override fun hashCode(): Int = listOf(board, owned.contentHashCode(), pebbles, fog, toMove, history, ending, charms).hashCode()
+    override fun hashCode(): Int =
+        listOf(board, owned.contentHashCode(), pebbles, fog, toMove, history, ending, charms, twinSpinLines).hashCode()
 
     override fun toString(): String = buildString {
         append("$points points, ")
         append(if (ending == null) "${toMove.symbol} to move" else "over: $ending")
+        if (twinSpinLines != 0) append(" ($twinSpinLines of a Twin Spin)")
         for (player in Player.entries) append(", ${player.symbol}=${linesOf(player).joinToString(",")}")
         if (pebbles != 0) append(", pebbles=${board.linesIn(pebbles).joinToString(",")}")
         if (fog != 0) append(", fog=${board.linesIn(fog).joinToString(",")}")
+        for (player in Player.entries) {
+            val hand = charmsInHand(player)
+            if (hand.isNotEmpty()) append(", ${player.symbol} charms=${hand.joinToString(",") { it.text }}")
+        }
     }
 
     companion object {
@@ -128,7 +252,7 @@ class GameState private constructor(
             val pebbles = board.maskOf(settings.pebbles)
             val ending = if (board.allLines and (owned[0] or owned[1] or pebbles).inv() == 0) Ending.Draw else null
             val charms = Player.entries.map { settings.charms(it) }
-            return GameState(board, owned, pebbles, fog, settings.first, emptyList(), ending, charms)
+            return GameState(board, owned, pebbles, fog, settings.first, emptyList(), ending, charms, 0)
         }
     }
 }

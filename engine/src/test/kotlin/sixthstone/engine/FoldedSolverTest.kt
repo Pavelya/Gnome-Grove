@@ -215,6 +215,17 @@ class FoldedSolverTest {
     }
 
     @Test
+    fun theReachablePositionsAddUpToTheReachableCounts() {
+        val counts = mapOf(4 to 247L, 5 to 11_793L, 6 to 1_350_022L, 7 to 359_421_531L)
+        for ((points, count) in counts) {
+            val reachable = FoldedSolver(Board.of(points)).reachablePositions()
+            assertEquals(count, reachable.sumOf { it.count }, "$points points")
+        }
+        // Folded, 6 points is the 2,250 positions the folded search values from the empty board.
+        assertEquals(2_250, FoldedSolver(Board.of(6)).reachablePositions().size)
+    }
+
+    @Test
     fun sevenPointsIsASecondPlayerWinInNineteenLines() {
         val folded = FoldedSolver(Board.of(7))
         assertEquals(Value(Outcome.LOSS, 19), folded.value(GameSettings(points = 7).newGame()))

@@ -7,18 +7,18 @@ package sixthstone.engine
  * Positions fold through [Folding], or, with pebbles that keep few renumberings, through
  * [PebbleFolding], which tries only the renumberings that keep the pebbles in place.
  *
- * Like [Solver], it sees through fog and ignores charms.
+ * Like [Solver], it sees through fog and ignores charms; [CharmSolver] searches with them.
  */
 class FoldedSolver(val board: Board) {
     private val folding = Folding(board)
     private val pebbleFoldings = HashMap<Int, PebbleFolding?>()
     private var lastPebbles = 0
     private var lastPebbleFolding: PebbleFolding? = null
-    private val foldedKey = { mine: Int, theirs: Int, pebbles: Int ->
+    internal val foldedKey = { mine: Int, theirs: Int, pebbles: Int ->
         (if (pebbles == 0) null else pebbleFolding(pebbles))?.key(mine, theirs) ?: folding.key(mine, theirs, pebbles)
     }
     private val outcomes = OutcomeSearch(board, foldedKey)
-    private val values = Search(board, foldedKey)
+    internal val values = Search(board, foldedKey)
 
     /** How many folded positions [outcome] has met so far. */
     val outcomePositions: Int get() = outcomes.positionsSearched
@@ -101,6 +101,39 @@ class FoldedSolver(val board: Board) {
     }
 
     /**
+     * Every position the two sides can reach from the empty board by taking turns, neither
+     * closing their own triangle, folded: one per family of renumberings, with how many positions
+     * it stands for. Positions where the side to move has no safe line left count too. On 6 points
+     * the counts add up to 1,350,022, on 7 points to 359,421,531.
+     */
+    fun reachablePositions(): List<FoldedPosition> {
+        val seen = LongByteMap()
+        val queue = ArrayDeque<Long>()
+        val found = ArrayList<FoldedPosition>()
+        val relabellings = (1..board.points).fold(1L) { product, k -> product * k }
+        fun visit(key: Long) {
+            if (seen[key] >= 0) return
+            seen[key] = 0
+            queue.add(key)
+        }
+        visit(folding.key(0, 0))
+        while (queue.isNotEmpty()) {
+            val key = queue.removeFirst()
+            val mine = folding.mine(key)
+            val theirs = folding.theirs(key)
+            folding.key(mine, theirs)
+            found.add(FoldedPosition(mine, theirs, relabellings / folding.symmetries))
+            var rest = board.allLines and (mine or theirs).inv()
+            while (rest != 0) {
+                val bit = rest and -rest
+                rest = rest xor bit
+                if (!board.closes(bit.countTrailingZeroBits(), mine)) visit(folding.key(theirs, mine or bit))
+            }
+        }
+        return found
+    }
+
+    /**
      * How many folded positions a table of every position without pebbles would hold: every way
      * to share lines between the two sides with no triangle in either colour, whatever the counts.
      * Start lines and charms can make positions no game reaches by turns, so they count too.
@@ -171,3 +204,9 @@ class FoldedSolver(val board: Board) {
         const val MAX_PEBBLE_RENUMBERINGS = 48
     }
 }
+
+/**
+ * One position of [FoldedSolver.reachablePositions]: the side to move's lines ([mine]), the other
+ * side's ([theirs]), and how many positions it stands for before folding ([count]).
+ */
+data class FoldedPosition(val mine: Int, val theirs: Int, val count: Long)

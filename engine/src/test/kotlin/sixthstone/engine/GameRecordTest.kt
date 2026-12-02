@@ -48,6 +48,41 @@ class GameRecordTest {
     }
 
     @Test
+    fun charmsHaveRecordWords() {
+        val words = mapOf(
+            Action.Snip(Line(0, 3)) to "snip:0-3",
+            Action.Firefly to "firefly",
+            Action.Gnome(Line(0, 3), Line(1, 2)) to "gnome:0-3>1-2",
+            Action.Magpie(Line(2, 4)) to "magpie:2-4",
+            Action.Pebble(Line(1, 5)) to "pebble:1-5",
+            Action.Snooze to "snooze",
+            Action.TwinSpin to "twin-spin",
+        )
+        assertEquals(Charm.entries.toSet(), words.keys.map { it.charm }.toSet())
+        for ((action, word) in words) {
+            assertEquals(word, Action.word(action))
+            assertEquals(action, Action.parse(word))
+        }
+        for (bad in listOf("snip", "snip:", "gnome:0-1", "gnome:0-1>", "snooze:0-1", "wand:0-1", "snip:3-0")) {
+            assertFailsWith<IllegalArgumentException>(bad) { Action.parse(bad) }
+        }
+    }
+
+    @Test
+    fun aRecordWithCharmsReplaysToTheSameState() {
+        val random = Random(808)
+        for (n in Board.POINT_COUNTS) {
+            repeat(300) {
+                val settings = randomCharmSettings(n, random)
+                var state = settings.newGame()
+                while (!state.isOver) state = state.apply(randomAction(state, random)).state
+                val text = GameRecord.of(settings, state).toText()
+                assertEquals(state, GameRecord.parse(text).replay(), text)
+            }
+        }
+    }
+
+    @Test
     fun aRecordOfAnUnfinishedGameReplaysToo() {
         val settings = GameSettings(points = 7, seed = 3)
         val state = settings.newGame().play("0-1 2-3 4-5")
