@@ -224,12 +224,11 @@ facts, and tests pin them.
 
 ### What to build
 
-- **A table, not a search, for 6 points.** At build time, solve every 6-point position, fold the
-  720 relabellings of the points into one, and ship the values (win, loss or draw, plus moves to
-  the end) as a small binary file. A hash map of 1.35 million positions on the phone costs too
-  much memory.
-- **Search on the phone only for extras** on 6 points: pebbles, fog, charms held, a boss's trick
-  on its turn.
+- **6 points: a search during play, not a table**
+  ([decision 0007](decisions/0007-six-point-table.md)). The folded solver keeps one entry for all
+  720 renumberings of the points, so the whole 6-point game is 2,250 positions: about 20 ms for the
+  computer's first move, then every move from memory. Pebbles, start lines and the positions
+  charms make are searched when the game meets them.
 - **7 points: a search during play, not a table**
   ([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)). The solver keeps
   one entry for all 5,040 renumberings of the points, so the whole 7-point game is 77,608
