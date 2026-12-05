@@ -284,7 +284,9 @@ ideas on 508,251 lost positions in the middle of 6-point games, using the charm 
 | Snip: erase your own line | 99% | Kept |
 | Gnome: move any line | 98% | Kept, with the no-triangle rule |
 | Magpie: give your line away | 92% | Kept |
+| Pebble: block a free path | 78%; as a free extra action, 1 use in 5 threw away a won game, but almost always some use was safe | Kept |
 | Snooze: skip your turn | 39% | Kept |
+| Twin Spin: the opponent draws two lines | 59%; as a free extra action it threw away a won game 5% of the time | Kept |
 
 One good charm is worth almost a whole game, so charms stay scarce. They are never sold, as in
 Pinfold.
@@ -317,8 +319,8 @@ Rules for every charm:
 - A pebble on the last free path ends the game in a draw.
 - A line moved by a Gnome stays fogged if it was. A line erased by a Snip or given away by a
   Magpie is no longer fogged.
-- Pebble and Twin Spin are not measured yet. G-05 measures them, and measures whether the player
-  can answer each announced boss trick at all. A trick with no answer is changed.
+- How each charm was measured, and how often the player can answer each boss's announced trick
+  with the charms they can bring, is in [`engine.md`](engine.md#measured-the-boss-tricks).
 
 ## Worlds
 

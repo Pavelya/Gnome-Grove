@@ -27,8 +27,11 @@ private const val USAGE = """Sixth Stone - terminal tools
                   docs/start-here.md; --hold-out measures a computer that holds out when losing
   bench seven     the careful beginner against a perfect computer on 7 points, with and without
                   holding out, and how long its moves take with pebbles
-  charms          Snip, Gnome, Magpie and Snooze used in lost 6-point positions, beside the
-                  table in docs/start-here.md"""
+  charms          every charm but Firefly used in lost 6-point positions, beside the table in
+                  docs/start-here.md, and as a free extra action in won ones
+  tricks          each boss's announced trick against every hand the player can bring, in won
+                  6-point positions: how often the player has no answer; and a bound on a whole
+                  round (about 40 s)"""
 
 /** The version from build.gradle.kts, or "dev" when the generated resource is missing. */
 fun version(): String =
@@ -67,6 +70,7 @@ fun main(args: Array<String>) {
         args[0] == "bench" && args.size == 3 && args[1] == "dial" && args[2] == "--hold-out" -> println(benchDial(holdsOut = true))
         args[0] == "bench" && args.size == 2 && args[1] == "seven" -> println(benchSeven())
         args[0] == "charms" && args.size == 1 -> println(benchCharms())
+        args[0] == "tricks" && args.size == 1 -> println(benchTricks())
         else -> {
             System.err.println(USAGE)
             exitProcess(1)
