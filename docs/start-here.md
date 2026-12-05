@@ -314,6 +314,8 @@ Rules for every charm:
 - A charm can never close a triangle, for anyone. Targets that would do so are greyed out.
 - The player brings 1 charm into a level in Worlds 1 to 4, and 2 from World 5 on.
 - The computer announces every charm one full turn ahead, with a note and a mark on the target.
+  If the player's answer makes the marked target illegal, the charm fizzles: it is spent, and the
+  computer draws a line instead ([decision 0009](decisions/0009-a-broken-mark-fizzles.md)).
 - A charm with nothing to target is greyed out and says why.
 - Twin Spin needs at least two free lines, so the opponent can draw two.
 - A pebble on the last free path ends the game in a draw.
@@ -332,7 +334,7 @@ to 2 months.
 
 | World | Points | New idea | Computer k | Boss and trick | Charm won |
 | --- | --- | --- | --- | --- | --- |
-| 1 Mossy Meadow | 4 → 5 → 6 | The rule itself; danger warning on | 0–20% | Thistle, a hedgehog: erases one of its own lines each round | Snip |
+| 1 Mossy Meadow | 4 → 5 → 6 | The rule itself; danger warning on | 0–20% | Thistle, a hedgehog: erases one of its own lines each round. The player gets a Snip for each round, and at the mini-boss ([decision 0008](decisions/0008-thistle-fights-give-a-snip.md)) | Snip |
 | 2 Foggy Fen | 6 | Hidden lines | 20–35% | Bog Wisp: hides 3 lines in fog, one more each round | Firefly |
 | 3 Mushroom Hollow | 6 | Lines that move | 30–45% | The Gnome Gang: moves one of your lines every 4th turn, every 3rd in round 3 | Gnome |
 | 4 Windy Willows | 6 | Lines that change owner | 40–55% | Magpie: hands you two of its own lines per round, three in round 3 | Magpie |
