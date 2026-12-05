@@ -1,0 +1,34 @@
+# 0008: The Thistle fight gives the player a Snip
+
+**Date:** 2026-12-05 · **Status:** accepted
+
+## Context
+
+Thistle, World 1's boss, erases one of its own lines each round: a Snip, announced one turn
+ahead. A level must be winnable against the boss at full strength, with the charms the player can
+own by then ("Settled gaps" in [start-here](../start-here.md#settled-gaps)). In World 1 that is
+none: charms are won from bosses, and Thistle is the first.
+
+G-05 measured the trick (`cli tricks`, "Measured: the boss tricks" in
+[`engine.md`](../engine.md#measured-the-boss-tricks)), in won mid-game 6-point positions:
+
+| Player's hand | Won positions where the announced Snip has no answer | Round from the empty board, at full strength |
+| --- | --- | --- |
+| None | 97.5% | Lost moving first and moving second |
+| One Snip | 12.0% | Won moving second |
+
+A charm is worth almost a whole game, so a player without one can't answer a boss that has one.
+
+## Decision
+
+- **Each round of the Thistle fight (World 1, level 15) starts with one Snip in the player's
+  hand,** set in the level's `player.giftedCharms`. A round never starts with more than one.
+- **A gifted Snip left over is not kept** after the fight. The Snip the player wins by beating
+  Thistle is the first one they own.
+
+## Consequences
+
+- The fight is Snip against Snip, so it can be won at full strength by the player moving second,
+  as Sim without charms can.
+- The stars rule doesn't change: a win without using the Snip still earns the second star.
+- The level checker proves the fight with the Snip in the player's hand.

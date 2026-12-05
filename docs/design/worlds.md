@@ -88,9 +88,10 @@ world is a part of the forest, and each boss is a forest trickster.
 
 - **New idea:** the rule itself, from 4 points to 6, with the danger warning on.
 - **Mood:** a bright open meadow at the edge of the forest. Calm, welcoming.
-- **Boss: Thistle, a hedgehog.** Trick: erases one of its own lines each round. Crown: a small red
-  apple stuck on its spines. Doing its trick: leaning forward, two cut line ends flying. Beaten:
-  curled half into a ball, the apple rolling off. Gives **Snip**.
+- **Boss: Thistle, a hedgehog.** Trick: erases one of its own lines each round; the player gets a
+  Snip for each round of the fight (decision 0008). Crown: a small red apple stuck on its spines.
+  Doing its trick: leaning forward, two cut line ends flying. Beaten: curled half into a ball, the
+  apple rolling off. Gives **Snip**.
 - **Map, nature:** clover, a mound of moss, daisies, a fern, a ladybird, a snail, a low hedge, a
   rolling hill, a small cloud, grass tufts.
 - **Map, places:** lair: a hollow log under a hedge with a red pennant; beaten: the pennant fallen.
