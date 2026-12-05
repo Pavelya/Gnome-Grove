@@ -446,6 +446,67 @@ Later: every later move in 20 games against the beginner, with one computer. Eve
 Every move takes under 0.3 s, and even listing every best line under 0.5 s. The slowest moves come
 when the computer is winning: to prove a line wins, it must search every reply to it.
 
+## The level bench
+
+Sim's part of the level checker and the difficulty bench
+([decision 0004](decisions/0004-poc-go-without-a-human-test.md)). The level file, the CI check of
+every level, stars and boss rounds come from the core after G-30; G-19 joins them to this code.
+
+**The input** is `LevelSetup`, a plain Kotlin value with Sim's level fields: points, who draws
+first, the player's and the computer's start lines, pebbles, fogged computer lines, the
+computer's `ComputerSettings` (k, early k, holds out), the charms each side holds, and whether a
+draw passes. The player is red, the computer blue. A level here is one game.
+
+**The proof.** `LevelBench(level).prove()` is the level's value for the player when both sides
+play perfectly with their charms, from `CharmSolver`, with the fog lifted. The level can be won
+if that value is a win. The computer plays at full strength and uses its charms without
+announcing them, which is harder for the player than the game is.
+
+**The stand-ins.** `StandIn.WEAK`, `AVERAGE` and `STRONG` play a best move with probability 0,
+0.5 and 0.9, and a random safe line otherwise. None closes its own triangle while it has a safe
+line, or while it holds a charm it can use instead. When to use a charm:
+
+- **A best move**, while it holds a charm other than Firefly, is the `CharmSolver`'s best action,
+  counting both sides' charms, by result only: a win, else a draw, else a loss. A safe line comes
+  first. A charm is used only when it keeps a result no safe line keeps. Without such a charm, a
+  best move is the computer's best line.
+- **A random move with no safe line left** uses a random charm it can, on a random target.
+- **A Firefly** is spent on the first turn the stand-in would play a random line, if it marks
+  fewer lines than the stand-in has safe lines. It then draws one of the marked lines.
+
+**Fog.** The stand-ins see through fog, as the proof does. Fog hides only the computer's lines, and
+a player always sees their own, so a player who reasons knows every grey line is the computer's.
+Fog takes away quick reading of the board, which a simulated player can't measure; the closed
+test can. Counting fogged lines as owned by nobody would be wrong: with three fogged lines the
+stand-in would reason about a board with three pebbles, where perfect play draws, so every safe
+line would look as good as any other. Measured that way, on a level the strong stand-in passes
+98.3% of without fog, all three stand-ins passed about 77%.
+
+**The computer** in the games is `Computer` at the level's settings, the same opponent as in the
+app. When the level gives the computer charms, it plays by the stand-ins' rule at its own k, until
+boss scripts come from the core.
+
+**Games** are seeded: `run(standIn, games, seed)` gives each stand-in its own seeds, and the same
+seed plays the same games. All games of a bench share one `BenchMemory`, so each search is paid
+for once.
+
+### Measured
+
+From `cli bench level` (seed 1, 1,000 games per stand-in) on an Apple M1 with JDK 21. Each cell is
+the share of games passed.
+
+| Level | Proof | Weak | Average | Strong | Time |
+| --- | --- | --- | --- | --- | --- |
+| Empty 6 points, the computer first, k = 50% | Win in 15 | 28.1% | 58.4% | 90.4% | 0.3 s |
+| Empty 6 points, you first with a Snip, k = 20% | Win in 15 | 93.7% | 97.4% | 99.3% | 0.3 s |
+| Pebble 0-1, you first with a Snip and a Pebble, k = 30% | Win in 12 | 90.7% | 95.5% | 99.4% | 0.7 s |
+| Empty 5 points, you first, k = 20%, a draw passes | Draw | 57.1% | 74.8% | 95.2% | 0.1 s |
+| Empty 7 points, the computer first, k = 60% (300 games) | Win in 19 | 45.0% | 61.0% | 89.0% | 0.5 s |
+| Empty 6 points, the computer first with a Magpie and a Gnome, you with a Snip, k = 50% (500 games) | Loss in 13 | 13.0% | 16.2% | 17.4% | 1.2 s |
+
+The weak stand-in's 28.1% in the first row matches the dial table's 29% for the careful beginner
+moving second at k = 50%: with no charm, the weak stand-in is that beginner.
+
 ## Commands
 
 ```sh
@@ -457,6 +518,7 @@ cli/build/install/cli/bin/cli table 6   # searching 6 points during play, and se
 cli/build/install/cli/bin/cli table 7   # a 7-point table's cost, beside searching during play
 cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
+cli/build/install/cli/bin/cli bench level --first computer --your-charms snip  # prove a level, then play it with the three stand-ins (options: cli help)
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
 cli/build/install/cli/bin/cli charms    # every charm but Firefly in lost 6-point positions, and as a free extra action
 cli/build/install/cli/bin/cli tricks    # each boss's announced trick against the hands the player can bring

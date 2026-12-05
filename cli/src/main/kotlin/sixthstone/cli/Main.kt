@@ -25,6 +25,21 @@ private const val USAGE = """Sixth Stone - terminal tools
   bench dial [--hold-out]
                   the careful beginner against the computer at each k, beside the table in
                   docs/start-here.md; --hold-out measures a computer that holds out when losing
+  bench level [options]
+                  prove whether a level can be won, then play it with the weak, average and
+                  strong stand-ins (k = 0, 0.5, 0.9) against the computer: each one's pass share
+                    --points 4..7            board size (default 6)
+                    --first you|computer     who draws first (default you)
+                    --you 0-1,0-2            your lines at the start
+                    --computer 1-2           the computer's lines at the start
+                    --pebbles 3-4            pebbles at the start
+                    --fog 1-2                computer lines whose owner you can't see
+                    --k, --early-k, --hold-out  the computer, as for play
+                    --your-charms snip,gnome the charms you hold
+                    --computer-charms magpie the charms the computer holds
+                    --draw-passes            a draw passes the level
+                    --games N                games per stand-in (default 1000)
+                    --seed N                 the same seed plays the same games (default 1)
   bench seven     the careful beginner against a perfect computer on 7 points, with and without
                   holding out, and how long its moves take with pebbles
   charms          every charm but Firefly used in lost 6-point positions, beside the table in
@@ -69,6 +84,15 @@ fun main(args: Array<String>) {
         args[0] == "bench" && args.size == 2 && args[1] == "dial" -> println(benchDial())
         args[0] == "bench" && args.size == 3 && args[1] == "dial" && args[2] == "--hold-out" -> println(benchDial(holdsOut = true))
         args[0] == "bench" && args.size == 2 && args[1] == "seven" -> println(benchSeven())
+        args[0] == "bench" && args.size >= 2 && args[1] == "level" -> {
+            val options = try {
+                BenchLevelOptions.parse(args.drop(2))
+            } catch (e: IllegalArgumentException) {
+                System.err.println(e.message)
+                exitProcess(1)
+            }
+            println(benchLevel(options))
+        }
         args[0] == "charms" && args.size == 1 -> println(benchCharms())
         args[0] == "tricks" && args.size == 1 -> println(benchTricks())
         else -> {
