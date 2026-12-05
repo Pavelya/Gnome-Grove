@@ -334,7 +334,7 @@ to 2 months.
 
 | World | Points | New idea | Computer k | Boss and trick | Charm won |
 | --- | --- | --- | --- | --- | --- |
-| 1 Mossy Meadow | 4 → 5 → 6 | The rule itself; danger warning on | 0–20% | Thistle, a hedgehog: erases one of its own lines each round. The player gets a Snip for each round ([decision 0008](decisions/0008-thistle-fight-gives-a-snip.md)) | Snip |
+| 1 Mossy Meadow | 4 → 5 → 6 | The rule itself; danger warning on | 0–20% | Thistle, a hedgehog: erases one of its own lines each round. The player gets a Snip for each round, and at the mini-boss ([decision 0008](decisions/0008-thistle-fights-give-a-snip.md)) | Snip |
 | 2 Foggy Fen | 6 | Hidden lines | 20–35% | Bog Wisp: hides 3 lines in fog, one more each round | Firefly |
 | 3 Mushroom Hollow | 6 | Lines that move | 30–45% | The Gnome Gang: moves one of your lines every 4th turn, every 3rd in round 3 | Gnome |
 | 4 Windy Willows | 6 | Lines that change owner | 40–55% | Magpie: hands you two of its own lines per round, three in round 3 | Magpie |
