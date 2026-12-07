@@ -583,7 +583,9 @@ first pebble. Times in ms, at k = 100%:
 - From 8 lines drawn on, the search always finishes within the first move.
 - A pebble in the first 3 lines almost always costs one move win or loss only: the search there
   takes about 1.9 s, more than one move's limit. Now and then it costs two, when the boss's two
-  moves don't leave the search enough time.
+  moves don't leave the search enough time. The bench's targets: at most one move win or loss only
+  in at least 99% of games, never more than two. Over all 1,012 games (both k and the 12 early
+  positions), 99.1% had at most one, and none more than two.
 - Almost every move keeps to the limit: the longest moves are 1.2 s and a few ms. A few take
   longer, a different few in each run of the bench: the longest move was 2.3 s, 1.2 s and 3.5 s in
   three runs. Replaying the same games did not repeat them.

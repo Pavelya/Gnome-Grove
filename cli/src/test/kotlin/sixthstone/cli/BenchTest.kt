@@ -113,6 +113,7 @@ class BenchTest {
         assertContains(text, "| All          |     4 |")
         assertContains(text, "| -            | -                | 0-1    |")
         assertContains(text, "The longest boss move:")
+        assertContains(text, "Games with at most one move played win or loss only:")
         assertContains(text, "The most moves played win or loss only in one game:")
     }
 }

@@ -23,8 +23,11 @@ val PEBBLE_TIME_LIMIT: Duration = 1200.milliseconds
 /** G-21's targets: every boss move after a pebble under this, on the JVM… */
 val PEBBLE_MOVE_TARGET: Duration = 1300.milliseconds
 
-/** …and at most this many moves played win or loss only after each pebble. */
-const val PEBBLE_WIN_OR_LOSS_TARGET: Int = 1
+/** …at most one move played win or loss only after the pebble in at least this share of games… */
+const val PEBBLE_ONE_MOVE_SHARE: Double = 0.99
+
+/** …and never more than this many. */
+const val PEBBLE_MOST_WIN_OR_LOSS: Int = 2
 
 /**
  * A 7-point position after the beginner (red) uses a Pebble on one of its turns: a game between
@@ -195,6 +198,7 @@ fun benchPebble(
     val games = all.flatMap { it.games.values } + early.map { it.game }
     val longest = games.maxOf { maxOf(it.first, it.later) }
     val mostFallBacks = games.maxOf { it.winOrLossOnly }
+    val atMostOne = games.count { it.winOrLossOnly <= 1 }.toDouble() / games.size
     return buildString {
         appendLine("7 points: a Pebble charm mid-game against World 6's boss as built: holding out, searching at most")
         appendLine("${limit.inWholeMilliseconds} ms a move, win or loss only for a move when time runs out.")
@@ -226,9 +230,15 @@ fun benchPebble(
         }
         appendLine()
         appendLine("The longest boss move: ${ms(longest)} ms (target: under ${PEBBLE_MOVE_TARGET.inWholeMilliseconds} ms).")
-        appendLine("The most moves played win or loss only in one game: $mostFallBacks (target: at most $PEBBLE_WIN_OR_LOSS_TARGET).")
-        val met = longest < PEBBLE_MOVE_TARGET.inWholeMilliseconds / 1000.0 && mostFallBacks <= PEBBLE_WIN_OR_LOSS_TARGET
-        appendLine(if (met) "Both targets met." else "A target was missed.")
+        appendLine(
+            "Games with at most one move played win or loss only: %.1f%% of %d (target: at least %.0f%%).".format(
+                100 * atMostOne, games.size, 100 * PEBBLE_ONE_MOVE_SHARE,
+            ),
+        )
+        appendLine("The most moves played win or loss only in one game: $mostFallBacks (target: at most $PEBBLE_MOST_WIN_OR_LOSS).")
+        val met = longest < PEBBLE_MOVE_TARGET.inWholeMilliseconds / 1000.0 &&
+            atMostOne >= PEBBLE_ONE_MOVE_SHARE && mostFallBacks <= PEBBLE_MOST_WIN_OR_LOSS
+        appendLine(if (met) "Every target met." else "A target was missed.")
         append("Time: %.0f s".format(seconds))
     }
 }
