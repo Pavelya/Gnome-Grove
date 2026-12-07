@@ -306,7 +306,7 @@ charms was measured; the table gives the best and the worst pair.
   to a Twin Spin (41.5%), and so is a Pebble alone (25.2%).
 
 **One use against a whole round.** The table counts one announcement. Several tricks come more
-than once a round: the Gnome Gang every 4th turn, Magpie two lines a round and three in round 3.
+than once a round: the Gnome Gang every 4th turn, Magpie two lines in round 3.
 `CharmSolver` can't announce, so `cli tricks` also bounds a whole round from the boss's side: from
 the empty board, the boss holds 1 to 3 uses of its trick's charm and plays each whenever it likes,
 unannounced (a Gnome may move any line). If the player wins there, they win against the announced
@@ -321,8 +321,8 @@ Snip, a Gnome, Snip and Gnome, or two Snips:
 - **More uses:** the boss wins from either side, except three Gnome uses against two Snips, where
   the player wins moving second.
 
-So unannounced, the Gnome Gang (two or more moves a round) and Magpie (two or three lines) beat a
-player with one charm from either side. Whether announcing gives the player those rounds back is
+So unannounced, the Gnome Gang (two or more moves a round) beats a player with one charm from
+either side. So does Magpie: its one line beats a Gnome, and its two in round 3 beat either charm. Whether announcing gives the player those rounds back is
 in [Measured: the boss rounds](#measured-the-boss-rounds).
 
 The whole bench, 53 hands and 70 bounds, takes about 38 s.
@@ -379,11 +379,12 @@ whenever and wherever is best for it, within its script. The scripts, from
 | 1 | Thistle | Every round, and the mini-boss | 1 Snip of its own lines |
 | 3 | Gnome Gang | Rounds 1 and 2 | A Gnome on one of the player's lines, every 4th turn |
 | 3 | Gnome Gang | Round 3 | The same, every 3rd turn |
-| 4 | Magpie | Rounds 1 and 2 | 2 Magpies |
-| 4 | Magpie | Round 3 | 3 Magpies |
+| 4 | Magpie | Rounds 1 and 2, and the mini-boss | 1 Magpie of its own lines |
+| 4 | Magpie | Round 3 | 2 Magpies, every 4th turn |
 
-"Every 4th turn" counts the boss's own turns: its first move on turn 4 at the earliest, then
-turns 8, 12 and so on at the earliest.
+"Every 4th turn" counts the boss's own turns: the trick's first use on turn 4 at the earliest,
+then turns 8, 12 and so on at the earliest. A boss gets at most about 9 turns in a 6-point game,
+so Magpie's round 3 can't hold a third line.
 
 | World | Boss | Rounds | Player's hand | Player first | Player second |
 | --- | --- | --- | --- | --- | --- |
@@ -394,11 +395,11 @@ turns 8, 12 and so on at the earliest.
 | 3 | Gnome Gang | Round 3 | None | Loss | Loss |
 | 3 | Gnome Gang | Round 3 | Snip | Win | Win |
 | 4 | Magpie | Rounds 1 and 2 | None | Loss | Loss |
-| 4 | Magpie | Rounds 1 and 2 | Snip | Loss | Loss |
-| 4 | Magpie | Rounds 1 and 2 | Gnome | Loss | Loss |
+| 4 | Magpie | Rounds 1 and 2 | Snip | Loss | Win |
+| 4 | Magpie | Rounds 1 and 2 | Gnome | Win | Win |
 | 4 | Magpie | Round 3 | None | Loss | Loss |
 | 4 | Magpie | Round 3 | Snip | Loss | Loss |
-| 4 | Magpie | Round 3 | Gnome | Loss | Loss |
+| 4 | Magpie | Round 3 | Gnome | Win | Win |
 
 - **With no charm, every round is lost** from either side, as the single announcements in
   [Measured: the boss tricks](#measured-the-boss-tricks) suggest.
@@ -407,10 +408,12 @@ turns 8, 12 and so on at the earliest.
 - **The Gnome Gang loses to a Snip from either side, in every round.** It can move only the
   player's lines, and the player sees each move a turn ahead. Unannounced and free to move any
   line, two Gnome uses beat a Snip from either side.
-- **Magpie wins every round against every hand the player can bring, from either side.** Two lines
-  a round are already too many for one charm, even announced.
+- **Magpie loses every round to a Gnome, from either side**
+  ([decision 0010](decisions/0010-magpie-hands-over-fewer-lines.md)). A Snip wins its single line
+  moving second, as in Sim without charms, but not round 3's two. Unannounced, one Magpie beats a
+  Gnome: seeing the line a turn ahead is what lets the player answer it.
 
-The whole command takes under 1 s on an Apple M1 with JDK 21. A test pins every result above.
+The whole command takes about 1 s on an Apple M1 with JDK 21. A test pins every result above.
 
 ## The computer
 

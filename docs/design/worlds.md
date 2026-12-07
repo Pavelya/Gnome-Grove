@@ -133,9 +133,11 @@ world is a part of the forest, and each boss is a forest trickster.
 
 - **New idea:** lines that change owner.
 - **Mood:** a riverbank of willows on a windy day. Lively, airy.
-- **Boss: Magpie**, a vain collector of shiny things. Trick: hands you two of its own lines per
-  round, three in round 3. Crown: a red bottle cap worn like a crown. Doing its trick: wings spread,
-  a red thread in each claw. Beaten: feathers ruffled, the cap slipping off. Gives **Magpie**.
+- **Boss: Magpie**, a vain collector of shiny things. Trick: hands you one of its own lines per
+  round; in round 3 two, the first on its 4th turn at the earliest and the second at least 4
+  turns later (decision 0010). Crown: a red bottle cap worn like a crown. Doing its trick: wings
+  spread, a red thread in each claw. Beaten: feathers ruffled, the cap slipping off. Gives
+  **Magpie**.
 - **Map, nature:** weeping willows, a kite, blowing leaves, wind swirls, a weathervane, a
   dandelion clock with seeds flying, a river bend, a feather.
 - **Map, places:** lair: a big messy nest high in a willow, a few shiny trinkets in it, a red

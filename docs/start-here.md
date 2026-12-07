@@ -337,7 +337,7 @@ to 2 months.
 | 1 Mossy Meadow | 4 → 5 → 6 | The rule itself; danger warning on | 0–20% | Thistle, a hedgehog: erases one of its own lines each round. The player gets a Snip for each round, and at the mini-boss ([decision 0008](decisions/0008-thistle-fights-give-a-snip.md)) | Snip |
 | 2 Foggy Fen | 6 | Hidden lines | 20–35% | Bog Wisp: hides 3 lines in fog, one more each round | Firefly |
 | 3 Mushroom Hollow | 6 | Lines that move | 30–45% | The Gnome Gang: moves one of your lines every 4th turn, every 3rd in round 3 | Gnome |
-| 4 Windy Willows | 6 | Lines that change owner | 40–55% | Magpie: hands you two of its own lines per round, three in round 3 | Magpie |
+| 4 Windy Willows | 6 | Lines that change owner | 40–55% | Magpie: hands you one of its own lines per round; two in round 3, 4 of its turns apart ([decision 0010](decisions/0010-magpie-hands-over-fewer-lines.md)) | Magpie |
 | 5 Stony Brook (after launch) | 6 | Blocked paths; boards that start half drawn | 45–60% | Mossback, a troll: drops pebbles | Pebble |
 | 6 Moonlit Glade (after launch) | 7 | Bigger board; the player starts more often | 55–70% | Sleepy Owl: skips its turn at the worst moment for you | Snooze |
 | 7 Twin Oaks (after launch) | 6–7 | Double turns | 65–85% | Twin Squirrels: make you draw two lines | Twin Spin |

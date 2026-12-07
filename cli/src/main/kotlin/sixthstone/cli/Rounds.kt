@@ -22,9 +22,9 @@ val LAUNCH_ROUNDS: List<BossRound> = listOf(
     // Moves one of your lines every 4th turn, every 3rd in round 3.
     BossRound(Trick.GNOME_GANG, "Rounds 1 and 2", BossScript(Charm.GNOME, uses = null, every = 4, opponentsLinesOnly = true)),
     BossRound(Trick.GNOME_GANG, "Round 3", BossScript(Charm.GNOME, uses = null, every = 3, opponentsLinesOnly = true)),
-    // Hands you two of its own lines per round, three in round 3.
-    BossRound(Trick.MAGPIE, "Rounds 1 and 2", BossScript(Charm.MAGPIE, uses = 2)),
-    BossRound(Trick.MAGPIE, "Round 3", BossScript(Charm.MAGPIE, uses = 3)),
+    // Hands you one of its own lines per round; in round 3 two, 4 of its turns apart (decision 0010).
+    BossRound(Trick.MAGPIE, "Rounds 1 and 2", BossScript(Charm.MAGPIE, uses = 1)),
+    BossRound(Trick.MAGPIE, "Round 3", BossScript(Charm.MAGPIE, uses = 2, every = 4)),
 )
 
 /** The player's result in one boss round with one hand, from the empty board: moving first and moving second. */
