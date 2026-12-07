@@ -48,6 +48,9 @@ private const val USAGE = """Sixth Stone - terminal tools
   tricks          each boss's announced trick against every hand the player can bring, in won
                   6-point positions: how often the player has no answer; and a bound on a whole
                   round (about 40 s)
+  rounds          prove each launch boss round (Worlds 1, 3, 4) from the empty 6-point board,
+                  the trick announced a turn ahead as often as the boss's script allows: the
+                  player's result with each hand they can bring, moving first and second
   puzzles [--write <file>]
                   search every daily "win in 2" puzzle on 5, 6 and 7 points, with pebbles and with
                   a charm in hand, and make the daily list from them; --write writes the list to
@@ -100,6 +103,7 @@ fun main(args: Array<String>) {
         }
         args[0] == "charms" && args.size == 1 -> println(benchCharms())
         args[0] == "tricks" && args.size == 1 -> println(benchTricks())
+        args[0] == "rounds" && args.size == 1 -> println(benchRounds())
         args[0] == "puzzles" && args.size == 1 -> println(puzzles())
         args[0] == "puzzles" && args.size == 3 && args[1] == "--write" -> println(puzzles(File(args[2])))
         else -> {
