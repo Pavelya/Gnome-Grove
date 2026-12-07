@@ -43,6 +43,10 @@ private const val USAGE = """Sixth Stone - terminal tools
                     --seed N                 the same seed plays the same games (default 1)
   bench seven     the careful beginner against a perfect computer on 7 points, with and without
                   holding out, and how long its moves take with pebbles
+  bench pebble [--samples N]
+                  a Pebble charm mid-game against World 6's boss on 7 points: how long holding out
+                  takes from there, beside win or loss only, and what holding out is worth (G-14;
+                  500 positions by default, about 5 minutes)
   charms          every charm but Firefly used in lost 6-point positions, beside the table in
                   docs/start-here.md, and as a free extra action in won ones
   tricks          each boss's announced trick against every hand the player can bring, in won
@@ -92,6 +96,9 @@ fun main(args: Array<String>) {
         args[0] == "bench" && args.size == 2 && args[1] == "dial" -> println(benchDial())
         args[0] == "bench" && args.size == 3 && args[1] == "dial" && args[2] == "--hold-out" -> println(benchDial(holdsOut = true))
         args[0] == "bench" && args.size == 2 && args[1] == "seven" -> println(benchSeven())
+        args[0] == "bench" && args.size == 2 && args[1] == "pebble" -> println(benchPebble())
+        args[0] == "bench" && args.size == 4 && args[1] == "pebble" && args[2] == "--samples" && args[3].toIntOrNull()?.takeIf { it > 0 } != null ->
+            println(benchPebble(samples = args[3].toInt()))
         args[0] == "bench" && args.size >= 2 && args[1] == "level" -> {
             val options = try {
                 BenchLevelOptions.parse(args.drop(2))
