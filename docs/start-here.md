@@ -403,6 +403,8 @@ regular players would start to recognise them in about 5 months. So:
 
 - Puzzles come from a list made in the CLI and shipped with the app, not searched on the phone.
 - The list mixes 5-, 6- and 7-point puzzles, plus puzzles with pebbles and with a charm in hand.
+  Holding a charm back often wins too, only later, so a charm puzzle has exactly one action that
+  wins in 2, and that action is the charm ([`engine.md`](engine.md#the-daily-puzzles)).
 - The core's day clock decides what "today" is, so the puzzle changes at the same moment as
   Pinfold's.
 - The puzzle for a date never changes after release. A test pins the first 30 days.

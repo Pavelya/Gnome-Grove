@@ -2,6 +2,7 @@ package sixthstone.cli
 
 import sixthstone.engine.Board
 import sixthstone.engine.Line
+import java.io.File
 import kotlin.system.exitProcess
 
 private const val USAGE = """Sixth Stone - terminal tools
@@ -46,7 +47,11 @@ private const val USAGE = """Sixth Stone - terminal tools
                   docs/start-here.md, and as a free extra action in won ones
   tricks          each boss's announced trick against every hand the player can bring, in won
                   6-point positions: how often the player has no answer; and a bound on a whole
-                  round (about 40 s)"""
+                  round (about 40 s)
+  puzzles [--write <file>]
+                  search every daily "win in 2" puzzle on 5, 6 and 7 points, with pebbles and with
+                  a charm in hand, and make the daily list from them; --write writes the list to
+                  a file (the engine's is engine/src/main/resources/sixthstone/engine/puzzles.txt)"""
 
 /** The version from build.gradle.kts, or "dev" when the generated resource is missing. */
 fun version(): String =
@@ -95,6 +100,8 @@ fun main(args: Array<String>) {
         }
         args[0] == "charms" && args.size == 1 -> println(benchCharms())
         args[0] == "tricks" && args.size == 1 -> println(benchTricks())
+        args[0] == "puzzles" && args.size == 1 -> println(puzzles())
+        args[0] == "puzzles" && args.size == 3 && args[1] == "--write" -> println(puzzles(File(args[2])))
         else -> {
             System.err.println(USAGE)
             exitProcess(1)

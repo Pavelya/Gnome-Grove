@@ -507,6 +507,77 @@ the share of games passed.
 The weak stand-in's 28.1% in the first row matches the dial table's 29% for the careful beginner
 moving second at k = 50%: with no charm, the weak stand-in is that beginner.
 
+## The daily puzzles
+
+One "win in 2" puzzle a day ([`start-here.md`](start-here.md#the-daily-puzzle)). The puzzles are
+a fixed list, made by `cli puzzles --write` and shipped in the engine as the resource
+`sixthstone/engine/puzzles.txt`. `Puzzle.load()` reads it in order. Which puzzle a date gets, the
+streak and sharing come from the core's day clock and daily frame, which read the list in its
+order.
+
+**What a puzzle is.** `PuzzleChecker.answer(state)` gives a position's one winning action, or null
+if the position is no puzzle:
+
+- Each side has drawn at least 2 lines, and the side to move has at least 3 safe lines.
+- Exactly one action wins with perfect play: a line, or a use of a charm in hand.
+- That action wins within 2 of the mover's own turns, whatever the opponent does: after it and any
+  reply, the mover has a move after which every reply closes the opponent's triangle. Without
+  charms, that is a win in 4 lines or fewer.
+- **With a charm in hand**, the side to move can also keep the charm and use it later, so several
+  actions usually win, only more slowly. A charm puzzle therefore asks for exactly one action that
+  wins within 2 turns, and that action must be the charm. A line that also wins in 2 means the
+  position is no charm puzzle: a puzzle doesn't hand over a charm it doesn't need.
+
+Two puzzles are the same if one is the other with the points renumbered. `PuzzleChecker.shape`
+gives the same text for both: the board, the charm, and the folded position.
+
+**The search.** `cli puzzles` tries every position both sides reach on 5, 6 and 7 points without
+closing their own triangle, one per family of renumberings. Pebble puzzles are the 6-point positions
+with pebbles on 1 or 2 of the free lines. Charm puzzles are the 6-point positions with one charm
+in the mover's hand: Snip, Gnome, Magpie, Pebble, Snooze or Twin Spin. Firefly changes nothing on
+the board, so it makes no puzzle. From `cli puzzles` on an Apple M1 with JDK 21:
+
+| Kind | Puzzles | Positions before folding | In the list |
+| --- | --- | --- | --- |
+| 6 points | 167 | 114,840 | 167 |
+| 5 points | 17 | 1,920 | 17 |
+| 7 points | 2,297 | 11,135,040 | 328 |
+| 6 points, 1 or 2 pebbles | 4,174 | not counted | 328 |
+| 6 points, a charm in hand | 255: Magpie 217, Gnome 23, Snip 8, Pebble 5, Twin Spin 2 | not counted | 255 |
+
+The 6-point count matches start-here's appendix, and a test pins it. The whole search takes about
+4 s.
+
+**The list** holds 1,095 puzzles, three years of days, with no shape twice. It takes every 6-point,
+5-point and charm puzzle, and fills the rest half from 7 points and half from pebbles. Each kind is
+spread evenly through the list, so any 10 puzzles in a row hold at least 3 kinds. Each kind's
+puzzles are shuffled, and each puzzle's points are renumbered at random, so the positions don't
+all look alike on screen. The shuffles use SplitMix64, written out in the CLI with a test of its
+published outputs, so the list never depends on a library's random generator. The same code always
+makes the same list.
+
+**The file** has one puzzle per line. Lines starting with `#` are comments. Fields with nothing in
+them are left out, and fields come in this order:
+
+```
+points=6 move=B red=0-1,0-4,1-5,2-3,4-5 blue=0-3,1-3,2-4,3-5 pebbles=2-5,3-4 answer=0-2
+points=6 move=R red=0-2,0-4,2-5,3-4,3-5 blue=0-5,1-3,1-5,2-3,4-5 charm=snip answer=snip:0-4
+```
+
+| Field | Meaning |
+| --- | --- |
+| `points` | The board: 5, 6 or 7 points |
+| `move` | The side to move, `R` or `B`. Red drew first, so red is to move when both sides have drawn as many lines, and blue when blue has drawn one fewer |
+| `red`, `blue` | Each side's lines, as point pairs |
+| `pebbles` | Lines under a pebble |
+| `charm` | The one charm the side to move holds. The other side holds none |
+| `answer` | The winning action, as a game record writes it: a line (`0-2`) or a charm use (`snip:0-4`, `gnome:3-4>3-5`, `twin-spin`) |
+
+**Tests** check that the list has at least 730 puzzles with no shape twice, re-check every puzzle
+with the solver, and pin the first 30 lines. A CLI test checks that the search makes exactly the
+shipped file. A released line must never change or move. To lengthen the list later, add puzzles
+at its end and change that test to compare only the lines the search made before.
+
 ## Commands
 
 ```sh
@@ -522,4 +593,6 @@ cli/build/install/cli/bin/cli bench level --first computer --your-charms snip  #
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
 cli/build/install/cli/bin/cli charms    # every charm but Firefly in lost 6-point positions, and as a free extra action
 cli/build/install/cli/bin/cli tricks    # each boss's announced trick against the hands the player can bring
+cli/build/install/cli/bin/cli puzzles   # every daily puzzle of each kind, and the list made from them
+cli/build/install/cli/bin/cli puzzles --write engine/src/main/resources/sixthstone/engine/puzzles.txt  # write the list
 ```
