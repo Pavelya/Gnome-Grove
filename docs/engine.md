@@ -534,6 +534,40 @@ Later: every later move in 20 games against the beginner, with one computer. Eve
 Every move takes under 0.3 s, and even listing every best line under 0.5 s. The slowest moves come
 when the computer is winning: to prove a line wins, it must search every reply to it.
 
+### Measured, a Pebble charm on 7 points
+
+From `cli bench pebble` (seed 1) on an Apple M1 with JDK 21, for
+[decision 0011](decisions/0011-holding-out-after-a-pebble-on-7-points.md). 500 games between the
+careful beginner and World 6's boss (k = 70%, holding out); on a random one of its turns, the
+beginner puts a pebble on a random free path. Then the boss's next move is timed with a new
+solver, as the boss meets its first pebble: holding out (every line's value with lines to the end,
+folded), and win or loss only (a new computer that doesn't hold out). Times in ms:
+
+| Lines drawn | Positions | Holding out: median | 90% | Longest | Positions valued: median | Most | Win or loss only: median | Longest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 to 3 | 124 | 1,642 | 1,951 | 2,292 | 581,055 | 688,561 | 36 | 676 |
+| 4 to 7 | 102 | 149 | 768 | 1,326 | 77,656 | 467,540 | 6 | 252 |
+| 8 to 11 | 115 | 4 | 13 | 21 | 1,266 | 12,034 | 2 | 10 |
+| 12 to 21 | 159 | 2 | 2 | 6 | 3 | 205 | 2 | 7 |
+| All | 500 | 9 | 1,751 | 2,292 | 4,031 | 688,561 | 3 | 676 |
+
+- Holding out takes longer than 0.4 s in 28% of positions, longer than 1.2 s in 22%, and never
+  longer than 5 s.
+- The boss's later moves, in 20 games played on from each position: holding out, 4 ms at most,
+  because the first search valued every position after it; win or loss only, 869 ms at most.
+- Every position a Pebble can make with 0 to 2 lines drawn, once per renumbering (12 of them),
+  takes 1.0 to 1.9 s to hold out. The longest is a pebble on the empty board.
+
+After the pebble the boss is losing in 378 of the 500 positions. From those, 20 games each
+against the careful beginner. The beginner's wins:
+
+| Boss's k | Boss holds out | Boss plays win or loss only |
+| --- | --- | --- |
+| 70% | 56.9% | 64.2% |
+| 100% | 47.4% | 59.2% |
+
+The whole bench takes about 5 minutes.
+
 ## The level bench
 
 Sim's part of the level checker and the difficulty bench
@@ -679,6 +713,7 @@ cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
 cli/build/install/cli/bin/cli bench level --first computer --your-charms snip  # prove a level, then play it with the three stand-ins (options: cli help)
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
+cli/build/install/cli/bin/cli bench pebble  # a Pebble charm mid-game against World 6's boss on 7 points: holding out's cost (about 5 minutes)
 cli/build/install/cli/bin/cli charms    # every charm but Firefly in lost 6-point positions, and as a free extra action
 cli/build/install/cli/bin/cli tricks    # each boss's announced trick against the hands the player can bring
 cli/build/install/cli/bin/cli rounds    # each launch boss round proved from the empty board, with each hand

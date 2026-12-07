@@ -71,4 +71,39 @@ class BenchTest {
         assertContains(text, "| 0-1 1-2 0-2     |")
         assertContains(text, "The longest move took")
     }
+
+    /** A pebble on the empty board, the boss to move: decision 0006's 0-1 layout, one position short (the root). */
+    @Test
+    fun aPebbleOnTheEmptyBoardIsTheOneLayoutOfDecision0006() {
+        val early = earlyPebbles(0).single()
+        assertEquals(emptyList(), early.boss + early.beginner)
+        assertEquals(688_561, early.positions)
+    }
+
+    @Test
+    fun earlyPebblesJoinRenumberings() {
+        // No lines: one position. The boss's first line: the pebble touches it or not.
+        assertEquals(3, earlyPebbles(1).size)
+    }
+
+    @Test
+    fun aPebblePositionHasOnePebbleAndTheBossToMove() {
+        val memory = sixthstone.engine.ComputerMemory()
+        repeat(20) { i ->
+            val state = pebblePosition(i.toLong(), memory)
+            assertEquals(1, state.pebbles.countOneBits())
+            assertEquals(sixthstone.engine.Player.BLUE, state.toMove)
+            assertTrue(!state.isOver)
+        }
+    }
+
+    @Test
+    fun thePebbleReportShowsEveryPart() {
+        val text = benchPebble(samples = 4, seed = 2, games = 2, earlyLines = 0)
+        assertContains(text, "4 positions, seed 2")
+        assertContains(text, "| All          |     4 |")
+        assertContains(text, "Later moves, from the same solver")
+        assertContains(text, "| -            | -                | 0-1    |")
+        assertContains(text, "| 100% |")
+    }
 }

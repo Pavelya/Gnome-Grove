@@ -384,6 +384,9 @@ hold a one-colour triangle.
   ([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)).
 - The Pebble charm needs no rule of its own. When it can't save a lost game, it sometimes turns
   it into a draw.
+- The Pebble charm can be used against a computer that holds out on 7 points. The computer then
+  holds out within a time limit, and plays win or loss only for a move when the search runs out of
+  time ([decision 0011](decisions/0011-holding-out-after-a-pebble-on-7-points.md)).
 - The level checker (G-06) reports each level's draw rate, so a layout that draws too often is
   caught before release.
 
@@ -571,7 +574,7 @@ must exist in some form.
 | `start` | Lines already drawn when the level begins: the player's, the computer's, the pebbles', as point pairs |
 | `fogged` | Computer lines whose owner the player can't see |
 | `computer.bestMoveShare`, `computer.earlyBestMoveShare` | The k dial, for the whole game and its first third |
-| `computer.holdsOut` | On for bosses and World 8: when losing, the computer puts the loss off as long as it can (decision 0005). Never with pebbles on 7 points (decision 0006) |
+| `computer.holdsOut` | On for bosses and World 8: when losing, the computer puts the loss off as long as it can (decision 0005). Never with start pebbles on 7 points (decision 0006); a Pebble charm during the game is decision 0011 |
 | `computer.charms` | Charms the computer may use, and when its boss script allows |
 | `player.charmSlots`, `player.giftedCharms` | How many charms the player brings, and any the level hands over |
 | `dangerWarning` | On, off, or the player's setting |
