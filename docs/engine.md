@@ -570,29 +570,27 @@ puts a pebble on a random free path. From each position, one game to the end at 
 at k = 100%, the boss searching at most 1.2 s a move, with a new memory, as when it meets its
 first pebble. Times in ms, at k = 100%:
 
-| Lines drawn | Games | First move: median | 90% | Longest | Later moves: longest | Win or loss only: 0 moves | 1 | 2 or more |
+| Lines drawn | Games | First move: median | 90% | Longest | Later moves: longest | Win or loss only: 0 moves | 1 | 2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 to 3 | 124 | 1,200 | 1,201 | 1,539 | 1,446 | 18 | 101 | 5 |
-| 4 to 7 | 102 | 149 | 768 | 1,328 | 606 | 98 | 4 | 0 |
-| 8 to 11 | 115 | 4 | 12 | 54 | 1 | 115 | 0 | 0 |
-| 12 to 21 | 159 | 2 | 2 | 12 | 0 | 159 | 0 | 0 |
-| All | 500 | 9 | 1,201 | 1,539 | 1,446 | 390 | 105 | 5 |
+| 0 to 3 | 124 | 1,200 | 1,201 | 1,201 | 1,201 | 17 | 106 | 1 |
+| 4 to 7 | 102 | 148 | 782 | 1,201 | 11 | 101 | 1 | 0 |
+| 8 to 11 | 115 | 4 | 12 | 20 | 0 | 115 | 0 | 0 |
+| 12 to 21 | 159 | 2 | 2 | 13 | 0 | 159 | 0 | 0 |
+| All | 500 | 9 | 1,201 | 1,201 | 1,201 | 392 | 107 | 1 |
 
-- At k = 70% the boss plays win or loss only for no move in 412 games, one in 86, two or more in
-  2. The longest move takes 1,262 ms.
+- At k = 70% the boss plays win or loss only for no move in 410 games and one in 90. The longest
+  move takes 1,202 ms.
 - From 8 lines drawn on, the search always finishes within the first move.
 - A pebble in the first 3 lines almost always costs one move win or loss only: the search there
-  takes about 1.9 s, more than one move's limit. Now and then it costs more, when the boss's
+  takes about 1.9 s, more than one move's limit. Now and then it costs two, when the boss's two
   moves don't leave the search enough time.
-- Almost every move keeps to the limit: most of the longest take 1.2 s and a few ms. A few take
-  longer, a different few in each run of the bench, and replaying the same games did not repeat
-  them.
 - The bench's targets, over all 1,012 games (both k and the 12 earliest positions, each played
-  once at k = 100%): every boss move under 1.3 s in at least 99% of games (99.7%), at most one move
-  win or loss only in at least 99% (99.3%), and never more than two (one game had 3). The machine
-  was busy with other work during this run, which slows the search, and with it how often the
-  search finishes in time.
-- The beginner wins 46.2% of the games at k = 70%, 33.4% at k = 100%.
+  once at k = 100%): every boss move under 1.3 s in at least 99% of games (100%), at most one move
+  win or loss only in at least 99% (99.9%), and never more than two (at most 2).
+- The times depend on the machine being free. On a busy machine some moves run past 1.3 s (up to
+  3.5 s in one run), and a slower search finishes in time less often: one game had 3 moves win
+  or loss only.
+- The beginner wins 46.0% of the games at k = 70%, 33.4% at k = 100%.
 
 The whole bench takes about 7 minutes.
 
