@@ -1,5 +1,7 @@
 package sixthstone.engine
 
+import kotlin.time.TimeMark
+
 /** How a game ends with perfect play, for the side to move. */
 enum class Outcome {
     WIN,
@@ -111,6 +113,9 @@ class Solver(val board: Board) {
 class OutcomeSearch internal constructor(
     val board: Board,
     private val key: (mine: Int, theirs: Int, pebbles: Int) -> Long,
+    // A value search's memory under the same key, read before searching: a value's code
+    // ([Value.encode]) for a position it has valued, or -1.
+    private val known: ((key: Long) -> Int)? = null,
 ) {
     constructor(board: Board) : this(board, ::rawKey)
 
@@ -130,8 +135,10 @@ class OutcomeSearch internal constructor(
 
     private fun search(mine: Int, theirs: Int, pebbles: Int): Int {
         val key = key(mine, theirs, pebbles)
-        val known = memo[key]
-        if (known >= 0) return known
+        val remembered = memo[key]
+        if (remembered >= 0) return remembered
+        val valued = known?.invoke(key) ?: -1
+        if (valued >= 0) return valued shr 5
         val free = board.allLines and (mine or theirs or pebbles).inv()
         var result = Outcome.LOSS.ordinal
         if (free == 0) {
@@ -160,22 +167,52 @@ class OutcomeSearch internal constructor(
 /**
  * The search behind [Solver] and [FoldedSolver]. [key] names a position in the memory; the folded
  * solver's key folds the relabellings of the points into one.
+ *
+ * A search can be given a time limit ([within]). It stops when the limit passes, and every
+ * position it valued before then stays in memory: a position is stored only once its value is
+ * known, so the next search carries on from there and values nothing twice.
  */
 internal class Search(val board: Board, private val key: (mine: Int, theirs: Int, pebbles: Int) -> Long) {
     private val memo = LongByteMap()
+    private var deadline: TimeMark? = null
+    private var sinceCheck = 0
 
     val size: Int get() = memo.size
+
+    /** The value's code ([Value.decode]) for the position with this key, if in memory, else -1. */
+    fun known(key: Long): Int = memo[key]
 
     /** Calls [action] with every key in memory and its value's code ([Value.decode]). */
     inline fun forEach(action: (key: Long, code: Int) -> Unit) = memoForIteration().forEach(action)
 
     @PublishedApi internal fun memoForIteration(): LongByteMap = memo
 
+    /**
+     * Runs [block], which searches, until [deadline] passes: its result, or null if time ran out
+     * first. Positions already in memory cost no time, so with a deadline already passed the
+     * block still answers from memory, but values nothing new.
+     */
+    fun <T> within(deadline: TimeMark, block: () -> T): T? {
+        this.deadline = deadline
+        sinceCheck = 0
+        return try {
+            block()
+        } catch (_: OutOfTime) {
+            null
+        } finally {
+            this.deadline = null
+        }
+    }
+
     /** The value's code ([Value.decode]) for the side to move. */
     fun search(mine: Int, theirs: Int, pebbles: Int): Int {
         val k = key(mine, theirs, pebbles)
         val known = memo[k]
         if (known >= 0) return known
+        // The clock is read at the first new position, then once every CHECK_EVERY, so reading
+        // it costs next to nothing.
+        val deadline = deadline
+        if (deadline != null && sinceCheck++ % CHECK_EVERY == 0 && deadline.hasPassedNow()) throw OutOfTime
         val free = board.allLines and (mine or theirs or pebbles).inv()
         val result = if (free == 0) {
             Value(Outcome.DRAW, 0).encode()
@@ -207,6 +244,13 @@ internal class Search(val board: Board, private val key: (mine: Int, theirs: Int
         }
         memo[k] = result
         return result
+    }
+
+    // Thrown through the search when time runs out; without a stack trace, which would cost more.
+    private object OutOfTime : RuntimeException(null, null, false, false)
+
+    private companion object {
+        const val CHECK_EVERY = 256
     }
 }
 

@@ -26,7 +26,9 @@ fun solve(points: Int, pebbles: List<Line> = emptyList()): String {
     val pebbleMask = board.maskOf(pebbles)
     val folded = FoldedSolver(board)
     val (value, foldedSeconds) = timed { folded.value(0, 0, pebbleMask) }
-    val (_, foldedOutcomeSeconds) = timed { folded.outcome(0, 0, pebbleMask) }
+    // A solver of its own: the outcome search takes what a value search has valued.
+    val foldedOutcomes = FoldedSolver(board)
+    val (_, foldedOutcomeSeconds) = timed { foldedOutcomes.outcome(0, 0, pebbleMask) }
     val on = if (pebbles.isEmpty()) "" else " with pebbles on ${pebbles.joinToString(" ")}"
     val lines = mutableListOf(
         "$points points, ${board.lineCount} lines$on: ${resultText(value.outcome)} with perfect play (for the first player: $value lines)",
@@ -41,7 +43,7 @@ fun solve(points: Int, pebbles: List<Line> = emptyList()): String {
         val (_, seconds) = timed { solver.value(0, 0, pebbleMask) }
         lines += "Full search, every value with lines to the end:    ${count(solver.positionsSearched)} positions, ${seconds(seconds)}"
     }
-    lines += "Reference search, relabellings folded:             ${count(folded.outcomePositions)} positions, ${seconds(foldedOutcomeSeconds)}"
+    lines += "Reference search, relabellings folded:             ${count(foldedOutcomes.outcomePositions)} positions, ${seconds(foldedOutcomeSeconds)}"
     val unfolded = if (pebbles.isEmpty()) " (${count(folded.unfoldedValuePositions())} before folding)" else ""
     lines += "Full search, relabellings folded:                  ${count(folded.valuePositions)} positions$unfolded, ${seconds(foldedSeconds)}"
     return lines.joinToString("\n")

@@ -3,6 +3,10 @@ package sixthstone.engine
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
 
 /** Folding the relabellings, and the 7-point facts in decision 0006. */
 class FoldedSolverTest {
@@ -231,8 +235,12 @@ class FoldedSolverTest {
         assertEquals(Value(Outcome.LOSS, 19), folded.value(GameSettings(points = 7).newGame()))
         assertEquals(77_608, folded.valuePositions)
         assertEquals(359_421_531L, folded.unfoldedValuePositions())
+        // A new solver: the outcome search takes what the value search has valued, so after it, it searches nothing.
+        val outcomes = FoldedSolver(Board.of(7))
+        assertEquals(Outcome.LOSS, outcomes.outcome(0, 0))
+        assertEquals(24_242, outcomes.outcomePositions)
         assertEquals(Outcome.LOSS, folded.outcome(0, 0))
-        assertEquals(24_242, folded.outcomePositions)
+        assertEquals(0, folded.outcomePositions)
         assertEquals(243_895, folded.everyPositionCount())
     }
 
@@ -288,4 +296,27 @@ class FoldedSolverTest {
 
     private fun renumber(board: Board, permutation: IntArray, mask: Int): Int =
         board.maskOf(board.linesIn(mask).map { Line.between(permutation[it.a], permutation[it.b]) })
+
+    /** A search with a time limit stops when it passes, and keeps what it valued for the next one. */
+    @Test
+    fun aSearchStoppedByItsTimeLimitCarriesOn() {
+        val state = GameSettings(points = 7, pebbles = lines("0-1")).newGame().play("2-3 0-2 4-5 1-6 3-5")
+        val solver = FoldedSolver(Board.of(7))
+        assertNull(solver.lineValues(state, TimeSource.Monotonic.markNow()))
+        assertEquals(0, solver.valuePositions, "A passed limit values nothing new")
+        var calls = 0
+        var values: Map<Line, Value>? = null
+        while (values == null) {
+            val before = solver.valuePositions
+            values = solver.lineValues(state, TimeSource.Monotonic.markNow() + 5.milliseconds)
+            calls++
+            assertTrue(values != null || solver.valuePositions > before, "No progress in call $calls")
+        }
+        assertTrue(calls > 1, "Finished within 5 ms")
+        val fresh = FoldedSolver(Board.of(7))
+        assertEquals(fresh.lineValues(state), values)
+        assertEquals(fresh.valuePositions, solver.valuePositions)
+        // Once finished, a passed limit answers from memory.
+        assertEquals(values, solver.lineValues(state, TimeSource.Monotonic.markNow()))
+    }
 }

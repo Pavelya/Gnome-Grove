@@ -2,11 +2,13 @@ package sixthstone.engine
 
 import kotlin.random.Random
 import kotlin.test.Test
-import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 class ComputerTest {
     private val perfect = ComputerSettings(1.0)
@@ -233,19 +235,87 @@ class ComputerTest {
         assertEquals(computer.move(state), computer.move(state))
     }
 
-    /** Decision 0006: a 7-point level that holds out has no pebbles. */
+    /** Decision 0011: a Pebble charm mid-game on 7 points doesn't stop a computer that holds out. */
     @Test
-    fun holdingOutWithPebblesOnSevenPointsIsRefused() {
-        val holdsOut = Computer(ComputerSettings(0.5, holdsOut = true), 0)
-        val pebbles = GameSettings(points = 7, pebbles = lines("0-1")).newGame()
-        for (call in listOf({ holdsOut.move(pebbles) }, { holdsOut.bestLines(pebbles) })) {
-            val error = assertFailsWith<IllegalArgumentException> { call() }
-            assertContains(error.message.orEmpty(), "decision 0006")
+    fun aComputerThatHoldsOutPlaysOnAfterAPebbleOnSevenPoints() {
+        for (seed in 0L until 3L) {
+            val random = Random(seed)
+            val computer = Computer(ComputerSettings(1.0, holdsOut = true), seed, holdOutTimeLimit = 1.2.seconds)
+            var state = GameSettings(points = 7, charms = mapOf(Player.RED to listOf(Charm.PEBBLE))).newGame()
+            var redTurns = 0
+            while (!state.isOver) {
+                val action = when {
+                    state.toMove == Player.BLUE -> computer.move(state)
+                    // The pebble lands on red's third turn, 4 lines into the game.
+                    redTurns++ == 2 -> Action.Pebble(state.freeLines().random(random))
+                    else -> carefulMove(state, random)
+                }
+                state = state.apply(action).state
+            }
+            assertEquals(1, state.pebbles.countOneBits())
+            assertTrue(computer.winOrLossOnlyMoves <= 1, "${computer.winOrLossOnlyMoves} moves win or loss only")
         }
-        // Without pebbles, or with pebbles on a smaller board, holding out plays.
-        holdsOut.move(GameSettings(points = 7).newGame().play("0-1"))
-        holdsOut.move(GameSettings(points = 6, pebbles = lines("0-1")).newGame())
-        Computer(perfect, 0).move(pebbles)
+    }
+
+    /** Decision 0011: with no time left to hold out, the computer plays as one that doesn't hold out. */
+    @Test
+    fun withATimeLimitOfZeroTheComputerPlaysWinOrLossOnly() {
+        for (seed in 0L until 20L) {
+            val state = pebbledPosition(seed, linesBefore = 2 + seed.toInt() % 8)
+            val zero = Computer(ComputerSettings(1.0, holdsOut = true), seed, holdOutTimeLimit = Duration.ZERO)
+            assertEquals(Computer(perfect, seed).move(state), zero.move(state), "$state")
+            assertEquals(1, zero.winOrLossOnlyMoves)
+        }
+    }
+
+    /** Decision 0011: with no time limit, the computer holds out after a pebble as on every other board. */
+    @Test
+    fun withNoTimeLimitTheComputerHoldsOutAfterAPebble() {
+        var losing = 0
+        var shorter = 0
+        for (seed in 0L until 20L) {
+            val state = pebbledPosition(seed, linesBefore = 6 + seed.toInt() % 6)
+            val computer = Computer(ComputerSettings(1.0, holdsOut = true), seed)
+            val values = FoldedSolver(Board.of(7)).lineValues(state)
+            val expected = holdingOutLines(state, values)
+            val random = Random(Computer.mix(seed, state.history.size.toLong())).also { it.nextDouble() }
+            assertEquals(Action.Draw(expected.random(random)), computer.move(state), "$state")
+            assertEquals(expected, computer.bestLines(state))
+            assertEquals(0, computer.winOrLossOnlyMoves)
+            val safe = state.safeLines(state.toMove)
+            if (safe.isNotEmpty() && safe.none { values.getValue(it).outcome != Outcome.LOSS }) {
+                losing++
+                if (expected.size < safe.size) shorter++
+            }
+        }
+        assertTrue(losing >= 3 && shorter >= 1, "Losing in $losing positions, a sooner loss in $shorter")
+    }
+
+    /**
+     * Decision 0011: a search stopped by the time limit keeps what it valued, so the computer holds
+     * out again once enough moves have searched, here the same move asked again and again.
+     */
+    @Test
+    fun aStoppedSearchCarriesOnAtTheNextMove() {
+        val state = pebbledPosition(1, linesBefore = 3)
+        val computer = Computer(ComputerSettings(1.0, holdsOut = true), 1, holdOutTimeLimit = 20.milliseconds)
+        var asks = 0
+        while (true) {
+            val before = computer.winOrLossOnlyMoves
+            val move = computer.move(state)
+            asks++
+            if (computer.winOrLossOnlyMoves == before) {
+                assertEquals(Computer(ComputerSettings(1.0, holdsOut = true), 1).move(state), move)
+                break
+            }
+            assertTrue(asks < 1_000, "The search never finished")
+        }
+        assertTrue(asks > 1, "The search finished within 20 ms; pick an earlier position")
+    }
+
+    @Test
+    fun aTimeLimitIsZeroOrMore() {
+        assertFailsWith<IllegalArgumentException> { Computer(perfect, 0, holdOutTimeLimit = (-1).milliseconds) }
     }
 
     /** Decision 0005 on 7 points: losing, a computer that holds out puts the loss off as long as possible. */
@@ -400,6 +470,36 @@ class ComputerTest {
                 if (!state.isOver) state = state.apply(carefulMove(state, random)).state
             }
             if (!state.isOver) return state
+        }
+    }
+
+    /**
+     * A 7-point position after red, holding a Pebble, puts a pebble on a random free path, from a
+     * game of careful random lines after [linesBefore] lines. Blue, the computer, is to move.
+     */
+    private fun pebbledPosition(seed: Long, linesBefore: Int): GameState {
+        val random = Random(Computer.mix(seed, 11))
+        while (true) {
+            var state = GameSettings(
+                points = 7,
+                first = if (linesBefore % 2 == 0) Player.RED else Player.BLUE,
+                charms = mapOf(Player.RED to listOf(Charm.PEBBLE)),
+            ).newGame()
+            repeat(linesBefore) { if (!state.isOver) state = state.apply(carefulMove(state, random)).state }
+            if (state.isOver || state.freeLines().size < 2) continue
+            check(state.toMove == Player.RED)
+            state = state.apply(Action.Pebble(state.freeLines().random(random))).state
+            if (!state.isOver) return state
+        }
+    }
+
+    // The holding-out best lines from every free line's value, as the computer picks them.
+    private fun holdingOutLines(state: GameState, values: Map<Line, Value>): List<Line> {
+        val safe = state.safeLines(state.toMove).ifEmpty { return state.freeLines() }
+        val best = safe.map(values::getValue).reduce { a, b -> if (b.betterThan(a)) b else a }
+        return safe.filter { line ->
+            val value = values.getValue(line)
+            if (best.outcome == Outcome.LOSS) value == best else value.outcome == best.outcome
         }
     }
 
