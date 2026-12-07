@@ -322,10 +322,95 @@ Snip, a Gnome, Snip and Gnome, or two Snips:
   the player wins moving second.
 
 So unannounced, the Gnome Gang (two or more moves a round) and Magpie (two or three lines) beat a
-player with one charm from either side. Whether announcing gives the player those rounds back
-needs a search that knows about announcements.
+player with one charm from either side. Whether announcing gives the player those rounds back is
+in [Measured: the boss rounds](#measured-the-boss-rounds).
 
 The whole bench, 53 hands and 70 bounds, takes about 38 s.
+
+### Searching a boss round
+
+`AnnouncedSolver(board, script)` proves a whole boss round: `CharmSolver`'s search, with the
+boss's trick announced one turn ahead. `outcome(state, boss)` gives win, loss or draw for the side
+to move, from the start of a round of `script`. It doesn't count lines to the end: stopping at the
+first winning choice makes it fast.
+
+**The script.** `BossScript(charm, uses, every, opponentsLinesOnly)` is a limit on the trick, not
+a timetable. The boss picks when to use it and on what, within the limit, so a round it proves won
+is won against any boss that keeps to the script.
+
+- `uses`: how many times a round, or none for no limit.
+- `every`: counted in the boss's own turns. The trick comes on the boss's `every`th turn of the
+  round at the earliest, and each later use at least `every` turns after the one before. 1 means
+  any turn.
+- `opponentsLinesOnly`: a Gnome that moves only the player's lines, as the Gnome Gang's does.
+
+**Announcing.** On a turn the boss draws a line, it may announce the trick, with a mark on a
+target that is legal once that line is drawn. Using an ordinary charm announces nothing. On its
+next turn the boss uses the trick on the mark instead of a line. The player answers on the turn
+between, knowing the mark.
+
+- **A broken mark fizzles**
+  ([decision 0009](decisions/0009-a-broken-mark-fizzles.md)): if the player's answer makes the
+  mark illegal, the trick is spent and the boss draws a line instead. A player's Twin Spin, which
+  doubles the boss's turn, makes it fizzle too. A use that fizzles counts as a use.
+- The boss may announce again with the line it draws when a trick fizzles, if the script allows.
+- Ordinary charms in either hand are used as `CharmSolver` uses them, unannounced. The boss's hand
+  can't hold a charm of its trick's kind.
+
+Positions with no mark pending are remembered and folded as `CharmSolver` folds them. Positions
+with a mark pending are searched each time they are met; each is one turn away from a remembered one.
+
+**Checks.** Tests compare the search with `CharmSolver` when the script allows no use, on 4, 5 and
+6 points with charms in both hands. They also compare it with the same rules written a second way
+in the test, through `GameState` alone, counting the boss's turns one by one: on 4 and 5 points,
+with Snip, Gnome, Magpie and Pebble as tricks and in hand. Announcing never helps the boss: against
+a boss holding as many unannounced charms as its trick has uses, the player never does better.
+
+### Measured: the boss rounds
+
+From `cli rounds`, on 6 points: each launch boss's round from the empty board, against each hand
+the player can bring (the hands of [Measured: the boss tricks](#measured-the-boss-tricks)). The
+player's result with perfect play by both sides. The boss is at full strength: it uses its trick
+whenever and wherever is best for it, within its script. The scripts, from
+[`design/worlds.md`](design/worlds.md):
+
+| World | Boss | Rounds | Script |
+| --- | --- | --- | --- |
+| 1 | Thistle | Every round, and the mini-boss | 1 Snip of its own lines |
+| 3 | Gnome Gang | Rounds 1 and 2 | A Gnome on one of the player's lines, every 4th turn |
+| 3 | Gnome Gang | Round 3 | The same, every 3rd turn |
+| 4 | Magpie | Rounds 1 and 2 | 2 Magpies |
+| 4 | Magpie | Round 3 | 3 Magpies |
+
+"Every 4th turn" counts the boss's own turns: its first move on turn 4 at the earliest, then
+turns 8, 12 and so on at the earliest.
+
+| World | Boss | Rounds | Player's hand | Player first | Player second |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Thistle | Every round | None | Loss | Loss |
+| 1 | Thistle | Every round | Snip | Loss | Win |
+| 3 | Gnome Gang | Rounds 1 and 2 | None | Loss | Loss |
+| 3 | Gnome Gang | Rounds 1 and 2 | Snip | Win | Win |
+| 3 | Gnome Gang | Round 3 | None | Loss | Loss |
+| 3 | Gnome Gang | Round 3 | Snip | Win | Win |
+| 4 | Magpie | Rounds 1 and 2 | None | Loss | Loss |
+| 4 | Magpie | Rounds 1 and 2 | Snip | Loss | Loss |
+| 4 | Magpie | Rounds 1 and 2 | Gnome | Loss | Loss |
+| 4 | Magpie | Round 3 | None | Loss | Loss |
+| 4 | Magpie | Round 3 | Snip | Loss | Loss |
+| 4 | Magpie | Round 3 | Gnome | Loss | Loss |
+
+- **With no charm, every round is lost** from either side, as the single announcements in
+  [Measured: the boss tricks](#measured-the-boss-tricks) suggest.
+- **Thistle against the Snip of [decision 0008](decisions/0008-thistle-fights-give-a-snip.md)** is
+  Snip against Snip: the player wins moving second, as in Sim without charms.
+- **The Gnome Gang loses to a Snip from either side, in every round.** It can move only the
+  player's lines, and the player sees each move a turn ahead. Unannounced and free to move any
+  line, two Gnome uses beat a Snip from either side.
+- **Magpie wins every round against every hand the player can bring, from either side.** Two lines
+  a round are already too many for one charm, even announced.
+
+The whole command takes under 1 s on an Apple M1 with JDK 21. A test pins every result above.
 
 ## The computer
 
@@ -593,6 +678,7 @@ cli/build/install/cli/bin/cli bench level --first computer --your-charms snip  #
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
 cli/build/install/cli/bin/cli charms    # every charm but Firefly in lost 6-point positions, and as a free extra action
 cli/build/install/cli/bin/cli tricks    # each boss's announced trick against the hands the player can bring
+cli/build/install/cli/bin/cli rounds    # each launch boss round proved from the empty board, with each hand
 cli/build/install/cli/bin/cli puzzles   # every daily puzzle of each kind, and the list made from them
 cli/build/install/cli/bin/cli puzzles --write engine/src/main/resources/sixthstone/engine/puzzles.txt  # write the list
 ```

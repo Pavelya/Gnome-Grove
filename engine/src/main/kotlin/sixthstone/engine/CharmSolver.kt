@@ -149,33 +149,12 @@ class CharmSolver(val board: Board, private val plain: FoldedSolver = FoldedSolv
         return best
     }
 
-    // The hands of [state], seen from the side to move: 3 bits per charm count, the mover's from
-    // bit 0, the other side's from bit SIDE_BITS, then the Twin Spin lines left at TWIN_SHIFT.
-    private fun hands(state: GameState): Long {
-        var snips = 0
-        var hands = 0L
-        for ((side, player) in listOf(state.toMove, state.toMove.opponent).withIndex()) {
-            val hand = state.charmsInHand(player)
-            for (charm in Charm.entries) {
-                val slot = slotOf(charm) ?: continue
-                var count = hand.count { it == charm }
-                if (charm == Charm.SNOOZE) count = if (state.hasSnoozed(player)) 0 else minOf(count, 1)
-                require(count <= MAX_COUNT) { "The solver takes up to $MAX_COUNT of one charm in a hand, not $count" }
-                if (charm == Charm.SNIP) snips += count
-                hands = hands or (count.toLong() shl (side * SIDE_BITS + slot * COUNT_BITS))
-            }
-        }
-        // Each Snip can add a line to draw, and lines to the end must stay under 32.
-        require(state.freeMask.countOneBits() + snips < 32) { "Too many Snips to search: $snips" }
-        return withTwin(hands, state.twinSpinLines)
-    }
-
     private fun requireBoard(state: GameState) {
         require(state.board == board) { "This solver is for $board, not ${state.board}" }
         require(!state.isOver) { "The game is over: $state" }
     }
 
-    private companion object {
+    internal companion object {
         // The charm slots in a hand. Firefly has none: it changes nothing on the board.
         const val SNIP = 0
         const val GNOME = 1
@@ -192,6 +171,27 @@ class CharmSolver(val board: Board, private val plain: FoldedSolver = FoldedSolv
 
         val DRAW_IN_0 = Value(Outcome.DRAW, 0).encode()
         val LOSS_IN_1 = Value(Outcome.LOSS, 1).encode()
+
+        // The hands of [state], seen from the side to move: 3 bits per charm count, the mover's from
+        // bit 0, the other side's from bit SIDE_BITS, then the Twin Spin lines left at TWIN_SHIFT.
+        fun hands(state: GameState): Long {
+            var snips = 0
+            var hands = 0L
+            for ((side, player) in listOf(state.toMove, state.toMove.opponent).withIndex()) {
+                val hand = state.charmsInHand(player)
+                for (charm in Charm.entries) {
+                    val slot = slotOf(charm) ?: continue
+                    var count = hand.count { it == charm }
+                    if (charm == Charm.SNOOZE) count = if (state.hasSnoozed(player)) 0 else minOf(count, 1)
+                    require(count <= MAX_COUNT) { "The solver takes up to $MAX_COUNT of one charm in a hand, not $count" }
+                    if (charm == Charm.SNIP) snips += count
+                    hands = hands or (count.toLong() shl (side * SIDE_BITS + slot * COUNT_BITS))
+                }
+            }
+            // Each Snip can add a line to draw, and lines to the end must stay under 32.
+            require(state.freeMask.countOneBits() + snips < 32) { "Too many Snips to search: $snips" }
+            return withTwin(hands, state.twinSpinLines)
+        }
 
         fun slotOf(charm: Charm): Int? = when (charm) {
             Charm.SNIP -> SNIP
