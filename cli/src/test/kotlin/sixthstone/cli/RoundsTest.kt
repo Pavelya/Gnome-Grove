@@ -51,11 +51,27 @@ class RoundsTest {
         assertEquals(WIN to WIN, result(Trick.GNOME_GANG, "Round 3", "snip"))
     }
 
-    /** G-17: Magpie's two lines a round, three in round 3, beat every hand the player can bring, from either side. */
+    /** Decision 0010: a Gnome wins every Magpie round from either side. */
     @Test
-    fun magpieBeatsEveryHand() {
-        for (rounds in listOf("Rounds 1 and 2", "Round 3")) {
-            for (hand in listOf("snip", "gnome")) assertEquals(LOSS to LOSS, result(Trick.MAGPIE, rounds, hand), "$rounds, $hand")
+    fun magpieAgainstAGnome() {
+        assertEquals(WIN to WIN, result(Trick.MAGPIE, "Rounds 1 and 2", "gnome"))
+        assertEquals(WIN to WIN, result(Trick.MAGPIE, "Round 3", "gnome"))
+    }
+
+    /** Decision 0010: a Snip wins Magpie's single line moving second, but not round 3's two. */
+    @Test
+    fun magpieAgainstASnip() {
+        assertEquals(LOSS to WIN, result(Trick.MAGPIE, "Rounds 1 and 2", "snip"))
+        assertEquals(LOSS to LOSS, result(Trick.MAGPIE, "Round 3", "snip"))
+    }
+
+    /** start-here's "Settled gaps": every launch round is won moving second with some hand the player can bring. */
+    @Test
+    fun everyLaunchRoundCanBeWonMovingSecond() {
+        for (round in LAUNCH_ROUNDS) {
+            val hands = round.trick.hands.map { if (it.isEmpty()) "none" else it.joinToString(" + ") { c -> c.text } }
+            // Thistle's fights hand over a Snip (decision 0008), so its rounds are proved with one.
+            assertTrue(hands.any { result(round.trick, round.rounds, it).second == WIN }, "$round")
         }
     }
 
