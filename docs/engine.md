@@ -598,7 +598,7 @@ The whole bench takes about 7 minutes.
 
 Sim's part of the level checker and the difficulty bench
 ([decision 0004](decisions/0004-poc-go-without-a-human-test.md)). The level file, the CI check of
-every level, stars and boss rounds come from the core after G-30; G-19 joins them to this code.
+every level, stars and boss rounds come from the core after the move into the series repository; G-19 joins them to this code.
 
 **The input** is `LevelSetup`, a plain Kotlin value with Sim's level fields: points, who draws
 first, the player's and the computer's start lines, pebbles, fogged computer lines, the
