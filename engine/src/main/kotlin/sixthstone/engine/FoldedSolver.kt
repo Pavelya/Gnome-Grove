@@ -1,5 +1,7 @@
 package sixthstone.engine
 
+import kotlin.time.TimeMark
+
 /**
  * The exact solver with the relabellings of the points folded into one: a position and every
  * renumbering of it share one place in memory. It answers the same as [Solver] and
@@ -17,10 +19,16 @@ class FoldedSolver(val board: Board) {
     internal val foldedKey = { mine: Int, theirs: Int, pebbles: Int ->
         (if (pebbles == 0) null else pebbleFolding(pebbles))?.key(mine, theirs) ?: folding.key(mine, theirs, pebbles)
     }
-    private val outcomes = OutcomeSearch(board, foldedKey)
     internal val values = Search(board, foldedKey)
 
-    /** How many folded positions [outcome] has met so far. */
+    // Both searches use one key, so the outcome search takes the result of any position the
+    // value search has valued, instead of searching it again.
+    private val outcomes = OutcomeSearch(board, foldedKey, values::known)
+
+    /**
+     * How many folded positions [outcome] has searched so far. Positions [value] had already
+     * valued don't count: the outcome search takes their result from it.
+     */
     val outcomePositions: Int get() = outcomes.positionsSearched
 
     /** How many folded positions [value] has valued so far. */
@@ -56,6 +64,12 @@ class FoldedSolver(val board: Board) {
             }
         }
     }
+
+    /**
+     * [lineValues], or null if [deadline] passes before the search behind it finishes. Every
+     * position valued before then stays in memory, so asking again carries on where this stopped.
+     */
+    fun lineValues(state: GameState, deadline: TimeMark): Map<Line, Value>? = values.within(deadline) { lineValues(state) }
 
     /**
      * Every free line of [state] and the result of drawing it, for the side to move: win, loss or

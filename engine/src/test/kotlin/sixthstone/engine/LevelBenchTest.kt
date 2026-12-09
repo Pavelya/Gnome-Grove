@@ -276,8 +276,7 @@ class LevelBenchTest {
         assertFailsWith<IllegalArgumentException> {
             LevelSetup(points = 7, pebbles = lines("0-1"), computer = ComputerSettings(1.0, holdsOut = true))
         }
-        assertFailsWith<IllegalArgumentException> {
-            LevelSetup(points = 7, playerCharms = listOf(Charm.PEBBLE), computer = ComputerSettings(1.0, holdsOut = true))
-        }
+        // A Pebble charm is allowed: the computer holds out within a time limit (decision 0011).
+        LevelSetup(points = 7, playerCharms = listOf(Charm.PEBBLE), computer = ComputerSettings(1.0, holdsOut = true))
     }
 }

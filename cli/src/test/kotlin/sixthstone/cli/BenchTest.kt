@@ -72,12 +72,19 @@ class BenchTest {
         assertContains(text, "The longest move took")
     }
 
-    /** A pebble on the empty board, the boss to move: decision 0006's 0-1 layout, one position short (the root). */
+    /** A pebble on the empty board, the boss to move: the slowest position a Pebble can make. */
     @Test
-    fun aPebbleOnTheEmptyBoardIsTheOneLayoutOfDecision0006() {
+    fun aPebbleOnTheEmptyBoardIsTheOnlyPositionWithNoLines() {
         val early = earlyPebbles(0).single()
         assertEquals(emptyList(), early.boss + early.beginner)
-        assertEquals(688_561, early.positions)
+    }
+
+    /** With no time to search, the boss plays win or loss only for its first move, then holds out again. */
+    @Test
+    fun aPebbleGameCountsTheMovesPlayedWinOrLossOnly() {
+        val position = pebblePosition(3, sixthstone.engine.ComputerMemory())
+        assertEquals(0, playOnAfterPebble(position, 1.0, 3, kotlin.time.Duration.INFINITE).winOrLossOnly)
+        assertTrue(playOnAfterPebble(position, 1.0, 3, kotlin.time.Duration.ZERO).winOrLossOnly >= 1)
     }
 
     @Test
@@ -99,11 +106,14 @@ class BenchTest {
 
     @Test
     fun thePebbleReportShowsEveryPart() {
-        val text = benchPebble(samples = 4, seed = 2, games = 2, earlyLines = 0)
+        val text = benchPebble(samples = 4, seed = 2, earlyLines = 0)
         assertContains(text, "4 positions, seed 2")
+        assertContains(text, "k = 70%:")
+        assertContains(text, "k = 100%:")
         assertContains(text, "| All          |     4 |")
-        assertContains(text, "Later moves, from the same solver")
         assertContains(text, "| -            | -                | 0-1    |")
-        assertContains(text, "| 100% |")
+        assertContains(text, "Games with every boss move under 1,300 ms:")
+        assertContains(text, "Games with at most one move played win or loss only:")
+        assertContains(text, "The most moves played win or loss only in one game:")
     }
 }

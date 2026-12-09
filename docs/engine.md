@@ -417,8 +417,9 @@ The whole command takes about 1 s on an Apple M1 with JDK 21. A test pins every 
 
 ## The computer
 
-`Computer(settings, seed)` plays one side. `move(state)` gives its action at once; the 400 to
-1,200 ms of "thinking" on screen is the app's job.
+`Computer(settings, seed)` plays one side. `move(state)` gives its action at once, or within its
+time limit when it holds out with pebbles on 7 points (below); the 400 to 1,200 ms of "thinking"
+on screen is the app's job.
 
 **Memory.** A computer's solvers, and every position they have valued, live in a `ComputerMemory`
 that lasts as long as the computer, so the app keeps one computer for the session. Its first move
@@ -451,16 +452,42 @@ with the switch off.
 4 and 5 points, where a whole game is 11,793 positions or fewer. The computer sees through fog and
 doesn't use charms.
 
-**7 points with pebbles.** The computer knows only win, loss or draw, which is all a best line
-needs when it doesn't hold out. To pick a line there, it tries its safe lines in a random order and
+**7 points with pebbles.** A computer that doesn't hold out knows only win, loss or draw there,
+which is all a best line needs. To pick a line, it tries its safe lines in a random order and
 stops at the first that wins. That picks each winning line as often as choosing among all of them
 would, but proves only one, which takes about half the time. If no line wins, it takes the first
 that draws, else the first safe line. `bestLines`, which lists every best line, still proves them
-all. A computer that holds out refuses 7 points with pebbles, with a message naming decision 0006:
-holding out needs lines to the end, which take seconds to search there.
+all. This is "win or loss only".
+
+A computer that holds out needs lines to the end, which can take seconds to search after a pebble
+lands early in the game. A 7-point level that holds out has no start pebbles
+([decision 0006](decisions/0006-seven-points-solved-and-searched-in-play.md)), but a Pebble charm
+can put one down during the game. Then the computer holds out within a time limit
+([decision 0011](decisions/0011-holding-out-after-a-pebble-on-7-points.md)):
+
+- `Computer(settings, seed, memory, holdOutTimeLimit)` sets the limit for one move. The app gives
+  1.2 s, the top of the thinking shown on screen. The default is no limit, so tests and benches
+  play exactly.
+- The search stops when the limit passes. Every position it valued stays in memory, so the next
+  move carries on from there. A position goes into memory only once its value is known, so
+  stopping loses nothing.
+- If the search hasn't finished, the computer plays that move win or loss only, and counts it in
+  `winOrLossOnlyMoves`. Once the search has finished, it holds out as on every other board, and
+  picks exactly the line it would with no limit.
+- The win-or-loss-only line can't be stopped part way, so a move runs in three steps that keep it
+  within the limit: the search for a quarter of the limit, which is enough for most positions and
+  for any position already in memory; if it hasn't finished, the win-or-loss-only line; then the
+  search again in the time left. The win-or-loss-only search takes the result of every position
+  the search has already valued, so after the first quarter it usually takes tens of ms.
+- A limit of zero values nothing new: the computer holds out only where memory already has every
+  value it needs.
+- A new pebble makes new positions, so it starts a new search under the same rule.
+- `bestLines` has no limit: it lists every best line, for tests and tools.
 
 **Seeds.** Every random choice comes from the seed and the turn number. The same seed and the same
-opponent's lines give the same game, and asking twice in one position gives the same answer.
+opponent's lines give the same game, and asking twice in one position gives the same answer. The
+one exception is the time limit with pebbles on 7 points: a slower machine, or more in memory, can
+change whether the search finishes in time, and so the line.
 
 ### Measured
 
@@ -536,37 +563,36 @@ when the computer is winning: to prove a line wins, it must search every reply t
 
 ### Measured, a Pebble charm on 7 points
 
-From `cli bench pebble` (seed 1) on an Apple M1 with JDK 21, for
-[decision 0011](decisions/0011-holding-out-after-a-pebble-on-7-points.md). 500 games between the
-careful beginner and World 6's boss (k = 70%, holding out); on a random one of its turns, the
-beginner puts a pebble on a random free path. Then the boss's next move is timed with a new
-solver, as the boss meets its first pebble: holding out (every line's value with lines to the end,
-folded), and win or loss only (a new computer that doesn't hold out). Times in ms:
+From `cli bench pebble` (seed 1) on an Apple M1 with JDK 21: a check of the computer as built,
+for [decision 0011](decisions/0011-holding-out-after-a-pebble-on-7-points.md). 500 games between
+the careful beginner and World 6's boss (holding out); on a random one of its turns, the beginner
+puts a pebble on a random free path. From each position, one game to the end at k = 70% and one
+at k = 100%, the boss searching at most 1.2 s a move, with a new memory, as when it meets its
+first pebble. Times in ms, at k = 100%:
 
-| Lines drawn | Positions | Holding out: median | 90% | Longest | Positions valued: median | Most | Win or loss only: median | Longest |
+| Lines drawn | Games | First move: median | 90% | Longest | Later moves: longest | Win or loss only: 0 moves | 1 | 2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 to 3 | 124 | 1,642 | 1,951 | 2,292 | 581,055 | 688,561 | 36 | 676 |
-| 4 to 7 | 102 | 149 | 768 | 1,326 | 77,656 | 467,540 | 6 | 252 |
-| 8 to 11 | 115 | 4 | 13 | 21 | 1,266 | 12,034 | 2 | 10 |
-| 12 to 21 | 159 | 2 | 2 | 6 | 3 | 205 | 2 | 7 |
-| All | 500 | 9 | 1,751 | 2,292 | 4,031 | 688,561 | 3 | 676 |
+| 0 to 3 | 124 | 1,200 | 1,201 | 1,201 | 1,201 | 17 | 106 | 1 |
+| 4 to 7 | 102 | 148 | 782 | 1,201 | 11 | 101 | 1 | 0 |
+| 8 to 11 | 115 | 4 | 12 | 20 | 0 | 115 | 0 | 0 |
+| 12 to 21 | 159 | 2 | 2 | 13 | 0 | 159 | 0 | 0 |
+| All | 500 | 9 | 1,201 | 1,201 | 1,201 | 392 | 107 | 1 |
 
-- Holding out takes longer than 0.4 s in 28% of positions, longer than 1.2 s in 22%, and never
-  longer than 5 s.
-- The boss's later moves, in 20 games played on from each position: holding out, 4 ms at most,
-  because the first search valued every position after it; win or loss only, 869 ms at most.
-- Every position a Pebble can make with 0 to 2 lines drawn, once per renumbering (12 of them),
-  takes 1.0 to 1.9 s to hold out. The longest is a pebble on the empty board.
+- At k = 70% the boss plays win or loss only for no move in 410 games and one in 90. The longest
+  move takes 1,202 ms.
+- From 8 lines drawn on, the search always finishes within the first move.
+- A pebble in the first 3 lines almost always costs one move win or loss only: the search there
+  takes about 1.9 s, more than one move's limit. Now and then it costs two, when the boss's two
+  moves don't leave the search enough time.
+- The bench's targets, over all 1,012 games (both k and the 12 earliest positions, each played
+  once at k = 100%): every boss move under 1.3 s in at least 99% of games (100%), at most one move
+  win or loss only in at least 99% (99.9%), and never more than two (at most 2).
+- The times depend on the machine being free. On a busy machine some moves run past 1.3 s (up to
+  3.5 s in one run), and a slower search finishes in time less often: one game had 3 moves win
+  or loss only.
+- The beginner wins 46.0% of the games at k = 70%, 33.4% at k = 100%.
 
-After the pebble the boss is losing in 378 of the 500 positions. From those, 20 games each
-against the careful beginner. The beginner's wins:
-
-| Boss's k | Boss holds out | Boss plays win or loss only |
-| --- | --- | --- |
-| 70% | 56.9% | 64.2% |
-| 100% | 47.4% | 59.2% |
-
-The whole bench takes about 5 minutes.
+The whole bench takes about 7 minutes.
 
 ## The level bench
 
@@ -713,7 +739,7 @@ cli/build/install/cli/bin/cli bench dial  # the dial table, measured
 cli/build/install/cli/bin/cli bench dial --hold-out  # the same, with the computer holding out
 cli/build/install/cli/bin/cli bench level --first computer --your-charms snip  # prove a level, then play it with the three stand-ins (options: cli help)
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
-cli/build/install/cli/bin/cli bench pebble  # a Pebble charm mid-game against World 6's boss on 7 points: holding out's cost (about 5 minutes)
+cli/build/install/cli/bin/cli bench pebble  # a Pebble charm mid-game against World 6's boss on 7 points, as built: move times, moves played win or loss only (about 7 minutes)
 cli/build/install/cli/bin/cli charms    # every charm but Firefly in lost 6-point positions, and as a free extra action
 cli/build/install/cli/bin/cli tricks    # each boss's announced trick against the hands the player can bring
 cli/build/install/cli/bin/cli rounds    # each launch boss round proved from the empty board, with each hand

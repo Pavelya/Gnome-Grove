@@ -574,7 +574,7 @@ must exist in some form.
 | `start` | Lines already drawn when the level begins: the player's, the computer's, the pebbles', as point pairs |
 | `fogged` | Computer lines whose owner the player can't see |
 | `computer.bestMoveShare`, `computer.earlyBestMoveShare` | The k dial, for the whole game and its first third |
-| `computer.holdsOut` | On for bosses and World 8: when losing, the computer puts the loss off as long as it can (decision 0005). Never with start pebbles on 7 points (decision 0006); a Pebble charm during the game is decision 0011 |
+| `computer.holdsOut` | On for bosses and World 8: when losing, the computer puts the loss off as long as it can (decision 0005). Never with start pebbles on 7 points (decision 0006). After a Pebble charm on 7 points, it holds out within a time limit set by the app (decision 0011) |
 | `computer.charms` | Charms the computer may use, and when its boss script allows |
 | `player.charmSlots`, `player.giftedCharms` | How many charms the player brings, and any the level hands over |
 | `dangerWarning` | On, off, or the player's setting |

@@ -33,10 +33,11 @@ data class LevelSetup(
     init {
         require(points in Board.POINT_COUNTS) { "A board has 4 to 7 points, not $points" }
         require(fogged.all { it in computerLines }) { "Only the computer's start lines can be fogged: $fogged" }
-        // Holding out needs lines to the end, which take seconds to search with pebbles on 7 points (decision 0006).
-        val pebblesCanCome = pebbles.isNotEmpty() || Charm.PEBBLE in playerCharms + computerCharms
-        require(!(computer.holdsOut && points == 7 && pebblesCanCome)) {
-            "A computer that holds out can't play 7 points with pebbles (decision 0006), nor with a Pebble charm in play"
+        // Holding out needs lines to the end, which take seconds to search with pebbles on 7 points
+        // (decision 0006). A Pebble charm is allowed: the computer then holds out within a time
+        // limit (decision 0011).
+        require(!(computer.holdsOut && points == 7 && pebbles.isNotEmpty())) {
+            "A 7-point level where the computer holds out has no start pebbles (decision 0006)"
         }
         val start = start(0)
         require(!start.isOver) { "The level is over before it starts: no free line is left" }
