@@ -108,14 +108,15 @@ The series shares how the games work. Each game owns how it looks, sounds and fe
 knows Pinfold should feel at home in Sixth Stone, but never think it's Pinfold with a new board.
 
 **The series shares:** pen on paper as the medium; the motion rules (a tap finishes the animation,
-nothing moves for more than 5 seconds); how the screens are laid out and flow; the sound rules;
-the money rules (nothing for sale helps you win); accessibility; a small studio mark.
+nothing moves for more than 5 seconds, Remove animations shows each end state); how the screens
+are laid out and flow; the sound rules; the money rules (cosmetics only, every one earnable;
+boosters never sold; ads only where the player asks); accessibility; a small studio mark.
 
 **Sixth Stone owns:**
 
 | Part | Sixth Stone's |
 | --- | --- |
-| Paper and inks | Its own palette and paper (X-06). The core's picture script recolours every sheet into them |
+| Paper and inks | Warm kraft paper; ember and moss inks ([decision 0003](decisions/0003-look-moss-and-ember.md)). The core's picture script recolours every sheet into them |
 | Medium | Thread and ink: lines are spun like thread, not ruled |
 | Cast | The gnome and the forest tricksters ([`design/worlds.md`](design/worlds.md)) |
 | Board frame | The boss across a round board, like a duel, not a photo above a grid |
@@ -124,33 +125,55 @@ the money rules (nothing for sale helps you win); accessibility; a small studio 
 | Music | Cozy folk fantasy: harp, flute, pizzicato ([`design/sound.md`](design/sound.md)) |
 | Source sounds | Pen strokes, a scribble, scissors, wings |
 
-The core gives booster mechanics (inventory, preview, confirm, the boss's announcement, chest
-drops), never booster ideas. What each charm does comes from Sim's rules.
+The core gives booster mechanics (inventory, preview, confirm, the reasons a booster can't be used,
+the boss's announcement, chest drops), never booster ideas. What each charm does comes from Sim's rules.
 
 ## What the core gives and what Sim adds
 
-G-30 sorts Pinfold into three groups: **core** (any paper game needs it), **kit** (most games can
-use it, with settings) and **Pinfold only** (the rules of Dots). The table below is the expected
-split. Task F-02 checks it against the real G-30 write-up and corrects this table.
+The core treats a game's rules as a closed box: it never reads a board, a point or a line. It asks
+the game whose turn it is, which moves are legal, what a move does, what each side sees and how the
+game ended. The core is made of two things, both defined in Pinfold's
+[`docs/series/shared-core.md`](https://github.com/Pavelya/dots/blob/main/docs/series/shared-core.md):
 
-| Area | From the core (reuse as it is) | Sim adds in `games/sixthstone/` |
-| --- | --- | --- |
-| Game look | A look object the whole game reads: palette, paper, fonts, board frame, how the opponent is shown (asked of G-30) | Sixth Stone's look (X-06) |
-| Rules | Turns, game state, game record, notation, undo, game log | Points on a polygon, lines between them, triangle check, pebbles, fog, draws (4 and 5 points, or with pebbles) |
-| Computer opponent | Background thinking with a time limit, strength steps, varied moves | The exact solver, the best-move-share dial, charm use |
-| Campaign | Worlds, levels as data, missions, stars, boosters, bosses, chests, puzzle checker, difficulty bench | Sim's level format, the 7 charms as boosters, boss tricks, Sim missions |
-| Daily puzzle | Generator frame, day clock, streak, sharing | The puzzle search, a curated list of puzzles |
-| Tutorial | Lesson steps as data, the pointing hand, notes | Sim's four lessons and the first Snip |
-| Board view | Paper, grid, inks, themes, piece styles, input (two taps or drag) | Drawing points and lines; drag from point to point |
-| Motion | Clocks, timed easing, "a tap finishes the animation", Remove animations | Line drawn, danger line, snap, the charm moments |
-| Sound and touch | Audio state, sound pool, music fades, vibration rules | Sim's board sounds and the world music |
-| Screens | Map, level card, result, settings, stats, shop, rules page | The rules page's text and pictures, and nothing else if possible |
-| Money | Shop, Play Billing, rewarded ads, consent | Sim's cosmetics (piece styles and line effects) |
-| Release and quality | CI, screenshot tests, asset register, store pipeline, privacy policy, crash reports, analytics | Sim's store listing |
+- **Shared parts**, which every game uses and no game may change once a second game ships: sides,
+  the turn, a move, the game state and the views, the result, the game record, a match, the
+  opponent, the level format, a level's end, the board view's frame, the look object and the
+  saved data.
+- **Places for additions**, where the core grows without touching a shared part: board shapes (B),
+  ways to pick a move (I), kinds of opponent (O), kit parts that some games use (K), the opponent's
+  place and result extras. Sixth Stone adds three of them: **B2** (points with lines between chosen
+  pairs), **I2** (a move picked from one point to another, by drag or two taps) and **O2** (an
+  exact solver with a best-move share).
+
+The table follows the write-up's answer for each row ("Sixth Stone's table, row by row").
+
+| Area | From the core | Core part or place | Sim adds in `games/sixthstone/` |
+| --- | --- | --- | --- |
+| Game look | Everything outside the board that a cosmetic never changes: paper, text inks, fonts, the two sides' inks by role, the danger highlight, the board frame, the opponent's place, the map's inks, the pictures' inks, brand marks, sounds and music | The look object (`GameLook`) | Moss and Ember ([decision 0003](decisions/0003-look-moss-and-ember.md)) as its `GameLook` |
+| Rules | Sides; the turn (one side, the same side again, or over); each move stored as its text; the game record and its replay; undo, by keeping every state; the game log | Sides, the turn, a move, the game record, the saved data | The game state and each side's view: points, lines, the triangle check, pebbles, fog, draws (4 and 5 points, or with pebbles); Twin Spin and Firefly as a side moving again; the move's text (`0-3`, `snip:0-3`) |
+| Computer opponent | Thinking off the main thread, with a clock (a time limit and "stop now") and a shown thinking time; the computer chooses from its own view; a level names a strength step | The opponent; O2 | The exact solver; the best-move-share dial as its ladder of strength steps; varied moves drawn from its own seed; holding out; charm use |
+| Match | Best of N, who starts each round, what a draw does | A match | Best of 3 for bosses and two players; a draw replays the round; who starts by round |
+| Campaign | Worlds, the level file's syntax and its core keys, a level's end (passed or failed, 0 to 3 stars, boosters used), the star frame, titles, chests; boosters: ids, inventory, "used never comes back", the reasons one can't be used, the boss's announcement; the boss's rule name and faces | The level format, a level's end; kit: campaign, boosters, chests | Sim's level keys ([Level fields](#level-fields)); the 7 charms as boosters; missions and the star rule; what each boss does and the target its announcement marks |
+| Bench and checker | Runs every game's stand-ins against every level in CI; proves every level and puzzle | Kit: difficulty bench, puzzle checker | The stand-ins (weak, average, strong), the proof that a level can be won, the puzzle checker's rule (G-19) |
+| Daily puzzle | Day clock, streak, daily progress, the daily record, sharing with the game's name; a daily source that is a list in order from a first day | Kit: daily puzzle sources | The puzzle search in the CLI and the list it makes; there is no generator on the phone |
+| Tutorial | The step note, the pointing hand, how a step is shown | Kit: tutorial steps | Sim's four lessons and the first Snip, as code: steps are worked out from the position, not written as data |
+| Board view | The game screen around one board area: top row, opponent's place, tally, tool bar, notes; paper, inks and themes from the look; points with lines between chosen pairs; picking a move from point to point | The board view's frame; B2; I2 | The points on a circle and how Sim draws its board: lines spun like thread, danger lines, fogged lines, pebbles, the boss's mark |
+| Motion | Clocks, timed easing, "a tap finishes the animation", Remove animations | The series' motion rules, in `core:app` | Line drawn, danger line, snap, the charm moments |
+| Sound and touch | Audio state, sound pool, music fades, vibration rules | The look object's sounds and music, in `core:app` | Sim's board sounds and the world music |
+| Screens | Map, level card, notes, result, settings, stats, shop, choice pages, loading, the rules page's frame | The screens, in `core:app`; result extras | The rules page's pages; stats' own totals; "Why did I lose?" on the result |
+| Money | Shop, Play Billing, rewarded ads, age, analytics, consent | Shop, ads, age, analytics, in `core:app` | Its products and ad unit IDs; Sim's cosmetics (piece styles and line effects) |
+| Release and quality | CI that runs every game's tests and screenshots, the shared test kit for rules, the asset register, the store pipeline, crash reports, analytics, the release workflow per game | Releases per game | Its app ID, Firebase project, Play listing, upload key, privacy page and release tag; its store listing |
+
+**Where this page differs from the write-up.** The write-up names O2 as "an exact solver with a
+best-move share" in the core. Here O2 is only the frame around a solver: an opponent that takes
+the best move with a given share and another move otherwise, within the core's clock. Sim's solver
+stays Sim's, because its speed on 7 points comes from Sim's own board as bit masks and its
+relabelling ([`engine.md`](engine.md)). A later game that solves itself brings its own solver to
+the same frame.
 
 If the core lacks something Sim needs, the fix goes into `core/` in its own pull request, never
-into a copy inside `games/sixthstone/`. Until the move, F-02 and any task here note the gaps they
-find; once Pinfold's core modules exist (F-19), each gap becomes a card there.
+into a copy inside `games/sixthstone/`. Until the move, a task here notes the gaps it finds in its
+pull request and in a comment on Pinfold's F-19, which turns each gap into a core card.
 
 ## Rules
 
