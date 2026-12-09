@@ -3,15 +3,16 @@
 Sixth Stone is a future Android game built on the paper-and-pencil game *Sim*: two players take
 turns drawing lines between six points, and whoever closes a triangle in their own colour loses.
 It is the second game in a series of paper games, after Pinfold (*Dots*). Every game in the series
-is built on one shared core, which comes out of Pinfold's task G-30. The core brings everything
+is built on one shared core, which Pinfold's repository builds after Pinfold's launch, as G-30's
+plan says ([`docs/series/`](https://github.com/Pavelya/dots/tree/main/docs/series) there). The core brings everything
 any paper game needs. Sixth Stone adds only what is Sim's: the rules, the computer opponent, the
 charms, the worlds and levels, its own look, the pictures and the sounds.
 
 This repository is Sixth Stone's workspace until the series repository exists. Then everything in
 it moves there ([Where this repository fits](#where-this-repository-fits)).
 
-Read this page whole before planning anything. Then do the first tasks
-([First tasks](#first-tasks)) in order.
+Read this page whole before planning anything. The order of the tasks is the tracker page
+([The tasks](#the-tasks)); the session rules are in `CLAUDE.md`.
 
 ## Background
 
@@ -41,7 +42,7 @@ Each game's `app` folder is a complete Android app with its own permanent app ID
 built, signed and released on its own.
 
 ```
-paper-games/                 the series repository (Pinfold's repository, renamed)
+dots/                        the series repository: Pinfold's, which keeps its name
   core/                      the shared engine: turns, computer opponent, campaign, map, shop,
                              ads, sound, motion, tutorial
   games/
@@ -62,20 +63,26 @@ paper-games/                 the series repository (Pinfold's repository, rename
    this repository, shaped like Pinfold's `engine` and `cli` modules, so they move over unchanged.
    The decisions that need no code (name, audience, look) are settled here too.
 2. **Pinfold launches as it is.** Its repository is not restructured before launch.
-3. **G-30, after Pinfold's launch.** Pinfold's repository is restructured, one small pull request
-   at a time, into `core/` and `games/pinfold/`. Pinfold keeps building and releasing at every
-   step. Then the repository is renamed, for example to `paper-games`; GitHub redirects the old
-   links.
-4. **Sixth Stone moves in (F-03).** This repository's engine, CLI and docs move to
-   `games/sixthstone/`. This repository is then archived on GitHub: read-only, not deleted.
-5. **Sixth Stone's app is built on the core** in the series repository: the board view, then the
-   campaign.
+3. **The split, after Pinfold's launch.** Once Pinfold is on Google Play (R-07) and the owner
+   says go (X-26), Pinfold's repository is split into `core/` and `games/pinfold/`, one small
+   pull request at a time (Pinfold's F-19 to R-18). Pinfold keeps building and releasing at every
+   step, and Q-19 releases it from the new layout. The repository keeps its name.
+4. **Sixth Stone moves in (Pinfold's F-23).** This repository's engine, CLI, docs and decisions
+   move to `games/sixthstone/` with their history, and F-24 carries the open cards over. A-58 adds
+   points joined by lines to the core.
+5. **Sixth Stone's app is built on the core** in the series repository: the board view (A-01),
+   the first build (A-59), then the campaign. R-19 archives this repository (read-only, not
+   deleted); R-20 to R-22 bring Sixth Stone's accounts, privacy pages, closed test and launch.
+
+Until the move, work on the core or on the move itself is carded in Pinfold's repository, never
+here.
 
 ### Releases
 
 - **Build one game:** `./gradlew :games:sixthstone:app:bundleRelease` builds only Sixth Stone and
   the core it uses.
-- **Release one game:** each game has its own tag prefix. A tag `sixthstone-v0.2.0` makes CI build
+- **Release one game:** each game has its own tag prefix (Pinfold's X-27 and R-18 set it). A tag
+  such as `sixthstone-v0.2.0` makes CI build
   Sixth Stone and upload it to Sixth Stone's listing in Play Console; `pinfold-v1.3.0` does the same
   for Pinfold. Pinfold's `v*` tags (its decision 0031) gain the game's name.
 - **Each game keeps its own** version numbers, signing key, store listing, release notes and issue
@@ -83,8 +90,8 @@ paper-games/                 the series repository (Pinfold's repository, rename
 - **Every pull request runs every game's tests,** so a core change made for one game can't quietly
   break another.
 - **Google Play:** one developer account, one app per game. Store listing, Data safety, age
-  rating, ads setup and the app signing key are per app. The privacy policy is one site with a
-  page per game.
+  rating, ads setup and the app signing key are per app. Whether the privacy policy and terms
+  are one page for every game or one per game is Pinfold's R-16.
 
 ## The game in one paragraph
 
@@ -142,8 +149,8 @@ split. Task F-02 checks it against the real G-30 write-up and corrects this tabl
 | Release and quality | CI, screenshot tests, asset register, store pipeline, privacy policy, crash reports, analytics | Sim's store listing |
 
 If the core lacks something Sim needs, the fix goes into `core/` in its own pull request, never
-into a copy inside `games/sixthstone/`. Before the series repository exists, note the gap as an
-issue in Pinfold's repository, linked to G-30.
+into a copy inside `games/sixthstone/`. Until the move, F-02 and any task here note the gaps they
+find; once Pinfold's core modules exist (F-19), each gap becomes a card there.
 
 ## Rules
 
@@ -528,39 +535,35 @@ log, survey and pass marks in the [POC charter](poc/README.md).
 3. Is the 6-point board deep enough, or do players want 7 points sooner?
 4. Does the danger warning help or spoil the game?
 
-## First tasks
+## The tasks
 
-Open these as issues with Pinfold's task template, in this order. Later tasks follow from the
-POC decision (P-03).
+<a id="first-tasks"></a>
 
-**Now, in this repository** (no core needed):
+Every task is an issue. The order to run them is the tracker page, "Sixth Stone tracker", and
+`CLAUDE.md`, "The line", says how a new task gets its place. The red line on the page is the move
+into the series repository.
 
-| ID | Task | Done when |
-| --- | --- | --- |
-| F-01 | Start the Kotlin project: `engine` (pure Kotlin/JVM, stdlib only) and `cli` modules shaped like Pinfold's, Gradle version catalog, CI running the tests, a cut-down `CLAUDE.md`, issue and PR templates | CI is green on an empty engine with one test |
-| G-01 | Sim rules in the engine: 4–7 points, line index, triangle tables, game state as two bit masks per side, draws, pebbles, fog | Tests cover every rule in [Rules](#rules), and a full 6-point board always holds a triangle |
-| G-02 | The solver and the precomputed 6-point table | Tests prove 5 points is a draw and 6 points a second-player win, and the counts in [Measured facts](#measured-facts) match. The table's file size and load time are known |
-| G-03 | The computer: the k dial, early mistakes, think time; a CLI game against it | The CLI reproduces the dial table within 3 percentage points, and a person can play a game in the terminal |
-| G-04 | 7-point feasibility | A decision record with timings: full solve, or heuristic plus offline checks |
-| X-01 | Decision: the game's name | A record with a name nobody else owns for a game |
-| X-02 | Decision: audience (adults, or families with the Families policy) | A record |
-| X-06 | Decision: Sixth Stone's look: paper, the two inks, the pale inks, fonts, the board frame | A record with the hex codes, and the prompts in `design/illustrations.md` updated to them |
-| P-01 | POC charter: the four questions above and their pass marks | The owner approves the charter |
-| P-03 | POC decision | A decision record: go, change and test again, or stop |
+**Before the move, in this repository** (no core needed): the engine and its measurements; F-02,
+which checks [What the core gives and what Sim adds](#what-the-core-gives-and-what-sim-adds)
+against G-30's write-up; the design on the canvas (D-01 board and pieces, D-03 motion, then the
+design gate D-04); the music and source sounds (V-02); and the picture sheets (V-01) once D-04 has
+passed.
 
-**After G-30, in the series repository:**
+**The move and after, in the series repository.** These are Pinfold's cards:
 
-| ID | Task | Done when |
-| --- | --- | --- |
-| F-02 | Check the core/Sim table on this page against the G-30 write-up | The table matches the core, and every gap is an issue for `core/` |
-| F-03 | Move this repository into `games/sixthstone/`: engine, CLI, docs, decisions; then archive this repository | The series CI runs Sixth Stone's tests green, and this repository is archived |
-| A-01 | The board view: points, lines, drag and two-tap input, danger line, closed triangle, in Sixth Stone's look | Screenshot tests of each board state, light and dark |
+| Card | What it does for Sixth Stone |
+| --- | --- |
+| [F-23](https://github.com/Pavelya/dots/issues/557) | Moves the engine, CLI, docs and decisions into `games/sixthstone/`, with their history |
+| [F-24](https://github.com/Pavelya/dots/issues/558) | Carries this repository's open cards over, named as Pinfold's X-27 decides |
+| [A-58](https://github.com/Pavelya/dots/issues/559) | Points joined by lines, and a move picked from point to point, in the core |
+| [R-19](https://github.com/Pavelya/dots/issues/560) | Archives this repository |
+| [R-20](https://github.com/Pavelya/dots/issues/561) | Sixth Stone's accounts and keys |
+| [A-59](https://github.com/Pavelya/dots/issues/562) | Sixth Stone's first app build on the core, after its board view (A-01) |
+| [R-21](https://github.com/Pavelya/dots/issues/563) | The privacy policy and terms cover Sixth Stone |
+| [R-22](https://github.com/Pavelya/dots/issues/564) | Sixth Stone's closed test and launch |
 
-After "go": G-05 (measure Pebble, Twin Spin and the boss tricks' counterplay), G-06 (the level
-checker and difficulty bench for Sim), G-07 (the daily puzzle list), D-01 (board, pieces and the
-look of X-06 on the canvas), D-03 (Sim's motion moments, the signature moments first), D-04 (design
-gate), then the worlds one by one. The picture and sound prompts are already written
-([`design/illustrations.md`](design/illustrations.md), [`design/sound.md`](design/sound.md)).
+Sixth Stone's own cards that need the core (G-19, A-01, then the worlds) move over with F-24 and
+run after A-58.
 
 ## Level fields
 

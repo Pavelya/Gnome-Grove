@@ -19,6 +19,7 @@ Closes #
 
 - **Agent:**
 - **Human:**
+- **Tracker:** <!-- new cards and their places in the line; rows removed for closed cards; or "no change" -->
 
 ## Screenshots
 

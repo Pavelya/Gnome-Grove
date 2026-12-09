@@ -4,7 +4,7 @@ Sixth Stone is a future Android game built on the paper-and-pencil game *Sim*: t
 turns drawing lines between six points, and whoever closes a triangle in their own colour loses.
 This repository holds its rules, solver and computer opponent as plain Kotlin, and a terminal
 version. There is no Android app here: the app is built later on the series' shared core, and this
-repository's code moves there (F-03).
+repository's code moves there (Pinfold's F-23).
 
 **The plan is [`docs/start-here.md`](docs/start-here.md).** Read it before planning anything.
 
@@ -51,16 +51,39 @@ One session works on one issue. Given "Work on G-01" (a task ID):
 3. **Open the design first.** If the issue lists "Design inputs", open each before writing code.
 4. **Stay within the issue.** Anything else you notice (a bug, a stale doc, a better idea) becomes
    a new issue (`gh issue create`, using the task template, titled with a new ID), not an extra
-   change in this PR.
+   change in this PR. A new card takes its place in the line (see "The line" below).
 5. **Run the CI command** before pushing.
 6. **Open a PR** with `gh pr create`, following `.github/pull_request_template.md`: `Closes #<number>`,
    what changed, and the issue's "Done when" checklist copied with each item ticked or explained.
    Items that only a person can check stay unticked, with a note on what they should do.
-7. **The owner merges.** Never run `gh pr merge`, never push to `main`, never force-push.
+7. **Update the tracker, last,** once the PR is open (see "The line" below).
+8. **The owner merges.** Never run `gh pr merge`, never push to `main`, never force-push.
    After review comments, add commits to the same branch.
 
 Labels: `agent` (checkable from the repository, CI or a script), `human` (needs the owner's eyes
 or taste), `blocked`, `decision` (closes with a record in `docs/decisions/`).
+
+## The line
+
+Every open task has one place in one order: the tracker page "Sixth Stone tracker"
+(https://claude.ai/artifact/SzZFYRJdQrVuKZpyYjkewH; the artifact tools need its slug,
+`d27dbc91-eb29-46b9-a6a5-23d0ca2cd9b8`). A row's number is the order to run it. A red line
+marks the move into the series repository (Pinfold's F-23): above it, the work done in this
+repository; below it, the work that happens in Pinfold's repository after the move. Pinfold's
+cards show on the page as rows marked Pinfold, linking to Pinfold's issues; Pinfold's own tracker
+page owns them, and the series plan is in Pinfold's `docs/series/`.
+
+- **A new card gets its place before it is opened.** From what it waits for and what waits for
+  it, choose the section and the task it runs right after. Write it in the card as
+  `**Place in the line:** <section>, after <ID>`, and make "Depends on" agree.
+- **Work on the core or on the move is carded in Pinfold's repository,** placed in Pinfold's line
+  (Pinfold's `CLAUDE.md`, "The line"), never here. A gap in the core that a task here finds is
+  noted in the PR; Pinfold's F-19 turns such gaps into core cards.
+- **If its place isn't clear,** put it in "Parked and on demand" and ask the owner in the PR.
+- **Update the page last** (session protocol, step 7). Read it first, then: add each new card's
+  row at its place; remove the rows of cards closed since the last update and add their IDs to
+  `CLOSED`; set this task's row note to what its PR did and what waits for the owner; check that
+  no row waits for a row below it. If the session can't edit the page, say so in the PR.
 
 ## Task IDs
 

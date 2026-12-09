@@ -3,7 +3,7 @@
 Sixth Stone has 8 worlds: 4 at launch and 4 after it. Each world brings three picture sheets (its
 boss, and two sheets of doodles for its map page), one music track, four small doodles drawn in
 code, and its levels. Everything else comes from shared items made once for the whole game, or
-from the paper-games core. This page defines each world and lists everything to make. The prompts
+from the series' shared core. This page defines each world and lists everything to make. The prompts
 come later, once the owner approves this list.
 
 **Launch shopping list, in short:** 15 picture sheets from ChatGPT, 6 music tracks from Suno,
