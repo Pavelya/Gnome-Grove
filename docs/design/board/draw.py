@@ -9,7 +9,8 @@ and prints the tables used on ../board.md.
 
 With --canvas DIR it also writes the canvas: DIR/project/canvas.json and one
 DIR/project/<Frame>.dc.html per frame, light and dark, ready to publish to the
-"Sixth Stone canvas" artifact.
+"Sixth Stone canvas" artifact, with two game-feel directions for the owner to
+choose between.
 
 Run from the repository root:  python3 docs/design/board/draw.py [--canvas DIR]
 Needs only Python 3. The colours, stones, runes and pebble come from
@@ -760,6 +761,370 @@ def sizes_svg(mode="light"):
 
 
 # ---------------------------------------------------------------------------
+# Game feel: two directions for the owner to choose between. The layout and
+# flow stay the series' (the same parts in the same places); only how each part
+# is drawn changes. Both are ink on paper, the series' medium.
+#   stone: Rune stones. Buttons, frames and goals are stones drawn in ink, with
+#          a hatched foot for depth.
+#   tag:   Thread and tags. Cards are kraft tags on thread, buttons are patches
+#          sewn on, the world's name is on a ribbon.
+# ---------------------------------------------------------------------------
+
+FEEL = {
+    "stone": "A. Rune stones",
+    "tag": "B. Thread and tags",
+}
+FOOT = 5  # depth of a button's hatched foot; a press sinks the button onto it
+
+
+def wob_points(x, y, w, h, r, seed, amp):
+    """Points round a rounded rectangle, each nudged a little, so the outline
+    looks drawn by hand. The same seed gives the same outline."""
+    rnd = stones.Rand(seed)
+    pts = []
+    corners = [(x + w - r, y + r, -90), (x + w - r, y + h - r, 0), (x + r, y + h - r, 90), (x + r, y + r, 180)]
+    for k, (cx, cy, a0) in enumerate(corners):
+        for j in range(3):
+            a = math.radians(a0 + 45 * j)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        # Points along the side that follows this corner.
+        nx, ny, _ = corners[(k + 1) % 4]
+        ex, ey = cx + r * math.cos(math.radians(a0 + 90)), cy + r * math.sin(math.radians(a0 + 90))
+        sx, sy = nx + r * math.cos(math.radians(a0 + 90)), ny + r * math.sin(math.radians(a0 + 90))
+        steps = max(1, int(math.hypot(sx - ex, sy - ey) // 48))
+        for j in range(1, steps + 1):
+            t = j / (steps + 1)
+            pts.append((ex + (sx - ex) * t, ey + (sy - ey) * t))
+    return [(px + amp * (2 * rnd.next() - 1), py + amp * (2 * rnd.next() - 1)) for px, py in pts]
+
+
+def wob(x, y, w, h, r, seed, amp=1.2):
+    return stones.smooth_path(wob_points(x, y, w, h, r, seed, amp))
+
+
+def hatch_fill(uid, d, c, color=None, gap=3.2, width=0.9):
+    """Hatching clipped to a path: the pen's way of shading."""
+    color = color or c["graphite"]
+    xs = [float(v) for v in d.replace("M", " ").replace("C", " ").replace("Z", " ").replace(",", " ").split()]
+    px, py = xs[0::2], xs[1::2]
+    x0, x1, y0, y1 = min(px), max(px), min(py), max(py)
+    lines, k = [], x0 - (y1 - y0)
+    while k < x1:
+        lines.append(f"M{k:.1f},{y1:.1f} L{k + (y1 - y0):.1f},{y0:.1f}")
+        k += gap
+    return (f'<clipPath id="hf{uid}"><path d="{d}"/></clipPath>'
+            f'<path d="{" ".join(lines)}" stroke="{color}" stroke-width="{width}" clip-path="url(#hf{uid})"/>')
+
+
+def slab(w, h, fill, c, uid, seed, r=14, foot=FOOT, edge=None):
+    """A button as a flat stone slab on its hatched foot."""
+    edge = edge or c["pencil"]
+    top = wob(2, 2, w - 4, h - 4 - foot, r, seed)
+    base = wob(2, 2 + foot, w - 4, h - 4 - foot, r, seed)
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true" '
+            f'style="position: absolute; left: 0; top: 0; overflow: visible">'
+            f'<path d="{base}" fill="{c["board"]}"/>{hatch_fill(uid, base, c)}'
+            f'<path d="{base}" fill="none" stroke="{edge}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="{top}" fill="{fill}" stroke="{edge}" stroke-width="2" stroke-linejoin="round"/></svg>')
+
+
+def patch(w, h, fill, stitch, c, uid, seed, r=12, foot=4):
+    """A button as a cloth patch sewn on: a running stitch just inside its edge,
+    and a shadow where it stands off the paper."""
+    top = wob(2, 2, w - 4, h - 4 - foot, r, seed, 0.8)
+    base = wob(2, 2 + foot, w - 4, h - 4 - foot, r, seed, 0.8)
+    inner = wob(8, 8, w - 16, h - 16 - foot, max(2, r - 6), seed, 0.8)
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true" '
+            f'style="position: absolute; left: 0; top: 0; overflow: visible">'
+            f'<path d="{base}" fill="{c["pencil"]}" fill-opacity="0.35"/>'
+            f'<path d="{top}" fill="{fill}" stroke="{c["pencil"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+            f'<path d="{inner}" fill="none" stroke="{stitch}" stroke-width="1.6" stroke-dasharray="6 4" '
+            f'stroke-linecap="round"/></svg>')
+
+
+def tag_shape(w, h, cut=14):
+    """A luggage tag: corners cut at the top, a punched hole."""
+    return (f"M{cut},1 L{w - cut},1 L{w - 1},{cut} L{w - 1},{h - 6} Q{w - 1},{h - 1} {w - 6},{h - 1} "
+            f"L6,{h - 1} Q1,{h - 1} 1,{h - 6} L1,{cut} Z")
+
+
+def tag_svg(w, h, c, fill=None, thread_up=16):
+    fill = fill or c["board"]
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true" '
+            f'style="position: absolute; left: 0; top: 0; overflow: visible">'
+            f'<path d="M{w / 2},9 Q{w / 2 - 6},{-thread_up / 2} {w / 2 + 4},{-thread_up}" fill="none" '
+            f'stroke="{c["you"]}" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<path d="{tag_shape(w, h)}" fill="{fill}" stroke="{c["pencil"]}" stroke-width="1.5" '
+            f'stroke-linejoin="round"/>'
+            f'<circle cx="{w / 2}" cy="10" r="4" fill="{c["paper"]}" stroke="{c["pencil"]}" stroke-width="1.5"/>'
+            f'<path d="{tag_shape(w - 10, h - 10, 10)}" transform="translate(5,5)" fill="none" '
+            f'stroke="{c["graphite"]}" stroke-width="1" stroke-dasharray="4 3"/></svg>')
+
+
+def standing_stone_svg(d, fill, edge, mark, mark_color, seed, uid, w=1.6):
+    """A small standing stone carrying a mark: a goal, the pause button."""
+    pts = stones.outline_points("standing", seed, d / 2.3)
+    path = stones.smooth_path(pts, d / 2, d / 2 + 1)
+    return (f'<svg width="{d}" height="{d}" viewBox="0 0 {d} {d}" aria-hidden="true" style="display: block">'
+            f'<path d="{path}" fill="{fill}" stroke="{edge}" stroke-width="{w}" stroke-linejoin="round"/>'
+            f'<g transform="translate({d / 2},{d / 2 + 2}) scale({d / 40:.3f})">{mark(mark_color)}</g></svg>')
+
+
+def star_mark(color, filled=True):
+    f = color if filled else "none"
+    return (f'<path d="M0,-9 L2.6,-2.8 L9.2,-2.6 L4,1.6 L5.8,8 L0,4.3 L-5.8,8 L-4,1.6 L-9.2,-2.6 L-2.6,-2.8 Z" '
+            f'fill="{f}" stroke="{color}" stroke-width="1.6" stroke-linejoin="round"/>')
+
+
+def pause_mark(color):
+    return f'<path d="M-3.5,-7 V7 M3.5,-7 V7" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>'
+
+
+def stitched_star(color, filled, fill, s=34):
+    pts = []
+    for k in range(10):
+        a = math.radians(-90 + 36 * k)
+        rr = 15 if k % 2 == 0 else 6.6
+        pts.append(f"{17 + rr * math.cos(a):.1f},{18 + rr * math.sin(a):.1f}")
+    d = "M" + " L".join(pts) + " Z"
+    return (f'<svg width="{s}" height="{s}" viewBox="0 0 34 34" aria-hidden="true" style="display: block">'
+            f'<path d="{d}" fill="{fill if filled else "none"}" stroke="{color}" stroke-width="1.6" '
+            f'stroke-dasharray="{"none" if filled else "3 2.5"}" stroke-linejoin="round"/></svg>')
+
+
+def ribbon(w, text, c):
+    """The world's name on a ribbon with forked tails."""
+    h, t = 40, 22
+    x0, x1 = t, w - t
+    body = f"M{x0},6 Q{w / 2},0 {x1},6 L{x1},{h + 2} Q{w / 2},{h - 4} {x0},{h + 2} Z"
+    lt = f"M{x0 + 6},14 L1,14 L10,{14 + (h - 4) / 2} L1,{h + 10} L{x0 + 6},{h + 10} Z"
+    rt = f"M{x1 - 6},14 L{w - 1},14 L{w - 10},{14 + (h - 4) / 2} L{w - 1},{h + 10} L{x1 - 6},{h + 10} Z"
+    return (f'<div style="position: relative; width: {w}px; height: {h + 12}px">'
+            f'<svg width="{w}" height="{h + 12}" viewBox="0 0 {w} {h + 12}" aria-hidden="true" '
+            f'style="position: absolute; left: 0; top: 0">'
+            f'<path d="{lt}" fill="{c["you_pale"]}" stroke="{c["pencil"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+            f'<path d="{rt}" fill="{c["you_pale"]}" stroke="{c["pencil"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+            f'<path d="{body}" fill="{c["you"]}" stroke="{c["pencil"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+            f'<path d="M{x0 + 6},9 Q{w / 2},3.5 {x1 - 6},9" fill="none" stroke="{c["you_pale"]}" '
+            f'stroke-width="1.2" stroke-dasharray="4 3"/></svg>'
+            f'<div style="position: absolute; left: {x0}px; right: {t}px; top: 7px; text-align: center; '
+            f'font-family: Fraunces, serif; font-weight: 600; font-size: 22px; line-height: 30px; '
+            f'color: {c["paper"]}">{text}</div></div>')
+
+
+def pips(n, of, c, style):
+    """The computer's strength as marks: small stones or knots, filled up to n."""
+    out = []
+    for k in range(of):
+        on = k < n
+        if style == "stone":
+            out.append(standing_stone_svg(14, c["them"] if on else c["board"], c["pencil"] if on else c["graphite"],
+                                          lambda col: "", c["paper"], 3 + k, f"pip{k}", 1.2))
+        else:
+            out.append(f'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="display: block">'
+                       f'<circle cx="6" cy="6" r="4.5" fill="{c["them"] if on else "none"}" stroke="{c["them"]}" '
+                       f'stroke-width="1.4"/></svg>')
+    return f'<span style="display: inline-flex; align-items: center; gap: 2px">{"".join(out)}</span>'
+
+
+def feel_card_body(mode, style, uid):
+    c = LOOK[mode]
+    out = []
+    # The map page behind, dimmed, as on the plain card.
+    dots = [(96, 690), (180, 646), (270, 600), (200, 520), (110, 470), (120, 380), (220, 330), (280, 250),
+            (190, 190), (110, 120)]
+    path = "M" + " L".join(f"{x},{y}" for x, y in dots)
+    circles = "".join(f'<circle cx="{x}" cy="{y}" r="22" fill="{c["paper"]}" stroke="{c["graphite"]}" '
+                      f'stroke-width="2"/>' for x, y in dots)
+    out.append(f'<svg width="360" height="800" viewBox="0 0 360 800" aria-hidden="true" style="position: absolute; '
+               f'left: 0; top: 0"><path d="{path}" fill="none" stroke="{c["graphite"]}" stroke-width="2" '
+               f'stroke-dasharray="2 7" stroke-linecap="round"/>{circles}</svg>')
+    out.append('<div style="position: absolute; inset: 0; background: rgba(20,16,12,0.45)"></div>')
+    top = 268
+    # The card itself: a stone slab, or a kraft tag hung on thread.
+    if style == "stone":
+        d = wob(10, top, 340, 560, 30, 41, 2.2)
+        sheet = (f'<path d="{d}" fill="{c["card"]}" stroke="{c["pencil"]}" stroke-width="2" stroke-linejoin="round"/>'
+                 f'<path d="{wob(18, top + 8, 324, 560, 24, 41, 2.2)}" fill="none" stroke="{c["graphite"]}" '
+                 f'stroke-width="0.8" stroke-dasharray="1 5" stroke-linecap="round"/>')
+    else:
+        d = (f"M40,{top} L320,{top} L350,{top + 30} L350,{top + 560} L10,{top + 560} L10,{top + 30} Z")
+        sheet = (f'<path d="M180,{top + 14} Q170,{top - 40} 186,{top - 90}" fill="none" stroke="{c["you"]}" '
+                 f'stroke-width="2" stroke-linecap="round"/>'
+                 f'<path d="{d}" fill="{c["card"]}" stroke="{c["pencil"]}" stroke-width="2" stroke-linejoin="round"/>'
+                 f'<path d="M44,{top + 8} L316,{top + 8} L342,{top + 34} L342,{top + 560} L18,{top + 560} '
+                 f'L18,{top + 34} Z" fill="none" stroke="{c["graphite"]}" stroke-width="1.2" stroke-dasharray="6 4"/>'
+                 f'<circle cx="180" cy="{top + 16}" r="6" fill="{c["paper"]}" stroke="{c["pencil"]}" stroke-width="1.5"/>')
+    out.append(f'<svg width="360" height="800" viewBox="0 0 360 800" aria-hidden="true" style="position: absolute; '
+               f'left: 0; top: 0; overflow: visible">{sheet}</svg>')
+    # Close: a way back that is always in the same corner.
+    close_d = (standing_stone_svg(40, c["board"], c["pencil"], lambda col: (
+        f'<path d="M-5,-5 L5,5 M5,-5 L-5,5" stroke="{col}" stroke-width="2.4" stroke-linecap="round"/>'),
+        c["pencil"], 5, "x") if style == "stone" else
+        f'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display: block">'
+        f'<circle cx="20" cy="20" r="16" fill="{c["board"]}" stroke="{c["pencil"]}" stroke-width="1.5"/>'
+        f'<circle cx="20" cy="20" r="12" fill="none" stroke="{c["graphite"]}" stroke-width="1" '
+        f'stroke-dasharray="3 2.5"/><path d="M15,15 L25,25 M25,15 L15,25" stroke="{c["pencil"]}" '
+        f'stroke-width="2.2" stroke-linecap="round"/></svg>')
+    out.append(f'<button type="button" aria-label="Close" style="position: absolute; right: 22px; top: {top + 12}px; '
+               f'width: 48px; height: 48px; border: none; background: transparent; padding: 0; display: flex; '
+               f'align-items: center; justify-content: center">{close_d}</button>')
+    # Heading.
+    head_top = top + 30
+    if style == "stone":
+        out.append(f'<div style="position: absolute; left: 36px; top: {head_top}px">'
+                   f'<div style="font-weight: 700; font-size: 14px; line-height: 20px; color: {c["graphite"]}">'
+                   f'World 1 · Level 7</div>'
+                   f'<div style="position: relative; font-family: Fraunces, serif; font-weight: 600; font-size: 30px; '
+                   f'line-height: 38px">Mossy Meadow'
+                   f'{underline(c["them"], 196)}</div></div>')
+    else:
+        out.append(f'<div style="position: absolute; left: 0; right: 0; top: {head_top + 2}px; text-align: center; '
+                   f'font-weight: 700; font-size: 14px; line-height: 20px; color: {c["graphite"]}">World 1 · Level 7</div>')
+        out.append(f'<div style="position: absolute; left: 50px; top: {head_top + 24}px">'
+                   f'{ribbon(260, "Mossy Meadow", c)}</div>')
+    # The three parts of the level as equal tiles: who you play, the board, your charm.
+    tiles_top = top + (112 if style == "stone" else 126)
+    tw, th = 96, 124
+
+    def tile(k, art, name, sub, label):
+        x = 24 + k * (tw + 12)
+        if style == "stone":
+            bg = (f'<svg width="{tw}" height="{th}" viewBox="0 0 {tw} {th}" aria-hidden="true" '
+                  f'style="position: absolute; left: 0; top: 0; overflow: visible">'
+                  f'<path d="{wob(1, 1, tw - 2, th - 2, 16, 60 + k, 1.4)}" fill="{c["board"]}" stroke="{c["pencil"]}" '
+                  f'stroke-width="1.5" stroke-linejoin="round"/></svg>')
+        else:
+            bg = tag_svg(tw, th, c, thread_up=8)
+        return (f'<div role="group" aria-label="{label}" style="position: absolute; left: {x}px; top: {tiles_top}px; '
+                f'width: {tw}px; height: {th}px">{bg}'
+                f'<div style="position: absolute; left: 0; right: 0; top: {22 if style == "tag" else 12}px; '
+                f'display: flex; flex-direction: column; align-items: center; gap: 4px">{art}'
+                f'<div style="font-weight: 800; font-size: 14px; line-height: 18px; margin-top: 2px">{name}</div>'
+                f'<div style="font-weight: 500; font-size: 12px; line-height: 16px; color: {c["graphite"]}; '
+                f'display: flex; align-items: center; gap: 4px">{sub}</div></div></div>')
+
+    board_art = f'<div style="width: 48px; height: 48px">{mini_board(State(6), mode, "card", uid + "b", c["board"])}</div>'
+    charm_art = f'<div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center">{scissors(c["pencil"], 32)}</div>'
+    out.append(tile(0, picture("gnome", mode, 48, uid + "g"), "Gnome", "Calm " + pips(2, 3, c, style),
+                    "Gnome, calm: strength 2 of 3"))
+    out.append(tile(1, board_art, "6 points", "Gnome first", "The board: 6 points, the gnome goes first"))
+    out.append(tile(2, charm_art, "Snip", "Your charm", "Your charm: Snip, erase one of your own lines"))
+    # Goals: the three stars as objects in a row, each with its few words.
+    goals_top = tiles_top + th + 52
+    out.append(f'<div style="position: absolute; left: 0; right: 0; top: {goals_top - 30}px; text-align: center; '
+               f'font-weight: 700; font-size: 14px; line-height: 20px; color: {c["graphite"]}">Stars</div>')
+    goals = [("Win", True), ("No charm", False), ("Warning off", False)]
+    cells = []
+    for k, (text, got) in enumerate(goals):
+        if style == "stone":
+            art = standing_stone_svg(44, c["you"] if got else c["board"], c["pencil"] if got else c["graphite"],
+                                     lambda col, g=got: star_mark(col, True), c["paper"] if got else c["graphite"],
+                                     8 + k, f"g{k}", 1.8)
+        else:
+            art = stitched_star(c["you"] if got else c["graphite"], got, c["you"], 40)
+        cells.append(f'<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 96px">'
+                     f'{art}<div style="font-weight: 600; font-size: 13px; line-height: 18px; '
+                     f'color: {c["pencil"] if got else c["graphite"]}">{text}</div></div>')
+    out.append(f'<div role="list" aria-label="Stars: 1 of 3. Win, done. Win without a charm. Win with the danger '
+               f'warning off." style="position: absolute; left: 24px; right: 24px; top: {goals_top}px; display: flex; '
+               f'justify-content: space-between">{"".join(cells)}</div>')
+    # Play.
+    bw, bh = 248, 68
+    art = slab(bw, bh, c["them"], c, uid + "play", 77, 16) if style == "stone" else \
+        patch(bw, bh, c["them"], c["them_pale"], c, uid + "play", 77, 14)
+    foot = FOOT if style == "stone" else 4
+    out.append(f'<button type="button" style="position: absolute; left: {(360 - bw) / 2}px; top: 696px; width: {bw}px; '
+               f'height: {bh}px; border: none; background: transparent; padding: 0 0 {foot}px; font-family: inherit">'
+               f'{art}<span style="position: relative; display: block; font-weight: 800; font-size: 22px; '
+               f'line-height: {bh - foot}px; letter-spacing: 0.02em; color: {c["paper"]}">Play</span></button>')
+    return "".join(out)
+
+
+def feel_game_body(f, mode, style, uid):
+    """The game screen with the same parts in the same places as the plain
+    frames, drawn in one direction."""
+    c = LOOK[mode]
+    st = f["state"]
+    W, H = 360, 800
+    out = []
+    pause = (standing_stone_svg(40, c["board"], c["pencil"], pause_mark, c["pencil"], 11, "p") if style == "stone"
+             else f'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display: block">'
+                  f'<circle cx="20" cy="20" r="16" fill="{c["board"]}" stroke="{c["pencil"]}" stroke-width="1.5"/>'
+                  f'<circle cx="20" cy="20" r="12" fill="none" stroke="{c["graphite"]}" stroke-width="1" '
+                  f'stroke-dasharray="3 2.5"/><g transform="translate(20,20)">{pause_mark(c["pencil"])}</g></svg>')
+    out.append(f'<button type="button" aria-label="Pause" style="position: absolute; left: 8px; top: 24px; width: 48px; '
+               f'height: 48px; border: none; background: transparent; padding: 0; display: flex; align-items: center; '
+               f'justify-content: center">{pause}</button>')
+    out.append(f'<div style="position: absolute; left: 60px; right: 60px; top: 38px; text-align: center; '
+               f'font-weight: 700; font-size: 14px; line-height: 20px; color: {c["graphite"]}">{f["label"]}</div>')
+    # The opponent's picture, in a stone ring or a stitched hoop.
+    pic, pic_top = 104, 76
+    if style == "stone":
+        ring = (f'<path d="{wob(2, 2, pic + 12, pic + 12, (pic + 12) / 2 - 1, 91, 1.6)}" fill="none" '
+                f'stroke="{c["pencil"]}" stroke-width="2.5"/>')
+    else:
+        ring = (f'<circle cx="{(pic + 16) / 2}" cy="{(pic + 16) / 2}" r="{pic / 2 + 5}" fill="none" '
+                f'stroke="{c["you"]}" stroke-width="1.6" stroke-dasharray="5 4"/>')
+    out.append(f'<div style="position: absolute; left: {(W - pic) / 2}px; top: {pic_top}px">'
+               f'{picture(f["opp"], mode, pic, uid)}</div>'
+               f'<svg width="{pic + 16}" height="{pic + 16}" viewBox="0 0 {pic + 16} {pic + 16}" aria-hidden="true" '
+               f'style="position: absolute; left: {(W - pic) / 2 - 8}px; top: {pic_top - 8}px">{ring}</svg>')
+    name_top = pic_top + pic + 8
+    out.append(f'<div style="position: absolute; left: 0; right: 0; top: {name_top}px; text-align: center">'
+               f'<span style="font-weight: 700; font-size: 20px; line-height: 28px; color: {c["them"]}">'
+               f'{f["name"]}</span></div>')
+    bh = 2 * SIZES["phone"]["board"] + 8
+    board_top = name_top + 36
+    out.append(f'<div style="position: absolute; left: 0; top: {board_top}px"><svg width="{W}" height="{bh}" '
+               f'viewBox="0 0 {W} {bh}" role="img" aria-label="{html.escape(board_label(st))}" '
+               f'style="display: block; overflow: visible">{board(st, mode, "phone", W / 2, bh / 2, uid)}</svg></div>')
+    you_top = board_top + bh + 10
+    ul = underline(c["you"], 44) if f["turn"] == "you" else ""
+    out.append(f'<div style="position: absolute; left: 16px; right: 16px; top: {you_top}px; display: flex; '
+               f'align-items: center; justify-content: space-between">'
+               f'<div style="display: flex; align-items: center; gap: 8px">{spool(c)}'
+               f'<span style="position: relative; font-weight: 700; font-size: 20px; line-height: 28px; '
+               f'color: {c["you"]}">You{ul}</span></div>'
+               f'<div style="display: flex; align-items: baseline; gap: 6px">'
+               f'<span style="font-weight: 800; font-size: 20px; line-height: 28px; font-feature-settings: \'tnum\'">'
+               f'{len(st.free)}</span><span style="font-weight: 700; font-size: 14px; line-height: 20px; '
+               f'color: {c["graphite"]}">free lines</span></div></div>')
+    out.append(f'<div style="position: absolute; left: 24px; right: 24px; top: {you_top + 44}px; text-align: center; '
+               f'font-weight: 500; font-size: 16px; line-height: 24px">{html.escape(f["note"])}</div>')
+    # The charm: a stone slab or a tag, its count an ember pebble or knot.
+    cw, ch = 76, 64
+    art = slab(cw, ch, c["card"], c, uid + "ch", 13, 14) if style == "stone" else tag_svg(cw, ch - 4, c, c["card"], 10)
+    count = (f'<span style="position: absolute; right: -8px; top: -8px; min-width: 24px; height: 22px; '
+             f'border-radius: 12px 10px 12px 9px; background: {c["you"]}; border: 1.5px solid {c["pencil"]}; '
+             f'color: {c["paper"]}; font-size: 12px; font-weight: 800; display: flex; align-items: center; '
+             f'justify-content: center; box-sizing: border-box">1</span>')
+    out.append(f'<div role="toolbar" aria-label="Charms" style="position: absolute; left: 0; right: 0; top: {H - 40 - ch}px; '
+               f'display: flex; justify-content: center"><button type="button" aria-label="Snip, 1 left" '
+               f'style="position: relative; width: {cw}px; height: {ch}px; border: none; background: transparent; '
+               f'padding: 0 0 {FOOT if style == "stone" else 0}px">{art}'
+               f'<span style="position: relative; display: flex; align-items: center; justify-content: center; '
+               f'height: 100%; padding-top: {6 if style == "tag" else 0}px; box-sizing: border-box">'
+               f'{scissors(c["pencil"])}</span>{count}</button></div>')
+    return "".join(out)
+
+
+FEEL_REVIEW = """Game feel, for you to choose (A or B, or parts of each):
+
+Research: a screen reads as an app when every part is the platform's default (a bottom sheet with a drag handle, a list of rows, stars as bullets, a flat pill button). It reads as a game when its parts are objects from the game's world, its goals are shown as things to win, and its buttons have depth and press down.
+
+The series shares the layout and flow: the same parts in the same places, so a Pinfold player finds their way. What Sixth Stone owns is how each part is drawn. Neither direction uses Pinfold's notebook, tape or sticky notes.
+
+A. Rune stones: the card is a stone slab; Play is a moss slab standing on a hatched foot that it sinks onto when pressed; goals are three small standing stones that turn ember when won; the computer's strength is three small stones.
+
+B. Thread and tags: the card is a kraft tag hung on ember thread; the world's name is on a ribbon; the three parts are luggage tags; Play is a cloth patch sewn on; goals are stitched stars.
+
+Kept in both: one clear Play button, the largest thing on the card; a close button always top right; every part labelled in words; touch targets of 48 dp or more; the same contrast targets.
+
+My pick: A. Stones are the game's name and its board, so they tie every screen to the game. B is warmer, but tags and ribbons are common in casual games, and paper crafts sit closer to Pinfold's taped notebook."""
+
+
+# ---------------------------------------------------------------------------
 # Files
 # ---------------------------------------------------------------------------
 
@@ -862,6 +1227,9 @@ README = [
     ("Every position is real", "Each board is checked by the script that draws it: only the closed triangle "
      "shown is closed, and the danger lines are exactly the free lines that would close one of the player's "
      "triangles."),
+    ("Game feel", "Below the frames: two directions for how the parts around the board are drawn, A. Rune "
+     "stones and B. Thread and tags, each as the level card and a game in play. The layout stays the series'; "
+     "only how each part is drawn changes. The yellow note beside them sums up the research and the choice."),
     ("Redrawing", "python3 docs/design/board/draw.py --canvas <folder> writes every frame of this canvas. The "
      "numbers and drawing rules are on docs/design/board.md."),
 ]
@@ -944,6 +1312,26 @@ def write_canvas(root):
     notes["rowDark"] = {"x": x0, "y": 920, "kind": "title1", "maxW": x_end - gap - x0,
                         "text": "Dark: the same frames"}
     notes["d01"] = {"x": x_end + 760 + gap, "y": 0, "w": 420, "fill": "orange", "text": REVIEW}
+    # Game feel: the two directions, light then dark, below the frames above.
+    feel_y = {"light": 2400, "dark": 3580}
+    play = next(f for f in GAME_FRAMES if f["id"] == "Play")
+    for mode in MODES:
+        sfx, word = ("", "light") if mode == "light" else ("Dark", "dark")
+        x = x0
+        for style, name in FEEL.items():
+            tag = style.capitalize()
+            add(f"Feel{tag}Card{sfx}", f"{name}: the level card, {word}", x, feel_y[mode], 360, 800,
+                feel_card_body(mode, style, f"fc{style}{mode}"), mode)
+            x += 360 + gap
+            add(f"Feel{tag}Game{sfx}", f"{name}: a game in play, {word}", x, feel_y[mode], 360, 800,
+                feel_game_body(play, mode, style, f"fg{style}{mode}"), mode)
+            x += 360 + gap + (80 if style == "stone" else 0)
+    feel_w = 4 * 360 + 3 * gap + 80
+    notes["rowFeelLight"] = {"x": x0, "y": feel_y["light"] - 260, "kind": "title1", "maxW": feel_w,
+                             "text": "Game feel, light: A. Rune stones, then B. Thread and tags"}
+    notes["rowFeelDark"] = {"x": x0, "y": feel_y["dark"] - 260, "kind": "title1", "maxW": feel_w,
+                            "text": "Game feel, dark: the same frames"}
+    notes["feel"] = {"x": x0 + feel_w + gap, "y": feel_y["light"], "w": 460, "fill": "yellow", "text": FEEL_REVIEW}
     files["Main.dc.html"] = frame_html("Read me", readme_body(), 720, 1160, "light")
     index = {"v": 3, "createdOnFiles": {"v": 1, "at": datetime.datetime.now(datetime.timezone.utc)
                                         .strftime("%Y-%m-%dT%H:%M:%SZ")},
