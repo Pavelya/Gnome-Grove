@@ -557,8 +557,10 @@ C money, Q quality, R release, X open decisions).
   ([decision 0004](decisions/0004-poc-go-without-a-human-test.md)). Simulated players tune the
   engine and every level: the solver proves each level can be won, and the difficulty bench
   plays it with its weak, average and strong stand-ins.
-- **Design gate (D-04).** The owner approves the board, the faces and the map pages on the canvas.
-  Visual work waits for it.
+- **Design gate (D-04).** The owner approves the board and a map page on the canvas, the motion
+  page, and the face prompts in [`design/illustrations.md`](design/illustrations.md). Visual work
+  waits for it. The faces themselves are pictures, so they are judged in V-01, as each sheet is
+  kept.
 
 Four questions about people stay open. The closed test before launch measures them, with the
 log, survey and pass marks in the [POC charter](poc/README.md).
@@ -578,9 +580,9 @@ into the series repository.
 
 **Before the move, in this repository** (no core needed): the engine and its measurements; F-02,
 which checks [What the core gives and what Sim adds](#what-the-core-gives-and-what-sim-adds)
-against G-30's write-up; the design on the canvas (D-01 board and pieces, D-03 motion, then the
-design gate D-04); the music and source sounds (V-02); and the picture sheets (V-01) once D-04 has
-passed.
+against G-30's write-up; the design on the canvas (D-01 board and pieces, D-03 motion, D-07 a
+map page, then the design gate D-04); the music and source sounds (V-02); and the picture sheets
+(V-01) once D-04 has passed.
 
 **The move and after, in the series repository.** These are Pinfold's cards:
 
