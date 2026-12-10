@@ -476,7 +476,8 @@ the pictures are generated and checked in their final colours.
   inks.
 - **The board frame:** the round board in the middle, the boss or the gnome facing the player
   across it, like a duel.
-- **Points** are small ink circles, each with its own rune mark drawn in code (a later piece style
+- **Points** are small standing stones, upright and leaning a little, each with its own rune mark
+  carved in. All of it is drawn in code ([`design/stones.md`](design/stones.md); a later piece style
   can change them).
 - **Lines** are spun out like thread from point to point, with a slight sag that settles. Not
   faded in.
@@ -485,7 +486,8 @@ the pictures are generated and checked in their final colours.
 - **A closed triangle** cracks, then is scribbled over in its owner's ink and its area hatched,
   like a crossed-out sum.
 - **A fogged line** is a grey pencil line.
-- **A pebble** is a small inked pebble doodle sitting on the path.
+- **A pebble** is a small, flat, hatched pebble with a tuft of moss, sitting in the middle of a
+  dotted path ([`design/stones.md`](design/stones.md)).
 - **Characters live around the board, never on it:** the boss or the gnome across the board, the
   doodles on the map page.
 
