@@ -43,6 +43,16 @@ MODES = ["light", "dark"]
 STANDING = next(d for d in stones.DRAFTS if d["id"] == "standing")
 WHITE = "#FFFFFF"
 
+
+def mix(c1, c2, k):
+    """The colour k of the way from c1 to c2."""
+    if k <= 0:
+        return c1
+    k = min(1.0, k)
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * k):02X}" for x, y in zip(a, b))
+
 # ---------------------------------------------------------------------------
 # Sizes, in dp. "phone" is a 360 dp phone, "small" a 320 dp one, "card" the
 # 48 dp board picture on the level card.
@@ -228,9 +238,26 @@ def board(state, mode, size_key, cx, cy, uid):
 # ---------------------------------------------------------------------------
 
 
-def gnome(c):
+# A mood drawn on the gnome stand-in: brows on the hat's brim and a mouth on
+# the beard. None is the plain face of the D-01 frames.
+MOODS = {
+    "happy": ("M33,52 Q40,48 46,52 M54,52 Q60,48 67,52", "M42,79 Q50,86 58,79"),
+    "smug": ("M33,53 L46,51 M54,49 Q60,47 67,51", "M43,80 Q52,82 59,77"),
+    "worried": ("M33,51 L45,54 M55,54 L67,51", "M42,81 Q46,78 50,81 Q54,84 58,81"),
+    "upset": ("M33,49 L46,54 M54,54 L67,49", "M42,83 Q50,77 58,83"),
+    "surprised": ("M33,49 Q40,45 46,49 M54,49 Q60,45 67,49", "M50,77 m-3.2,3 a3.2,3.6 0 1 0 6.4,0 a3.2,3.6 0 1 0 -6.4,0"),
+    "sulky": ("M33,53 L46,53 M54,53 L67,53", "M43,81 L57,81"),
+}
+
+
+def gnome(c, mood=None):
     m, mp, ep, pen = LOOK["light"]["them"], LOOK["light"]["them_pale"], LOOK["light"]["you_pale"], \
         LOOK["light"]["pencil"]
+    face = []
+    if mood:
+        brows, mouth = MOODS[mood]
+        face = [f'<path d="{brows}" fill="none" stroke="{WHITE}" stroke-width="2.4" stroke-linecap="round"/>',
+                f'<path d="{mouth}" fill="none" stroke="{m}" stroke-width="2" stroke-linecap="round"/>']
     return "\n".join([
         f'<ellipse cx="50" cy="92" rx="28" ry="4" fill="{mp}"/>',
         f'<path d="M26,60 Q27,88 50,92 Q73,88 74,60 Q62,70 50,68 Q38,70 26,60 Z" fill="{mp}" stroke="{m}" '
@@ -241,10 +268,18 @@ def gnome(c):
         f'<circle cx="41" cy="61" r="2.5" fill="{pen}"/>',
         f'<circle cx="61" cy="61" r="2.5" fill="{pen}"/>',
         f'<circle cx="50" cy="69" r="6" fill="{ep}" stroke="{m}" stroke-width="1.5"/>',
-    ])
+    ] + face)
 
 
-def wisp(c):
+def gang(c, mood=None):
+    """The Gnome Gang: three gnomes, the middle one in front."""
+    one = gnome(c, mood)
+    return "\n".join([f'<g transform="translate(-6,14) scale(0.62)">{one}</g>',
+                      f'<g transform="translate(44,14) scale(0.62)">{one}</g>',
+                      f'<g transform="translate(19,24) scale(0.7)">{one}</g>'])
+
+
+def wisp(c, mood=None):
     m, mp, e, pen = LOOK["light"]["them"], LOOK["light"]["them_pale"], LOOK["light"]["you"], LOOK["light"]["pencil"]
     return "\n".join([
         f'<ellipse cx="50" cy="94" rx="22" ry="3.5" fill="{mp}"/>',
@@ -261,13 +296,14 @@ def wisp(c):
     ])
 
 
-PICTURES = {"gnome": gnome, "wisp": wisp}
+PICTURES = {"gnome": gnome, "wisp": wisp, "gang": gang}
 
 
-def picture(kind, mode, d, uid):
-    """The opponent's round picture, d dp across, on the Card colour."""
+def picture(kind, mode, d, uid, mood=None, rot=0.0):
+    """The opponent's round picture, d dp across, on the Card colour, turned
+    rot degrees (D-03: the picture rocks when the face changes)."""
     c = LOOK[mode]
-    inner = PICTURES[kind](c)
+    inner = PICTURES[kind](c, mood)
     if mode == "dark":
         # The core's picture script makes the dark versions; here the light inks
         # sit on a light disc so the stand-in stays readable in dark frames.
@@ -277,7 +313,9 @@ def picture(kind, mode, d, uid):
     return (f'<svg width="{d}" height="{d}" viewBox="0 0 {d} {d}" aria-hidden="true" style="display: block">'
             f'<circle cx="{d / 2}" cy="{d / 2}" r="{d / 2 - 1}" fill="{disc}" stroke="{c["pencil"]}" '
             f'stroke-width="1.5"/>'
-            f'<g transform="translate({d * 0.1:.1f},{d * 0.08:.1f}) scale({d * 0.008:.3f})">{inner}</g></svg>')
+            f'<g transform="translate({d * 0.1:.1f},{d * 0.08:.1f}) scale({d * 0.008:.3f})">{inner}</g></svg>'
+            ).replace('style="display: block"', f'style="display: block; transform: rotate({rot:.2f}deg)"' if rot else
+                      'style="display: block"', 1)
 
 
 def spool(c, s=24):
@@ -295,12 +333,16 @@ def scissors(color, s=28):
             f'fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round"/></svg>')
 
 
-def underline(color, w):
-    """The turn mark: a short thread under the name of the side to move."""
+def underline(color, w, k=1.0):
+    """The turn mark: a short thread under the name of the side to move. k
+    below 1 draws only its first part, left to right (D-03)."""
+    if k <= 0:
+        return ""
+    dash = f' pathLength="1" stroke-dasharray="{k:.3f} 2"' if k < 1 else ""
     return (f'<svg width="{w}" height="8" viewBox="0 0 {w} 8" aria-hidden="true" '
             f'style="display: block; position: absolute; left: -3px; bottom: -6px; overflow: visible">'
             f'<path d="M2 5 Q{w * 0.4:.1f} 1 {w * 0.7:.1f} 4 T{w - 2} 3" fill="none" stroke="{color}" '
-            f'stroke-width="2.2" stroke-linecap="round"/></svg>')
+            f'stroke-width="2.2" stroke-linecap="round"{dash}/></svg>')
 
 
 # ---------------------------------------------------------------------------
@@ -423,7 +465,16 @@ def board_label(st):
 
 def game_body(f, mode, dev, uid, style="stone"):
     """The game screen. The parts and their places are the series' board view;
-    style says how they are drawn: "stone" (chosen) or "tag" (not chosen)."""
+    style says how they are drawn: "stone" (chosen) or "tag" (not chosen).
+
+    D-03's motion mock-ups (../motion/draw.py) draw each frame of an animation
+    with these optional keys of f: "board_fn" draws the board in place of the
+    state, "board_dx" shifts it sideways, "turn_k" draws the turn mark in part,
+    "mood" and "pic_rot" set the opponent's face and turn its picture, "free"
+    sets the free-line count, "note_k" fades the note in, "pause_dy" and
+    "bar_dy" slide Pause and the charm bar, "press" sinks the charm button onto
+    its foot (0 to 1), "count" and "count_k" set its count and swell it, and
+    "spent" (0 to 1) greys it once its count is 0."""
     c = LOOK[mode]
     W, H, small = dev["w"], dev["h"], dev is SMALL
     st = f["state"]
@@ -438,7 +489,7 @@ def game_body(f, mode, dev, uid, style="stone"):
                  f'<circle cx="20" cy="20" r="16" fill="{c["board"]}" stroke="{c["pencil"]}" stroke-width="1.5"/>'
                  f'<circle cx="20" cy="20" r="12" fill="none" stroke="{c["graphite"]}" stroke-width="1" '
                  f'stroke-dasharray="3 2.5"/><g transform="translate(20,20)">{pause_mark(c["pencil"])}</g></svg>')
-    out.append(f'<button type="button" aria-label="Pause" style="position: absolute; left: 8px; top: {top}px; '
+    out.append(f'<button type="button" aria-label="Pause" style="position: absolute; left: 8px; top: {top + f.get("pause_dy", 0):g}px; '
                f'width: 48px; height: 48px; border: none; background: transparent; padding: 0; display: flex; '
                f'align-items: center; justify-content: center">{pause}</button>')
     out.append(f'<div style="position: absolute; left: 60px; right: 60px; top: {top + 14}px; text-align: center; '
@@ -462,7 +513,7 @@ def game_body(f, mode, dev, uid, style="stone"):
     ring_gap = 6 if small else 8
     pic_top = top + 52
     out.append(f'<div style="position: absolute; left: {(W - pic) / 2}px; top: {pic_top}px">'
-               f'{picture(f["opp"], mode, pic, uid)}</div>')
+               f'{picture(f["opp"], mode, pic, uid, f.get("mood"), f.get("pic_rot", 0.0))}</div>')
     rs = pic + 2 * ring_gap
     if style == "stone":
         ring = (f'<path d="{wob(2, 2, rs - 4, rs - 4, rs / 2 - 3, 91, 1.6)}" fill="none" '
@@ -474,20 +525,23 @@ def game_body(f, mode, dev, uid, style="stone"):
                f'style="position: absolute; left: {(W - rs) / 2}px; top: {pic_top - ring_gap}px">{ring}</svg>')
     name_top = pic_top + pic + ring_gap + 2
     them_turn = f["turn"] == "them"
-    ul = underline(c["them"], 12 * len(f["name"]) + 6) if them_turn else ""
+    ul = underline(c["them"], 12 * len(f["name"]) + 6, f.get("turn_k", 1.0)) if them_turn else ""
     out.append(f'<div style="position: absolute; left: 0; right: 0; top: {name_top}px; text-align: center">'
                f'<span style="position: relative; font-weight: 700; font-size: 20px; line-height: 28px; '
                f'color: {c["them"]}">{html.escape(f["name"])}{ul}</span></div>')
     # The board.
     bh = 2 * size["board"] + 8
     board_top = name_top + 28 + (2 if small else 8)
-    out.append(f'<div style="position: absolute; left: 0; top: {board_top}px"><svg width="{W}" height="{bh}" '
+    draw_board = f.get("board_fn") or (lambda m, sk, x, y, u: board(st, m, sk, x, y, u))
+    bx = f"{f['board_dx']:g}px" if f.get("board_dx") else "0"
+    out.append(f'<div style="position: absolute; left: {bx}; top: {board_top}px">'
+               f'<svg width="{W}" height="{bh}" '
                f'viewBox="0 0 {W} {bh}" role="img" aria-label="{html.escape(board_label(st))}" '
-               f'style="display: block; overflow: visible">{board(st, mode, dev["size"], W / 2, bh / 2, uid)}'
+               f'style="display: block; overflow: visible">{draw_board(mode, dev["size"], W / 2, bh / 2, uid)}'
                f'</svg></div>')
     # The player's place, below the board.
     you_top = board_top + bh + (2 if small else 10)
-    ul = underline(c["you"], 44) if f["turn"] == "you" else ""
+    ul = underline(c["you"], 44, f.get("turn_k", 1.0)) if f["turn"] == "you" else ""
     out.append(f'<div style="position: absolute; left: 16px; right: 16px; top: {you_top}px; display: flex; '
                f'align-items: center; justify-content: space-between">'
                f'<div style="display: flex; align-items: center; gap: 8px">{spool(c)}'
@@ -495,10 +549,12 @@ def game_body(f, mode, dev, uid, style="stone"):
                f'color: {c["you"]}">You{ul}</span></div>'
                f'<div style="display: flex; align-items: baseline; gap: 6px">'
                f'<span style="font-weight: 800; font-size: 20px; line-height: 28px; font-feature-settings: \'tnum\'; '
-               f'color: {c["pencil"]}">{len(st.free)}</span><span style="font-weight: 700; font-size: 14px; '
+               f'color: {c["pencil"]}">{f.get("free", len(st.free))}</span><span style="font-weight: 700; font-size: 14px; '
                f'line-height: 20px; color: {c["graphite"]}">free lines</span></div></div>')
     if not small:
-        out.append(f'<div style="position: absolute; left: 24px; right: 24px; top: {you_top + 44}px; '
+        nk = f.get("note_k", 1.0)
+        out.append(f'<div style="position: absolute; left: 24px; right: 24px; top: {you_top + 44 + round(8 * (1 - nk), 2):g}px; '
+                   f'{"opacity: %.3f; " % nk if nk < 1 else ""}'
                    f'text-align: center; font-weight: 500; font-size: 16px; line-height: 24px; color: {c["pencil"]}">'
                    f'{html.escape(f["note"])}</div>')
     # The tool bar: the charm the player brought, a stone slab on its foot (or
@@ -506,22 +562,28 @@ def game_body(f, mode, dev, uid, style="stone"):
     if f.get("charms", 1):
         name = f.get("charm", "Snip")
         cw, ch = CHARM_W, CHARM_H
-        bar_top = H - (24 if small else 40) - ch
-        icon = scissors(c["pencil"]) if name == "Snip" else firefly(c)
+        bar_top = H - (24 if small else 40) - ch + f.get("bar_dy", 0)
+        press, spent = f.get("press", 0.0), f.get("spent", 0.0)
+        icon = scissors(mix(c["pencil"], c["graphite"], spent)) if name == "Snip" else firefly(c)
         if style == "stone":
-            art, pad = slab(cw, ch, c["card"], c, uid + "ch", 13, 14), f"0 0 {FOOT}px"
+            art = slab(cw, ch, mix(c["card"], c["board"], spent), c, uid + "ch", 13, 14, sink=press)
+            pad = f"0 0 {FOOT}px"
         else:
             art, pad = tag_svg(cw, ch - 4, c, c["card"], 10), "6px 0 0"
-        count = (f'<span style="position: absolute; right: -8px; top: -8px; min-width: 24px; height: 22px; '
-                 f'border-radius: 12px 10px 12px 9px; background: {c["you"]}; border: 1.5px solid {c["pencil"]}; '
+        n_left, ck = f.get("count", 1), f.get("count_k", 1.0)
+        pebble_ink = mix(c["you"], c["graphite"], spent)
+        count = (f'<span style="position: absolute; right: -8px; top: {-8 + round(FOOT * press, 2):g}px; min-width: 24px; '
+                 f'height: 22px; {"transform: scale(%.3f); " % ck if ck != 1 else ""}'
+                 f'border-radius: 12px 10px 12px 9px; background: {pebble_ink}; border: 1.5px solid {c["pencil"]}; '
                  f'color: {c["paper"]}; font-size: 12px; font-weight: 800; display: flex; align-items: center; '
-                 f'justify-content: center; box-sizing: border-box">1</span>')
+                 f'justify-content: center; box-sizing: border-box">{n_left}</span>')
         out.append(f'<div role="toolbar" aria-label="Charms" style="position: absolute; left: 0; right: 0; '
                    f'top: {bar_top}px; display: flex; justify-content: center">'
-                   f'<button type="button" aria-label="{name}, 1 left" style="position: relative; width: {cw}px; '
+                   f'<button type="button" aria-label="{name}, {n_left} left" style="position: relative; width: {cw}px; '
                    f'height: {ch}px; border: none; background: transparent; padding: {pad}; box-sizing: border-box">'
                    f'{art}<span style="position: relative; display: flex; align-items: center; '
-                   f'justify-content: center; height: 100%">{icon}</span>{count}</button></div>')
+                   f'justify-content: center; height: 100%{"; transform: translateY(%.2fpx)" % (FOOT * press) if press else ""}">'
+                   f'{icon}</span>{count}</button></div>')
     return "".join(out)
 
 
@@ -809,10 +871,11 @@ def hatch_fill(uid, d, c, color=None, gap=3.2, width=0.9):
             f'<path d="{" ".join(lines)}" stroke="{color}" stroke-width="{width}" clip-path="url(#hf{uid})"/>')
 
 
-def slab(w, h, fill, c, uid, seed, r=14, foot=FOOT, edge=None):
-    """A button as a flat stone slab on its hatched foot."""
+def slab(w, h, fill, c, uid, seed, r=14, foot=FOOT, edge=None, sink=0.0):
+    """A button as a flat stone slab on its hatched foot. sink (0 to 1) is how
+    far a press has sunk it onto the foot."""
     edge = edge or c["pencil"]
-    top = wob(2, 2, w - 4, h - 4 - foot, r, seed)
+    top = wob(2, 2 + foot * sink, w - 4, h - 4 - foot, r, seed)
     base = wob(2, 2 + foot, w - 4, h - 4 - foot, r, seed)
     return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true" '
             f'style="position: absolute; left: 0; top: 0; overflow: visible">'

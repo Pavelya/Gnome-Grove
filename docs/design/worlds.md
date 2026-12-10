@@ -196,7 +196,7 @@ world is a part of the forest, and each boss is a forest trickster.
 | Rune marks | 7 marks for the points | Code |
 | App icon and feature graphic | A gnome hat over a triangle of three points | Drawn from the app's own pictures, as Pinfold's store images are |
 
-The moods follow the core's moments, mapped to Sim in D-03 (for example, smug when the player
+The moods follow the core's moments, mapped to Sim on [`motion.md`](motion.md#faces) (for example, smug when the player
 has 2 safe lines or fewer, worried when the gnome does).
 
 ## Board themes
@@ -236,6 +236,7 @@ reused; only the ones marked **new** are made for Sim.
 | `sfx_firefly` **new** | Firefly used | Code: a soft rising chime |
 | `sfx_gnome` **new** | Gnome used, and the Gnome Gang's trick | Code: two bouncy notes, a hop |
 | `sfx_magpie` **new** | Magpie used, and the Magpie's trick | `fx_wing_flap`: a quick flap, like a page flicked |
+| `sfx_wake` **new** | The sixth stone wakes (tutorial lesson 4, World 8's boss) | Code: a soft knock, then a two-note chime |
 | `sfx_pebble` **new** (after launch) | Pebble used | `fx_pebble_drop`: a small stone set down on wood |
 | `sfx_snooze` **new** (after launch) | Snooze used | Code: three falling notes |
 | `sfx_twin` **new** (after launch) | Twin Spin used | `sfx_line` twice, fast |
@@ -298,7 +299,7 @@ versions.
 ### Made in code (no shopping)
 
 Rune marks, board touches (4 per world), every board element of every theme, the theme sounds,
-the danger knock, the low tick, the boss-turn sound, the firefly, gnome and snooze sounds, and
+the danger knock, the low tick, the boss-turn sound, the firefly, gnome, waking and snooze sounds, and
 every result and map sound from the core.
 
 ### Budget check

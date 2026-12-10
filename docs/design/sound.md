@@ -12,7 +12,7 @@ that Sim reuses. Which world needs what is on [`worlds.md`](worlds.md). The soun
 | --- | --- | --- | --- |
 | Music | 6 tracks, 1 optional | Suno, song mode | The owner, from the prompts below |
 | Source sounds | 4 (6 files) | Suno Sounds, One Shot; a phone if Suno's isn't clean | The owner |
-| Sim's sounds made in code | 3 | A script, from the recipes below | Claude |
+| Sim's sounds made in code | 4 | A script, from the recipes below | Claude |
 | The core's sounds | 9 | Already in the core | Nobody |
 
 Board sounds belong to the board theme, music to the world (`worlds.md`, "Two words"). Sixth Stone
@@ -25,7 +25,7 @@ The core's sound rules hold. The ones that shape this page:
 
 1. **The game works on mute.** Every moment is carried by the animation and the vibration.
 2. **Few sounds in a level.** Only a line drawn, a closed triangle, danger, low safe lines, a boss's
-   trick and the charms make a sound. Buttons, notes and cards are silent.
+   trick, the charms and the sixth stone waking make a sound. Buttons, notes and cards are silent.
 3. **Pen and paper, and soft notes.** Things happening on the board sound like a pen on paper.
    Rewards and warnings are soft notes made in code.
 4. **Notes that fit every track.** Notes made in code use only D, E, G and A. So every music
@@ -38,7 +38,7 @@ The core's sound rules hold. The ones that shape this page:
 
 ## Sound effects in a level
 
-When each sound starts, to the millisecond, is set in Sim's motion page (D-03). "Volume" is "half"
+When each sound starts, to the millisecond, is on [`motion.md`](motion.md#sounds-by-their-start). "Volume" is "half"
 for sounds heard often and "full" for the rest.
 
 | Sound | When it plays | Length | Volume | Made from |
@@ -49,6 +49,7 @@ for sounds heard often and "full" for the rest.
 | `sfx_safe_low` | The player's safe lines drop to 2. Once a game | 200 ms | half | Core (Pinfold's `sfx_dots_low`) |
 | `sfx_boss_turn` | A boss announces its trick, one turn ahead | 800 ms | full | Core |
 | `sfx_draw` | A game ends in a draw (4 or 5 points, or a board with pebbles) | 800 ms | full | Core |
+| `sfx_wake` | The sixth stone wakes: tutorial lesson 4, and World 8's boss before rounds 2 and 3 | 1,500 ms | full | Code (recipe below) |
 
 ## Charms and boss tricks
 
@@ -230,6 +231,7 @@ nylon string) and **wood** (a short hollow knock). D5 is the D above middle C.
 | `sfx_fog` | Pluck D3 and A3 together, soft, with a slow wobble in pitch and a long fade | 700 ms |
 | `sfx_firefly` | Mallet A5, D6, E6, 60 ms apart, soft, the last held | 500 ms |
 | `sfx_gnome` | Pluck G4, then D5 80 ms later, short and bouncy | 300 ms |
+| `sfx_wake` | Wood, a soft low knock as the stone rises; 800 ms later mallet D5, then A5 100 ms after it, soft, the last held | 1,500 ms |
 
 ## Choosing and saving
 
