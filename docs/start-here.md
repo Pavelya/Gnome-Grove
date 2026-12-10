@@ -485,9 +485,14 @@ the pictures are generated and checked in their final colours.
   rule: nothing moves for more than 5 seconds).
 - **A closed triangle** cracks, then is scribbled over in its owner's ink and its area hatched,
   like a crossed-out sum.
-- **A fogged line** is a grey pencil line.
+- **A fogged line** is a thin grey pencil line, drawn twice, so its shape tells it from the inks.
 - **A pebble** is a small, flat, hatched pebble with a tuft of moss, sitting in the middle of a
   dotted path ([`design/stones.md`](design/stones.md)).
+- **The parts around the board are rune stones** drawn in ink: buttons are stone slabs that sink
+  onto a hatched foot when pressed, cards are slabs, stars are standing stones
+  ([decision 0012](decisions/0012-parts-drawn-as-rune-stones.md)).
+- **Sizes and drawing rules** for the board, its pieces and the frame around it are on
+  [`design/board.md`](design/board.md), drawn on the canvas.
 - **Characters live around the board, never on it:** the boss or the gnome across the board, the
   doodles on the map page.
 
