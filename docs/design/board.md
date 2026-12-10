@@ -3,7 +3,8 @@
 How Sixth Stone draws its board, its pieces and the frame around them, in the Moss and Ember look
 ([decision 0003](../decisions/0003-look-moss-and-ember.md)) with the standing stones of
 [`stones.md`](stones.md). This page is the launch look's board theme: the sizes, the drawing rules
-and the colour roles that the board view (A-01) is built from.
+and the colour roles that the board view (A-01) is built from. The parts around the board are
+drawn as rune stones ([decision 0012](../decisions/0012-parts-drawn-as-rune-stones.md)).
 
 The frames are on the canvas, **[Sixth Stone canvas](https://claude.ai/artifact/HbQgPG4MLBjmnZMeq9dx11)**:
 light on the first row, dark below, the measurements on a tall sheet at the right end.
@@ -19,12 +20,12 @@ light on the first row, dark below, the measurements on a tall sheet at the righ
 | A 320 dp phone | The game in play on the smallest phone |
 | The level card | The card over the map, with the board at 48 dp |
 | The level card's board, close up | The card's board at actual size and four times, without runes and with them |
+| Not chosen: B. Thread and tags | The level card and a game in play in the direction not chosen, below the frames |
 
 The gnome and Bog Wisp on the frames are stand-ins drawn in code. The real pictures come from the
-picture sheets ([`illustrations.md`](illustrations.md)) after the design gate (D-04). The frame
-around the board (top row, the opponent's place, the player's row, the charm bar, the level card)
-is the series' core board view and screens: it is drawn only to place the board and check that it
-fits.
+picture sheets ([`illustrations.md`](illustrations.md)) after the design gate (D-04). Where each
+part around the board sits (top row, the opponent's place, the player's row, the charm bar, the
+level card) is the series' core board view and screens; how each part is drawn is Sixth Stone's.
 
 Every board on the canvas is a real position. The script that draws it checks that only the
 triangle shown as closed is closed, and finds the danger lines itself.
@@ -107,22 +108,60 @@ player's row below.
 
 | | 360 dp phone | 320 dp phone |
 | --- | --- | --- |
-| Top row | 48 dp: Pause (48 by 48), the level in Figtree 14/20 bold Graphite, a boss's rounds | the same, 8 dp from the top |
+| Top row | 48 dp: Pause, the level in Figtree 14/20 bold Graphite, a boss's rounds | the same, 8 dp from the top |
+| Pause | a 40 dp stone, two 2.6 dp Pencil bars carved in, in a 48 dp button 8 dp from the left | the same |
+| A boss's rounds | three 18 dp standing stones: won in Ember with a Pencil edge, to come in Board with an Ember edge | the same |
 | Opponent's picture, round, Card colour, 1.5 dp Pencil edge | 104 dp | 64 dp |
-| Opponent's name | Figtree 20/28 bold, Moss, centred under the picture | the same |
-| Board's top below the name | 8 dp | 4 dp |
-| Player's row below the board | 10 dp: spool and "You" in Figtree 20/28 bold Ember; free lines at the right, the number 20/28 extra bold with tnum | 4 dp, the same row |
+| Its stone ring | 2.5 dp Pencil, drawn by hand, 8 dp outside the picture | the same, 6 dp outside |
+| Opponent's name | Figtree 20/28 bold, Moss, 2 dp under the ring | the same |
+| Board's top below the name | 8 dp | 2 dp |
+| Player's row below the board | 10 dp: spool and "You" in Figtree 20/28 bold Ember; free lines at the right, the number 20/28 extra bold with tnum | 2 dp, the same row |
 | Note under the player's row | Figtree 16/24 Pencil, one line | none: no room |
 | Turn mark | a 2.2 dp thread under the name of the side to move, in its ink | the same |
-| Charm button | 72 by 56 dp, 16 dp corners, 2 dp Moss pale edge on Card; 40 dp above the bottom | the same, 24 dp above the bottom |
-| Charm count | 22 dp Ember disc, Paper digits, Figtree 12 extra bold | the same |
+| Charm button | a 76 by 64 dp slab: 59 dp of Card with 14 dp corners and a 2 dp Pencil edge, on a 5 dp hatched foot; 40 dp above the bottom | the same, 24 dp above the bottom |
+| Charm count | a 24 by 22 dp Ember pebble, 1.5 dp Pencil edge, Paper digits in Figtree 12 extra bold | the same |
 
-A boss's rounds are three 10 dp rings in Ember at the right of the top row, filled for each round
-won. Fraunces is used only for headings, never for numbers ([decision 0003](../decisions/0003-look-moss-and-ember.md)).
+Fraunces is used only for headings, never for numbers ([decision 0003](../decisions/0003-look-moss-and-ember.md)).
+
+## Rune stones
+
+Every part around the board is drawn in ink as a stone
+([decision 0012](../decisions/0012-parts-drawn-as-rune-stones.md)), so each screen belongs to the
+game and none looks like a stock app or like Pinfold's notebook.
+
+- **A slab** is a button or a card: a rounded rectangle in its fill colour with a 2 dp Pencil edge,
+  standing on a foot of the same shape 5 dp lower, filled with the Board colour and hatched in
+  Graphite. When pressed, the slab sinks 5 dp onto its foot and the foot is hidden; it rises when
+  let go. How fast is D-03's.
+- **A small stone** is Pause, Close, a goal or a strength mark: a standing stone
+  ([`stones.md`](stones.md#how-an-outline-is-made)) with its mark carved in.
+- **Drawn by hand, the same every time.** A slab's outline is a rounded rectangle traced through
+  points: 3 round each corner (at 0°, 45° and 90° of the corner) and one every 48 dp along each
+  side. Each point is nudged up to 1.2 dp in x and y (the tiles 1.4 dp, the ring 1.6 dp, the card 2.2 dp), by the generator in
+  [`stones.md`](stones.md#how-an-outline-is-made) from the part's seed, then joined by a closed
+  Catmull-Rom curve. Seeds: the card 41, Play 77, the charm button 13, the three tiles 60 to 62,
+  the opponent's ring 91; standing stones: Pause 11, Close 5, the goals 8 to 10, the strength marks
+  3 to 5, a boss's rounds 21 to 23.
 
 ## The level card
 
-The card shows the board as a 48 dp picture beside the opponent and the charm. Its stones are
+The card is a stone slab over the dimmed map. Under the world's name, three tiles show who you
+play, the board and your charm; then the stars as three standing stones; then Play, the largest
+thing on the card. Close is always in its top right corner.
+
+| | 360 dp phone |
+| --- | --- |
+| The card | a stone slab over the dimmed map, 340 dp wide, 268 dp from the top of the screen: Card colour, 30 dp corners, 2 dp Pencil edge; a dotted Graphite guide 8 dp inside, as on the board |
+| Close | a 40 dp stone with a 2.4 dp cross, in a 48 dp button, 12 dp from the card's top and 22 dp from the right |
+| Heading | the world and level in Figtree 14/20 bold Graphite; the world's name in Fraunces 30/38, with a 2.2 dp Moss thread under it |
+| Tiles | who you play, the board, your charm: three 96 by 124 dp slabs, 12 dp apart, Board colour, 16 dp corners, 1.5 dp Pencil edge; a 48 dp picture, the name in Figtree 14/18 extra bold, a line in 12/16 Graphite |
+| Computer's strength | three small standing stones after its word, filled in Moss up to its strength |
+| Stars | "Stars" in Figtree 14/20 bold Graphite, then three standing stones in a 44 dp box: won in Ember with a Pencil edge and a Paper star carved in; to win in Board with Graphite edge and star. Each has its words under it in Figtree 13/18 |
+| Play | a 248 by 68 dp slab, 36 dp above the bottom: 63 dp of Moss with 16 dp corners and a 2 dp Pencil edge, on a 5 dp foot hatched in Graphite (0.9 dp lines every 3.2 dp); "Play" in Figtree 22 extra bold Paper |
+| Pressed | a slab sinks 5 dp onto its foot, so the foot is hidden; it rises when let go |
+| Drawn by hand | each outline is a rounded rectangle whose points are nudged up to 1.2 dp (tiles 1.4, the card 2.2) from a seed, so it looks drawn and stays the same on every phone |
+
+The board is a 48 dp picture on its tile. Its stones are
 smaller than D-05's card stones and **carry no rune**: at 48 dp the runes turn to specks, and
 D-05's larger stones cover most of the lines. The card only has to show the board's shape, its
 pebbles and any lines it starts with.
@@ -138,14 +177,14 @@ in light and dark alike; roles not listed keep the core's defaults.
 | --- | --- | --- |
 | `primary` | Moss | Main buttons, such as Play |
 | `onPrimary` | Paper | Text on main buttons |
-| `secondary` | Ember | The player's marks: the charm count |
+| `secondary` | Ember | The player's marks: the charm count, won stars |
 | `onSecondary` | Paper | Digits on the charm count |
 | `background`, `surface` | Paper | The screen around the board |
 | `surfaceContainer` | Card | Cards, sheets and dialogs, such as the level card |
 | `onSurface`, `onBackground` | Pencil | Text and icons |
 | `onSurfaceVariant` | Graphite | Secondary text |
 | `outline` | Graphite | Edges that must be seen |
-| `outlineVariant` | Moss pale | Quiet edges, such as a charm button's |
+| `outlineVariant` | Moss pale | Quiet edges |
 
 ## Checks
 
@@ -167,7 +206,11 @@ and [`stones.md`](stones.md#checks).
 | Play button | Paper on Moss | 4.5 | 11.50 | 5.27 |
 | Charm count | Paper on Ember | 4.5 | 4.82 | 11.35 |
 | Charm icon | Pencil on card | 3 | 13.90 | 12.43 |
-| Charm button edge (quiet; the icon carries it) | Moss pale on card | – | 1.69 | 1.28 |
+| Slab edge, stone outlines | Pencil on paper | 3 | 11.56 | 14.11 |
+| Star carved in a won goal | Paper on Ember | 3 | 4.82 | 11.35 |
+| Goal still to win, its star | Graphite on board | 3 | 6.50 | 6.44 |
+| Button's hatched foot | Graphite on board | 3 | 6.50 | 6.44 |
+| Computer's strength | Moss on board | 3 | 12.70 | 4.93 |
 
 Every pair with a target meets it.
 
