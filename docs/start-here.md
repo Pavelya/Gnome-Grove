@@ -448,8 +448,8 @@ Players learn by playing, in four lessons of about 30 seconds, with no rule scre
 tutorial runs them as guided steps.
 
 1. **Draw a line.** Four points, no opponent. Drag from one point to another.
-2. **Don't close red.** Four points, two red lines already drawn. Touching the third line turns
-   it into a danger line, and a note explains in one sentence.
+2. **Don't close your own triangle.** Four points, two of the player's Ember lines already drawn.
+   Touching the third line turns it into a danger line, and a note explains in one sentence.
 3. **Five points: survive.** A game against the beginner computer on five points. Careful play
    ends in a draw, and the draw is celebrated.
 4. **The sixth stone.** A sixth point appears. The note: "Now someone always closes a triangle."
