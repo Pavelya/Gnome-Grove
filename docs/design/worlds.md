@@ -33,7 +33,7 @@ the shopping list counts the default.
 
 | # | Question | Default | Why |
 | --- | --- | --- | --- |
-| 1 | Who is the opponent in ordinary levels? | **A gnome**: one small gnome in a blue hat, with the core's moods and strength looks | The repository is Gnome Grove, and gnomes are the forest's tricksters. Pinfold's ink blot belongs to Pinfold |
+| 1 | Who is the opponent in ordinary levels? | **A gnome**: one small gnome in a moss hat, with the core's moods and strength looks | The repository is Gnome Grove, and gnomes are the forest's tricksters. Pinfold's ink blot belongs to Pinfold |
 | 2 | Does the mini-boss (level 8) need its own character? | **No.** Level 8 is a first meeting with the world's boss, its trick at its weakest | Saves 4 picture sheets. The design doc's sidekicks can come after launch |
 | 3 | Does Lumi, the moon-moth guide, stay? | **No.** The tutorial uses the core's notes and pointing hand, as Pinfold does | One character fewer, and the core's tutorial already works |
 | 4 | Are the points' rune marks pictures? | **No.** They're 7 short pen paths drawn in code | They stay crisp at any size and follow every theme |
@@ -53,9 +53,9 @@ the shopping list counts the default.
 | Charm | The charm the boss gives: its picture is on the shared charm sheet; its sound in [Sounds](#sounds-shared-by-every-world) | Shared |
 | Level files and map layout | 15 levels; where each doodle sits beside the path | Engine data and app data |
 
-Every boss is drawn the core's way: one creature in blue ink with white eyes and thick angry
-eyebrows, wearing something red on its head like a crown that slips off when it's beaten. It's
-about as wide as it is tall, to fill the square picture above the board.
+Every boss is drawn the core's way: one creature in moss ink with white eyes and thick angry
+eyebrows, wearing something ember-orange on its head like a crown that slips off when it's beaten.
+It's about as wide as it is tall, to fill the square picture above the board.
 
 ## The map
 
@@ -89,13 +89,13 @@ world is a part of the forest, and each boss is a forest trickster.
 - **New idea:** the rule itself, from 4 points to 6, with the danger warning on.
 - **Mood:** a bright open meadow at the edge of the forest. Calm, welcoming.
 - **Boss: Thistle, a hedgehog.** Trick: erases one of its own lines each round; the player gets a
-  Snip for each round of the fight and at the mini-boss (decision 0008). Crown: a small red apple
-  stuck on its spines. Doing its trick: leaning forward, two cut line ends flying. Beaten: curled
-  half into a ball, the apple rolling off. Gives **Snip**.
+  Snip for each round of the fight and at the mini-boss (decision 0008). Crown: a small ember-orange
+  apple stuck on its spines. Doing its trick: leaning forward, two cut line ends flying. Beaten:
+  curled half into a ball, the apple rolling off. Gives **Snip**.
 - **Map, nature:** clover, a mound of moss, daisies, a fern, a ladybird, a snail, a low hedge, a
   rolling hill, a small cloud, grass tufts.
-- **Map, places:** lair: a hollow log under a hedge with a red pennant; beaten: the pennant fallen.
-  Start: a ring of six small standing stones.
+- **Map, places:** lair: a hollow log under a hedge with an ember-orange pennant; beaten: the
+  pennant fallen. Start: a ring of six small standing stones.
 - **Board touches:** a clover leaf, a daisy, a snail shell spiral, a grass tuft.
 - **Music:** calm, sunny, welcoming; light flute and harp.
 
@@ -103,14 +103,14 @@ world is a part of the forest, and each boss is a forest trickster.
 
 - **New idea:** hidden lines. Fog hides some of the opponent's lines.
 - **Mood:** a misty marsh at dusk. Quiet, a little mysterious, never scary.
-- **Boss: Bog Wisp, a will-o'-the-wisp.** Trick: hides 3 lines in fog, one more each round.
-  A floating teardrop flame with a face. Crown: a tiny red lantern hanging from its curled tip.
-  Doing its trick: puffing out two fog clouds. Beaten: shrunk and flickering, the lantern dropping.
-  Gives **Firefly**.
+- **Boss: Bog Wisp, a will-o'-the-wisp.** Trick: hides 3 lines in fog, one more each round. A
+  floating teardrop flame with a face. Crown: a tiny ember-orange lantern hanging from its curled
+  tip. Doing its trick: puffing out two fog clouds. Beaten: shrunk and flickering, the lantern
+  dropping. Gives **Firefly**.
 - **Map, nature:** reeds and cattails, lily pads with a frog, a heron, a dead tree, fog swirls, a
   dragonfly, marsh grass, a small rowing boat in the reeds.
-- **Map, places:** lair: a crooked hut on stilts with a red pennant; beaten: the pennant fallen,
-  the fog swirls gone. Start: a short wooden boardwalk.
+- **Map, places:** lair: a crooked hut on stilts with an ember-orange pennant; beaten: the pennant
+  fallen, the fog swirls gone. Start: a short wooden boardwalk.
 - **Board touches:** a reed, a ripple, a dragonfly, a fog swirl.
 - **Music:** misty flutes over a low drone; slower and more spacious than World 1.
 
@@ -118,14 +118,14 @@ world is a part of the forest, and each boss is a forest trickster.
 
 - **New idea:** lines that move.
 - **Mood:** a mossy hollow full of mushrooms. Playful, a little mischievous.
-- **Boss: the Gnome Gang**, three gnomes on one picture: the ordinary gnome's big brothers.
-  Trick: moves one of your lines every 4th turn, every 3rd in round 3. Crown: their three red
+- **Boss: the Gnome Gang**, three gnomes on one picture: the ordinary gnome's big brothers. Trick:
+  moves one of your lines every 4th turn, every 3rd in round 3. Crown: their three ember-orange
   pointed hats. Doing its trick: two of them carrying a line between them like a rope. Beaten:
   tumbled in a heap, the hats slipping off. Gives **Gnome**.
 - **Map, nature:** toadstools of different sizes, puffballs, a tree stump, acorns, a beetle, a
   lantern on a stick, fallen leaves, one tiny toadstool.
-- **Map, places:** lair: a big toadstool house with a round door and a red pennant; beaten: the door
-  open, the pennant fallen. Start: a fairy ring of tiny mushrooms.
+- **Map, places:** lair: a big toadstool house with a round door and an ember-orange pennant;
+  beaten: the door open, the pennant fallen. Start: a fairy ring of tiny mushrooms.
 - **Board touches:** a mushroom, an acorn, a spore puff, a small spiral.
 - **Music:** bouncy bassoon and pizzicato; cheeky.
 
@@ -134,31 +134,32 @@ world is a part of the forest, and each boss is a forest trickster.
 - **New idea:** lines that change owner.
 - **Mood:** a riverbank of willows on a windy day. Lively, airy.
 - **Boss: Magpie**, a vain collector of shiny things. Trick: hands you one of its own lines per
-  round; in round 3 two, the first on its 4th turn at the earliest and the second at least 4
-  turns later (decision 0010). Crown: a red bottle cap worn like a crown. Doing its trick: wings
-  spread, a red thread in each claw. Beaten: feathers ruffled, the cap slipping off. Gives
-  **Magpie**.
+  round; in round 3 two, the first on its 4th turn at the earliest and the second at least 4 turns
+  later (decision 0010). Crown: an ember-orange bottle cap worn like a crown. Doing its trick: wings
+  spread, a moss thread dangling from its beak and another from one foot: its own lines, which it
+  hands over. Beaten: feathers ruffled, the cap slipping off. Gives **Magpie**.
 - **Map, nature:** weeping willows, a kite, blowing leaves, wind swirls, a weathervane, a
   dandelion clock with seeds flying, a river bend, a feather.
-- **Map, places:** lair: a big messy nest high in a willow, a few shiny trinkets in it, a red
-  pennant; beaten: the pennant fallen, the trinkets scattered. Start: a small wooden footbridge.
+- **Map, places:** lair: a big messy nest high in a willow, a few shiny trinkets in it, an
+  ember-orange pennant; beaten: the pennant fallen, the trinkets scattered. Start: a small wooden
+  footbridge.
 - **Board touches:** a leaf, a wind swirl, a feather, a dandelion seed.
 - **Music:** airy strings and chimes; light, a little restless.
 
 ### World 5: Stony Brook (after launch)
 
 - **New idea:** blocked paths (pebbles), and boards that start half drawn.
-- **Boss: Mossback, a slow mossy troll.** Trick: drops pebbles. Crown: a red flower growing in the
-  moss on its head. Gives **Pebble**.
-- **Map:** river stones, a stream, a fish, a water wheel, a cairn, an otter. Lair: a stone bridge
-  with the troll's cave under it. Start: stepping stones.
+- **Boss: Mossback, a slow mossy troll.** Trick: drops pebbles. Crown: an ember-orange flower
+  growing in the moss on its head. Gives **Pebble**.
+- **Map:** river stones, a stream, a fish, a water wheel, a cairn, an otter, a mossy rock, a small
+  waterfall. Lair: a stone bridge with the troll's cave under it. Start: stepping stones.
 - **Music:** marimba and water textures.
 
 ### World 6: Moonlit Glade (after launch)
 
 - **New idea:** the 7-point board; the player starts more often.
-- **Boss: Sleepy Owl.** Trick: skips its turn at the worst moment for you. Crown: a red nightcap.
-  Gives **Snooze**.
+- **Boss: Sleepy Owl.** Trick: skips its turn at the worst moment for you. Crown: an ember-orange
+  nightcap. Gives **Snooze**.
 - **Map:** a crescent moon and stars as doodles (never a dark sky, as on Pinfold's Night sky page),
   a moth, a sleeping fox, bell flowers, a tall pine, an owl feather. Lair: a hollow oak with an owl hole. Start: a
   clearing with a lantern.
@@ -167,8 +168,8 @@ world is a part of the forest, and each boss is a forest trickster.
 ### World 7: Twin Oaks (after launch)
 
 - **New idea:** double turns.
-- **Boss: the Twin Squirrels**, two on one picture. Trick: make you draw two lines. Crown: two red
-  acorn caps. Gives **Twin Spin**.
+- **Boss: the Twin Squirrels**, two on one picture. Trick: make you draw two lines. Crown: two
+  ember-orange acorn caps. Gives **Twin Spin**.
 - **Map:** an oak, oak leaves, a rope swing, a ladder, a pile of nuts, a pine cone, a bucket on a
   rope. Lair: two oaks joined by a
   rope bridge. Start: a tree with a knot-hole door.
@@ -178,7 +179,7 @@ world is a part of the forest, and each boss is a forest trickster.
 
 - **New idea:** everything, with the danger warning off, on all three board sizes.
 - **Boss: the Sixth Stone**, an ancient rune stone with a face. It plays perfectly. Crown: a ring
-  of small red flowers. Its reward is Endless mode.
+  of small ember-orange flowers. Its reward is Endless mode.
 - **Map:** giant roots, ancient trees, standing stones, glowing mushrooms drawn as plain doodles.
   Lair: a stone circle inside a giant hollow tree. Start: a root archway.
 - **Music:** the main melody, full and solemn.

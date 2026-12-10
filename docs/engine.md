@@ -603,7 +603,8 @@ every level, stars and boss rounds come from the core after the move into the se
 **The input** is `LevelSetup`, a plain Kotlin value with Sim's level fields: points, who draws
 first, the player's and the computer's start lines, pebbles, fogged computer lines, the
 computer's `ComputerSettings` (k, early k, holds out), the charms each side holds, and whether a
-draw passes. The player is red, the computer blue. A level here is one game.
+draw passes. The player is `Player.RED` and the computer `Player.BLUE`: the engine's names for the
+two sides, not their colours, which on screen are Ember and Moss. A level here is one game.
 
 **The proof.** `LevelBench(level).prove()` is the level's value for the player when both sides
 play perfectly with their charms, from `CharmSolver`, with the fog lifted. The level can be won
@@ -715,8 +716,8 @@ points=6 move=R red=0-2,0-4,2-5,3-4,3-5 blue=0-5,1-3,1-5,2-3,4-5 charm=snip answ
 | Field | Meaning |
 | --- | --- |
 | `points` | The board: 5, 6 or 7 points |
-| `move` | The side to move, `R` or `B`. Red drew first, so red is to move when both sides have drawn as many lines, and blue when blue has drawn one fewer |
-| `red`, `blue` | Each side's lines, as point pairs |
+| `move` | The side to move, `R` (`Player.RED`) or `B` (`Player.BLUE`). `R` drew first, so `R` is to move when both sides have drawn as many lines, and `B` when `B` has drawn one fewer |
+| `red`, `blue` | Each side's lines, as point pairs: `red` for `Player.RED`, `blue` for `Player.BLUE` |
 | `pebbles` | Lines under a pebble |
 | `charm` | The one charm the side to move holds. The other side holds none |
 | `answer` | The winning action, as a game record writes it: a line (`0-2`) or a charm use (`snip:0-4`, `gnome:3-4>3-5`, `twin-spin`) |

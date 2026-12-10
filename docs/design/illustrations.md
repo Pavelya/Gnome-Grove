@@ -36,7 +36,7 @@ Every file has one name, set by its sheet. Never rename a file by hand.
 | 2. The log | `~/Sixth Stone art/art_log.txt` | One line per kept sheet: date, sheet, ChatGPT plan, which try was kept | `2026-12-03 boss-world-1 ChatGPT Pro try 2, left image` |
 | 3. Pictures in the app | The core's picture folder (Pinfold's: `app/src/main/res/drawable-nodpi/`) | `<sheet>_<picture>.png`, the sheet name with `_` for `-` | `boss_world_1_smug.png` |
 | 4. Dark versions | Same folder | `<sheet>_<picture>_dark.png` | `boss_world_1_smug_dark.png` |
-| 5. Theme versions (sheets marked **themed**) | Same folder | `<sheet>_<picture>_<theme>.png` and `..._<theme>_dark.png` | `boss_world_1_smug_star_chart.png` |
+| 5. Theme versions (sheets marked **themed**) | Same folder | `<sheet>_<picture>_<theme>.png` and `..._<theme>_dark.png` | `boss_world_1_smug_<theme>.png` |
 | 6. The register | `docs/assets.md` | One row per sheet, written by the core's script | — |
 
 Stages 3 to 6 are done by the core's picture script (Pinfold's `make_pictures.py`), not by hand.
@@ -174,7 +174,7 @@ A starting point for the app icon. Under the core's rules a person redraws the i
 and the draft and the final both get a reverse image search (Google Lens and TinEye). This sheet
 stays in `docs/design/` as a reference, with its register row starting "Reference:".
 
-> A square app icon concept on a plain warm kraft-paper background: a ember-orange pointed gnome hat
+> A square app icon concept on a plain warm kraft-paper background: an ember-orange pointed gnome hat
 > with its tip bent to one side, sitting on top of a triangle made of three round ink dots joined by
 > three straight pen lines. Bold, simple, centred, readable at a very small size. Drawn as clean
 > ballpoint pen lines with straight parallel hatching. Use only ember-orange ink #9E470A, dark
@@ -288,7 +288,7 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a small crooked wooden hut standing on four stilts
 > in still water, a pointed roof, one round window, two curling swirls of fog around its stilts and
-> a ember-orange pennant flag on the roof; the same hut with the fog gone and the flag fallen; a
+> an ember-orange pennant flag on the roof; the same hut with the fog gone and the flag fallen; a
 > short wooden boardwalk of planks leading over the water. Each doodle stands alone on the empty
 > background. Drawn as clean ballpoint pen lines of even weight with round ends, shaded with
 > straight parallel hatching, like doodles in the margin of a school notebook. The huts, the water,
@@ -315,7 +315,7 @@ the gnome's bigger brothers.
 > A character sheet of three cartoon gnomes of the same kind as in the attached sheet, but older and
 > bigger, drawn as one group three times side by side, each group separate with space around it. In
 > each group the three gnomes stand shoulder to shoulder, touching, the middle one a little taller.
-> Each has a ember-orange pointed hat worn like a crown, a big round nose, a fluffy beard, a short
+> Each has an ember-orange pointed hat worn like a crown, a big round nose, a fluffy beard, a short
 > round body and two small hands. Their faces have large round eyes with white eyeballs and dark
 > pupils and thick angry eyebrows. Each group is about as wide as it is tall. A small flat oval
 > shadow of pale moss-green hatching lies under each group. Left: smug, eyes half closed, wide
@@ -354,7 +354,7 @@ the gnome's bigger brothers.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a house made from one big toadstool, a round wooden
-> door and a small round window in its stem, a spotted cap for a roof, a ember-orange pennant flag
+> door and a small round window in its stem, a spotted cap for a roof, an ember-orange pennant flag
 > on top of the cap; the same toadstool house with its door open and the flag fallen; a fairy ring
 > of tiny mushrooms in a circle on the grass. Drawn as clean ballpoint pen lines of even weight with
 > round ends, shaded with straight parallel hatching, like doodles in the margin of a school
@@ -374,7 +374,7 @@ the gnome's bigger brothers.
 
 > A character sheet of one cartoon creature, drawn three times side by side, each one separate with
 > space around it. The creature is a plump round magpie standing on two thin legs, a long straight
-> tail, dark feathers on its head, back and wings and pale feathers on its belly, and a ember-orange
+> tail, dark feathers on its head, back and wings and pale feathers on its belly, and an ember-orange
 > bottle cap worn on its head like a crown. It is about as wide as it is tall. Its face has two
 > large round eyes with white eyeballs and dark pupils and thick angry eyebrows, and a short pointed
 > beak. A small flat oval shadow of pale moss-green hatching lies under it. Left: smug, eyes half
@@ -413,7 +413,7 @@ the gnome's bigger brothers.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a big untidy nest of twigs high in the top of a
-> willow tree, a few small shiny trinkets in it (a button, a ring, a key), a ember-orange pennant
+> willow tree, a few small shiny trinkets in it (a button, a ring, a key), an ember-orange pennant
 > flag sticking out of the nest; the same nest with the trinkets scattered on the ground below and
 > the flag fallen; a small arched wooden footbridge over a stream. Drawn as clean ballpoint pen
 > lines of even weight with round ends, shaded with straight parallel hatching, like doodles in the
@@ -470,7 +470,7 @@ the gnome's bigger brothers.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: an old arched stone bridge over a stream, a dark
-> cave opening under it, a ember-orange pennant flag on the top of the arch; the same bridge with
+> cave opening under it, an ember-orange pennant flag on the top of the arch; the same bridge with
 > the flag fallen; a line of stepping stones across a stream. Drawn as clean ballpoint pen lines of
 > even weight with round ends, shaded with straight parallel hatching, like doodles in the margin of
 > a school notebook. The bridges, the streams and the stepping stones in dark moss-green ink #182C13
@@ -488,7 +488,7 @@ the gnome's bigger brothers.
 
 > A character sheet of one cartoon creature, drawn three times side by side, each one separate with
 > space around it. The creature is a fluffy round owl with two small ear tufts, short wings and a
-> small hooked beak, wearing a ember-orange nightcap with a bobble like a crown. It is about as wide
+> small hooked beak, wearing an ember-orange nightcap with a bobble like a crown. It is about as wide
 > as it is tall. Its face has two large round eyes with white eyeballs and dark pupils and thick
 > angry eyebrows. A small flat oval shadow of pale moss-green hatching lies under it. Left: smug,
 > eyes half closed and sleepy, a wide sly smile under its beak. Middle: doing its trick, pretending
@@ -527,7 +527,7 @@ the gnome's bigger brothers.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: an old hollow oak tree with a round owl hole high
-> in its trunk and a ember-orange pennant flag on its top branch; the same oak with the flag fallen;
+> in its trunk and an ember-orange pennant flag on its top branch; the same oak with the flag fallen;
 > a lantern on a wooden post in a small clearing. Each doodle stands alone on the empty background,
 > with no dark sky behind it. Drawn as clean ballpoint pen lines of even weight with round ends,
 > shaded with straight parallel hatching, like doodles in the margin of a school notebook. The oaks,
@@ -548,7 +548,7 @@ The two squirrels of each pose touch, so they cut as one picture.
 
 > A character sheet of two cartoon squirrels drawn as one pair three times side by side, each pair
 > separate with space around it. In each pair the two squirrels sit side by side, touching, their
-> big bushy tails curling up behind them, each wearing a ember-orange acorn cap like a crown. Each
+> big bushy tails curling up behind them, each wearing an ember-orange acorn cap like a crown. Each
 > pair is about as wide as it is tall. Their faces have large round eyes with white eyeballs and
 > dark pupils and thick angry eyebrows, and two big front teeth. A small flat oval shadow of pale
 > moss-green hatching lies under each pair. Left: smug, eyes half closed, wide toothy grins, arms
@@ -585,7 +585,7 @@ The two squirrels of each pose touch, so they cut as one picture.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: two oak trees side by side joined by a rope bridge,
-> a small treehouse in one of them and a ember-orange pennant flag on the treehouse roof; the same
+> a small treehouse in one of them and an ember-orange pennant flag on the treehouse roof; the same
 > two oaks with the flag fallen; a tree trunk with a small arched door in a knot-hole. Drawn as
 > clean ballpoint pen lines of even weight with round ends, shaded with straight parallel hatching,
 > like doodles in the margin of a school notebook. The trees, the rope bridges, the treehouses and
@@ -642,7 +642,7 @@ The two squirrels of each pose touch, so they cut as one picture.
 
 > A sheet of separate small doodles of places, laid out in a loose grid with plenty of empty space
 > between them, nothing touching or overlapping: a giant hollow tree with a wide opening, a small
-> ring of standing stones inside it and a ember-orange pennant flag on its top; the same tree with
+> ring of standing stones inside it and an ember-orange pennant flag on its top; the same tree with
 > the flag fallen; an archway formed by two tree roots arching over a path. Drawn as clean ballpoint
 > pen lines of even weight with round ends, shaded with straight parallel hatching, like doodles in
 > the margin of a school notebook. The trees, the stones, the roots and the path in dark moss-green

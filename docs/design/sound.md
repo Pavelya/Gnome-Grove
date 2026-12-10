@@ -15,8 +15,9 @@ that Sim reuses. Which world needs what is on [`worlds.md`](worlds.md). The soun
 | Sim's sounds made in code | 3 | A script, from the recipes below | Claude |
 | The core's sounds | 9 | Already in the core | Nobody |
 
-Board sounds belong to the board theme, music to the world (`worlds.md`, "Two words"). This page
-lists Notebook's board sounds. Star chart and Neon arcade make theirs in code, as in Pinfold.
+Board sounds belong to the board theme, music to the world (`worlds.md`, "Two words"). Sixth Stone
+launches with one theme, its own look, Moss and Ember (`worlds.md`, decision 6), and this page lists
+its board sounds. Shop themes that come later make theirs in code.
 
 ## Rules for all sound
 
@@ -31,8 +32,8 @@ The core's sound rules hold. The ones that shape this page:
    track is in a key that holds all four: the keys below are chosen for that.
 5. **A sound heard every turn never sounds the same twice:** the line has three takes, played in
    turn at 95% to 105% speed.
-6. **Two players on one phone:** red lines play at normal speed, blue lines (the computer's too)
-   at 85%, so the opponent's move sounds a little lower.
+6. **Two players on one phone:** Ember lines play at normal speed, Moss lines (the computer's
+   too) at 85%, so the opponent's move sounds a little lower.
 7. **Same loudness in every file:** every effect is normalised to -22 LUFS over its loudest 400 ms.
 
 ## Sound effects in a level
@@ -42,7 +43,7 @@ for sounds heard often and "full" for the rest.
 
 | Sound | When it plays | Length | Volume | Made from |
 | --- | --- | --- | --- | --- |
-| `sfx_line_1`, `_2`, `_3` | A line is drawn. Red at normal speed, blue at 85% | 200 to 350 ms | half | `fx_pen_line` (Suno Sounds) |
+| `sfx_line_1`, `_2`, `_3` | A line is drawn. Ember at normal speed, Moss at 85% | 200 to 350 ms | half | `fx_pen_line` (Suno Sounds) |
 | `sfx_scribble` | A closed triangle is scribbled over. The player's own at 85% speed, lower | 500 ms | full | `fx_pen_scribble` (Suno Sounds) |
 | `sfx_danger` | A danger line shows | 300 ms | full | Core (Pinfold's `sfx_threat`) |
 | `sfx_safe_low` | The player's safe lines drop to 2. Once a game | 200 ms | half | Core (Pinfold's `sfx_dots_low`) |
@@ -52,7 +53,8 @@ for sounds heard often and "full" for the rest.
 ## Charms and boss tricks
 
 A charm's sound plays when the player confirms it. A boss doing its trick plays the sound of the
-charm it gives, so the player learns the sound before winning the charm.
+charm it gives, so the player learns the sound before winning the charm. Bog Wisp is the one
+exception: its fog has its own sound, and Firefly keeps `sfx_firefly`.
 
 | Sound | Plays for | Length | Volume | Made from |
 | --- | --- | --- | --- | --- |
@@ -275,7 +277,7 @@ repository, in one folder that you back up and keep:
 This folder is the master copy. Only the finished, compressed files enter the repository: Claude
 cuts the loops, trims the effects, matches loudness, converts them to the core's format and names
 them `music_*` and `sfx_*` as on this page. To bring them in, start a session with, for example,
-"Work on V-09, files in ~/Sixth Stone audio". Claude adds the files, their asset-register rows and
+"Work on V-02, files in ~/Sixth Stone audio". Claude adds the files, their asset-register rows and
 the licence copies, and opens the pull request. You listen and merge.
 
 ## Launch checklist
