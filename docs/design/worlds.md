@@ -202,17 +202,18 @@ has 2 safe lines or fewer, worried when the gnome does).
 ## Board themes
 
 A board theme sets how Sim's board pieces look and sound. Sim adds the same list of values to
-every theme. D-01 writes them for the launch look; X-06 gives their colours and paper.
+every theme. The launch look's values, with their sizes, are on [`board.md`](board.md); its
+colours and paper are decision 0003's.
 
 | Board element | Sixth Stone's own look (launch) |
 | --- | --- |
-| Point | A small ink circle with its rune mark |
+| Point | A small standing stone with its rune mark carved in |
 | Line | Spun out like thread from point to point, with a slight sag that settles |
 | Line being dragged | A light pencil line following the finger |
-| Danger line | Dashed, pulsing three beats |
-| Closed triangle | Cracks, then is scribbled over in its owner's ink, its area hatched |
-| Fogged line | A grey pencil line |
-| Pebble (after launch) | An inked pebble doodle on the path |
+| Danger line | Dashed in the player's ink, pulsing three beats |
+| Closed triangle | Cracks, then is scribbled over in its owner's ink, its area hatched in its owner's pale ink |
+| Fogged line | A thin grey pencil line, drawn twice |
+| Pebble (after launch) | A small, flat, hatched pebble with a tuft of moss, on a dotted path |
 
 Every value is drawn in code, so a theme needs no ChatGPT art, and its board sounds are made in
 code too. That makes later Shop themes cheap: each is a list of colours, shapes and sound recipes.

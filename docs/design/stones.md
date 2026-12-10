@@ -82,7 +82,7 @@ It is drawn so it can't be taken for a point:
 - **Smaller and flatter:** about 55% of a stone's size, and wider than tall.
 - **On the path, not at a corner:** it sits in the middle of the blocked line, and the line itself
   shows as a dotted Graphite path, like the board's dotted guide. A fogged line, by contrast, is a
-  solid grey line.
+  solid grey line drawn twice ([`board.md`](board.md)).
 - **Hatched all over, in Graphite,** never Pencil, and with no rune.
 - **A tuft of moss on top,** in Moss pale with a Graphite edge, matching the pebble on the charm
   sheet ([`illustrations.md`](illustrations.md)). The tuft is only decoration: it is quiet against
@@ -168,13 +168,13 @@ to tell from the flat, wide pebble. D-01 and the app draw it as follows.
 
 | | Phone (360 and 320 dp) | 48 dp level card |
 | --- | --- | --- |
-| Size `r` | 12 dp | 5.5 dp |
-| Stone, wide by tall | about 20 by 24 dp | about 9 by 11 dp |
+| Size `r` | 12 dp | 4.5 dp |
+| Stone, wide by tall | about 20 by 24 dp | about 8 by 9 dp |
 | Outline, Pencil | 2 dp | 1 dp |
-| Rune, Pencil | 11.4 dp box, 1.6 dp stroke | 5.2 dp box, 0.9 dp stroke |
+| Rune, Pencil | 11.4 dp box, 1.6 dp stroke | none |
 | Halo, Board colour | 2.5 dp | 1 dp |
-| Space between stones, 7 points | at least 66 dp | about 4 dp |
-| Pebble | about 16 by 10 dp, 1.5 dp outline | about 8 by 5 dp, 0.8 dp outline |
+| Space between stones, 7 points | at least 66 dp | about 8 dp |
+| Pebble | about 16 by 10 dp, 1.5 dp outline | about 6 by 4 dp, 0.8 dp outline |
 
 - **Shape:** the standing stone's steps in [How an outline is made](#how-an-outline-is-made), seed
   *i* + 1 for point *i*. Each stone leans its own way, by up to 6°.
@@ -182,8 +182,9 @@ to tell from the flat, wide pebble. D-01 and the app draw it as follows.
 - **Runes:** point *i* carries rune *i* ([The 7 rune marks](#the-7-rune-marks)), 5% smaller than
   in the round drafts, centred in the stone.
 - **The Pebble** is as in [The Pebble](#the-pebble), the same with every stone.
-- **On the level card** the runes read only just ([Sizes](#sizes)); D-01 decides whether the card
-  keeps them.
+- **On the level card** the stones are smaller and carry no rune: at 48 dp the runes read only
+  just ([Sizes](#sizes)) and the stones cover the lines. The card only has to show the board's
+  shape ([`board.md`](board.md#the-level-card)).
 
 ## Redrawing
 
