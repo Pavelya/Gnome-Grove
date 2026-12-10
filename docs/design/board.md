@@ -83,7 +83,8 @@ touches a stone.
   in its owner's ink.
 - **A danger line** shows on the player's turn, every one at once: each free line that would close
   one of the player's own triangles, dashed in Ember with flat ends. It sees only what the player
-  sees, so a fogged line never makes one. Its three pulses are D-03's.
+  sees, so a fogged line never makes one. How it draws in and pulses three beats is on
+  [`motion.md`](motion.md#danger-lines).
 - **A fogged line** is a thin Graphite line drawn twice, like a pencil gone over. Graphite alone is
   too close to the inks to tell apart (see [Checks](#checks)), so its shape does it: two thin
   strokes against one thick thread.
@@ -132,7 +133,7 @@ game and none looks like a stock app or like Pinfold's notebook.
 - **A slab** is a button or a card: a rounded rectangle in its fill colour with a 2 dp Pencil edge,
   standing on a foot of the same shape 5 dp lower, filled with the Board colour and hatched in
   Graphite. When pressed, the slab sinks 5 dp onto its foot and the foot is hidden; it rises when
-  let go. How fast is D-03's.
+  let go: down in 50 ms, up in 120 ms ([`motion.md`](motion.md#small-moves)).
 - **A small stone** is Pause, Close, a goal or a strength mark: a standing stone
   ([`stones.md`](stones.md#how-an-outline-is-made)) with its mark carved in.
 - **Drawn by hand, the same every time.** A slab's outline is a rounded rectangle traced through

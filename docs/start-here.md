@@ -34,6 +34,7 @@ Sixth Stone's own design pages, in this repository:
 | [`design/worlds.md`](design/worlds.md) | The 8 worlds, what each brings, the map, the board themes, and the shopping list of pictures and sounds |
 | [`design/illustrations.md`](design/illustrations.md) | The ChatGPT prompt for every picture sheet, and the name of every file it becomes |
 | [`design/sound.md`](design/sound.md) | The Suno prompts for every music track and source sound, the sounds made in code, and the file names |
+| [`design/motion.md`](design/motion.md) | How every moment on the game screen moves, when each sound starts, and what shows with animations removed |
 
 ## Where this repository fits
 
@@ -120,7 +121,7 @@ boosters never sold; ads only where the player asks); accessibility; a small stu
 | Medium | Thread and ink: lines are spun like thread, not ruled |
 | Cast | The gnome and the forest tricksters ([`design/worlds.md`](design/worlds.md)) |
 | Board frame | The boss across a round board, like a duel, not a photo above a grid |
-| Signature moments | A line spun out like thread; a closed triangle cracking and being scribbled out; the sixth stone waking in the tutorial |
+| Signature moments | A line spun out like thread; a closed triangle cracking and being scribbled out; the sixth stone waking, in the tutorial and in World 8's boss fight |
 | Boosters | Charms from Sim's own rule: owning a line is bad, so the best charms shed your own lines ([Charms](#charms)) |
 | Music | Cozy folk fantasy: harp, flute, pizzicato ([`design/sound.md`](design/sound.md)) |
 | Source sounds | Pen strokes, a scribble, scissors, wings |
@@ -493,6 +494,8 @@ the pictures are generated and checked in their final colours.
   ([decision 0012](decisions/0012-parts-drawn-as-rune-stones.md)).
 - **Sizes and drawing rules** for the board, its pieces and the frame around it are on
   [`design/board.md`](design/board.md), drawn on the canvas.
+- **How it all moves,** with each sound's start to the millisecond, is on
+  [`design/motion.md`](design/motion.md).
 - **Characters live around the board, never on it:** the boss or the gnome across the board, the
   doodles on the map page.
 
@@ -517,9 +520,9 @@ with its vibration, notes made in code use only D, E, G and A.
 
 Launch needs 6 music tracks from Suno (map, one per launch world, boss), one optional tense boss
 track, and 4 source sounds from Suno Sounds or a phone: a pen line, a scribble, a scissors snip
-and a wing flap. Three charm sounds are made in code; danger, low safe lines, the boss's
-announcement and every result sound come from the core. Prompts, settings and file names are in
-[`design/sound.md`](design/sound.md).
+and a wing flap. Three charm sounds and the sixth stone's waking are made in code; danger, low
+safe lines, the boss's announcement and every result sound come from the core. Prompts, settings
+and file names are in [`design/sound.md`](design/sound.md).
 
 No adaptive music layers at launch. The boss track can crossfade to its tense version when the
 player has 2 safe lines or fewer, using the core's music fades.
