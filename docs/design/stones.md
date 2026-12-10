@@ -3,8 +3,8 @@
 The board's points are small rune stones, not plain circles, so the board matches the game's
 name. This page holds three drafts of the stone (task D-05), the 7 rune marks they carry, and the
 Pebble drawn beside them so it can't be taken for a point. All of it is drawn in code in the
-Moss and Ember look ([decision 0003](../decisions/0003-look-moss-and-ember.md)). The owner picks
-one draft; the pick is written under [The pick](#the-pick), and D-01 draws it.
+Moss and Ember look ([decision 0003](../decisions/0003-look-moss-and-ember.md)). The owner chose
+**B, the standing stone** ([The chosen stone](#the-chosen-stone)); D-01 draws the board with it.
 
 ## What every stone has
 
@@ -161,10 +161,29 @@ So the app can repeat each stone exactly:
 steps with seed 7, the bumps at 80% strength and `(1.25 r k(t) cos t, 0.8 r k(t) sin t)`, where
 `r` is 55% of a stone's size.
 
-## The pick
+## The chosen stone
 
-The owner picks A, B or C. The pick, and any change asked for with it, is written here, and D-01
-draws the board from it.
+**B, the standing stone.** It reads most like a rune stone, and its upright shape is the easiest
+to tell from the flat, wide pebble. D-01 and the app draw it as follows.
+
+| | Phone (360 and 320 dp) | 48 dp level card |
+| --- | --- | --- |
+| Size `r` | 12 dp | 5.5 dp |
+| Stone, wide by tall | about 20 by 24 dp | about 9 by 11 dp |
+| Outline, Pencil | 2 dp | 1 dp |
+| Rune, Pencil | 11.4 dp box, 1.6 dp stroke | 5.2 dp box, 0.9 dp stroke |
+| Halo, Board colour | 2.5 dp | 1 dp |
+| Space between stones, 7 points | at least 66 dp | about 4 dp |
+| Pebble | about 16 by 10 dp, 1.5 dp outline | about 8 by 5 dp, 0.8 dp outline |
+
+- **Shape:** the standing stone's steps in [How an outline is made](#how-an-outline-is-made), seed
+  *i* + 1 for point *i*. Each stone leans its own way, by up to 6°.
+- **Fill** in the Board colour; **outline and rune** in Pencil; lines stop at the halo.
+- **Runes:** point *i* carries rune *i* ([The 7 rune marks](#the-7-rune-marks)), 5% smaller than
+  in the round drafts, centred in the stone.
+- **The Pebble** is as in [The Pebble](#the-pebble), the same with every stone.
+- **On the level card** the runes read only just ([Sizes](#sizes)); D-01 decides whether the card
+  keeps them.
 
 ## Redrawing
 
