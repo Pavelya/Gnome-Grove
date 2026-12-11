@@ -11,7 +11,7 @@ that Sim reuses. Which world needs what is on [`worlds.md`](worlds.md). The soun
 | Group | Count | Made with | Who makes it |
 | --- | --- | --- | --- |
 | Music | 6 tracks, 1 optional | Suno, song mode | The owner, from the prompts below |
-| Source sounds | 4 (6 files) | Suno Sounds, One Shot; a phone if Suno's isn't clean | The owner |
+| Source sounds | 4 (6 files) | Suno Sounds, One Shot | The owner |
 | Sim's sounds made in code | 4 | A script, from the recipes below | Claude |
 | The core's sounds | 9 | Already in the core | Nobody |
 
@@ -108,10 +108,17 @@ are set when Claude cuts each loop: Suno gives little control over how long a tr
 2. **Count your downloads.** Pro allows 20 downloads a month. Launch needs 12 or 13: 6 or 7 tracks
    and 6 sound files. Listen in the browser and download only the version you keep. If Pinfold's
    Suno month and this one overlap, the two games share the same 20.
-3. On the same day, before generating, save Suno's terms and its "Does Suno own the music I make?"
-   help page as PDF: `suno-terms-YYYY-MM-DD.pdf` and `suno-ownership-YYYY-MM-DD.pdf`, with that
-   day's date. Scroll to the end first, or print, so the copy isn't cut after the first screen.
-   They go in `licences/` in the audio folder, and later in the repository's licence folder.
+3. **Save the terms of the day.** Pinfold's licence folder already holds the whole of Suno's terms
+   (`docs/licences/suno-terms-2026-09-06.pdf`, last revised 2026-08-10) and its help pages on
+   ownership. Sixth Stone moves into that repository, so those copies serve both games. On each
+   day you make files, before generating, open [suno.com/terms](https://suno.com/terms):
+   - If the top still says "Date of Last Revision: August 10, 2026", save only the first screen as
+     PDF: `suno-terms-first-screen-YYYY-MM-DD.pdf`, with that day's date. It shows the saved
+     revision was in force that day.
+   - If the date has changed, save the whole page instead (scroll to the end first, or print):
+     `suno-terms-YYYY-MM-DD.pdf`, and say so in the pull request: the new terms need reading.
+
+   The copy goes in `licences/` in the audio folder.
 4. Keep the receipt or a screenshot of the plan and its dates privately. It shows personal
    details, so it never enters the repository.
 
@@ -187,15 +194,14 @@ Instrumental only, no vocals, no lyrics. The same mischievous boss duel, tighter
 
 ## The source sounds
 
-Four sounds start from a real-sounding source. Try Suno Sounds first. If Suno's version of a sound
-isn't clean after three tries, record that one with a phone.
+Four sounds start from a real-sounding source, made with Suno Sounds.
 
-| File to save | Becomes | Suno Sounds prompt (One Shot) | Phone fallback: what to record |
-| --- | --- | --- | --- |
-| `fx_pen_line_1.wav`, `_2`, `_3` (three different versions) | `sfx_line_1` to `_3` | `A ballpoint pen drawing one quick straight line across a paper notebook page on a wooden table, about a third of a second long. Dry, close, quiet room, no reverb, no music.` | A straight line about 5 cm long, drawn fast in one ballpoint stroke |
-| `fx_pen_scribble.wav` | `sfx_scribble` | `A ballpoint pen quickly scribbling back and forth over one small spot on a paper notebook page, like crossing something out, about half a second long. Dry, close, no reverb, no music.` | A fast scribble over a 2 cm spot, about half a second |
-| `fx_scissors_snip.wav` | `sfx_snip` | `One single snip of small metal craft scissors cutting a cotton thread. Short and crisp, dry, close, quiet room, no reverb, no music.` | Small scissors cutting a piece of thread once, close to the phone |
-| `fx_wing_flap.wav` | `sfx_magpie` | `A single quick flap of a small bird's wings taking off, a soft feathery whoosh about a third of a second long. Dry, close, no birdsong, no reverb, no music.` | A folded sheet of paper flapped once, quickly, near the phone |
+| File to save | Becomes | Suno Sounds prompt (One Shot) |
+| --- | --- | --- |
+| `fx_pen_line_1.wav`, `_2`, `_3` (three different versions) | `sfx_line_1` to `_3` | `A ballpoint pen drawing one quick straight line across a paper notebook page on a wooden table, about a third of a second long. Dry, close, quiet room, no reverb, no music.` |
+| `fx_pen_scribble.wav` | `sfx_scribble` | `A ballpoint pen quickly scribbling back and forth over one small spot on a paper notebook page, like crossing something out, about half a second long. Dry, close, no reverb, no music.` |
+| `fx_scissors_snip.wav` | `sfx_snip` | `One single snip of small metal craft scissors cutting a cotton thread. Short and crisp, dry, close, quiet room, no reverb, no music.` |
+| `fx_wing_flap.wav` | `sfx_magpie` | `A single quick flap of a small bird's wings taking off, a soft feathery whoosh about a third of a second long. Dry, close, no birdsong, no reverb, no music.` |
 
 ### With Suno Sounds
 
@@ -203,22 +209,10 @@ isn't clean after three tries, record that one with a phone.
    choose **One Shot**.
 2. Paste the prompt exactly. Each generation gives two versions.
 3. Keep a version only if it's the sound alone: no hiss, no echo, no music, no voice, and a clean,
-   quick end. Generate again if not, up to three times.
+   quick end. Generate again if not, as often as it takes: only downloads count against the 20.
 4. Download each kept version as WAV and name it as in the table. For the pen line, keep three
    versions that sound slightly different.
 5. Add an entry for each to `audio_log.txt` ([Choosing and saving](#choosing-and-saving)).
-
-### With a phone
-
-- A quiet room, windows shut, fans and music off, the phone in flight mode.
-- A school notebook open on a wooden table; the phone on a folded cloth 20 to 30 cm away, its
-  microphone towards the page.
-- The recorder app at its best quality (Voice Memos on iPhone: Settings, Apps, Voice Memos, Audio
-  Quality, Lossless).
-- Start recording, stay silent for 2 seconds (Claude uses that to remove the room's hiss), make the
-  sound 5 times about 1 second apart, and stop.
-- Name the file as in the table without the number, for example `fx_pen_line.m4a`. Claude cuts the
-  takes and keeps the cleanest (three for the pen line).
 
 ## Sim's sounds made in code
 
@@ -257,7 +251,7 @@ music_map.wav
   Shazam: no match
 
 fx_pen_line_1.wav
-  made with: Suno Sounds (or: phone recording)
+  made with: Suno Sounds
   date: YYYY-MM-DD
   link: https://suno.com/song/...
   prompt changes: none
@@ -272,15 +266,35 @@ repository, in one folder that you back up and keep:
 ~/Sixth Stone audio/
   audio_log.txt
   music/      music_*.wav, full length
-  sounds/     fx_*.wav (Suno Sounds) or fx_*.m4a (phone)
-  licences/   suno-terms-YYYY-MM-DD.pdf, suno-ownership-YYYY-MM-DD.pdf
+  sounds/     fx_*.wav (Suno Sounds)
+  licences/   suno-terms-first-screen-YYYY-MM-DD.pdf, one for each day files were made
 ```
 
 This folder is the master copy. Only the finished, compressed files enter the repository: Claude
 cuts the loops, trims the effects, matches loudness, converts them to the core's format and names
-them `music_*` and `sfx_*` as on this page. To bring them in, start a session with, for example,
-"Work on V-02, files in ~/Sixth Stone audio". Claude adds the files, their asset-register rows and
-the licence copies, and opens the pull request. You listen and merge.
+them `music_*` and `sfx_*` as on this page. That happens after the move, once the core's sound
+format exists, in a card of its own. Until then the files stay in this folder.
+
+### Checking the folder
+
+The CLI checks the folder against this page and says what is missing or wrong:
+
+```sh
+./gradlew :cli:installDist
+cli/build/install/cli/bin/cli audio                     # ~/Sixth Stone audio
+cli/build/install/cli/bin/cli audio "<another folder>"  # a copy elsewhere
+```
+
+It checks each file in the [launch checklist](#launch-checklist):
+
+- its name and folder
+- that it reads as a WAV, isn't silent and is long enough: a track at least 1 minute, a sound at
+  least as long as the shortest sound made from it
+- that the three pen lines are three different files
+- its entry in `audio_log.txt`, with every field filled in and Shazam "no match"
+- a copy of Suno's terms saved on each day a file was made, by the file's log date
+
+The check can't hear: a voice, a familiar melody, hiss or echo are still for your ears.
 
 ## Launch checklist
 
@@ -293,10 +307,10 @@ the licence copies, and opens the pull request. You listen and merge.
 | 5 | `music_willows.wav` | Suno |
 | 6 | `music_boss.wav` | Suno |
 | 7 | `music_boss_tense.wav` (optional) | Suno, Cover of our `music_boss` |
-| 8–10 | `fx_pen_line_1.wav`, `_2`, `_3` | Suno Sounds, or a phone |
-| 11 | `fx_pen_scribble.wav` | Suno Sounds, or a phone |
-| 12 | `fx_scissors_snip.wav` | Suno Sounds, or a phone |
-| 13 | `fx_wing_flap.wav` | Suno Sounds, or a phone |
+| 8–10 | `fx_pen_line_1.wav`, `_2`, `_3` | Suno Sounds |
+| 11 | `fx_pen_scribble.wav` | Suno Sounds |
+| 12 | `fx_scissors_snip.wav` | Suno Sounds |
+| 13 | `fx_wing_flap.wav` | Suno Sounds |
 
 Everything else at launch is made in code or comes from the core.
 
