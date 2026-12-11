@@ -15,7 +15,7 @@ come later, once the owner approves this list.
 These words mean what they mean in Pinfold (its decision 0028), and this repository keeps that.
 
 - **A world is a chapter of the campaign:** its levels, its new idea, its boss, its map page and
-  its music. Every map page is drawn as ink doodles on the notebook's paper, whatever theme the
+  its music. Every map page is drawn as ink doodles on the game's kraft paper, whatever theme the
   player picked. A world may add small doodles beside the opponent's picture. It never changes the
   board, the lines or the board sounds.
 - **A theme is what the player picks for the board:** how the paper, points, lines and closed
@@ -59,8 +59,12 @@ It's about as wide as it is tall, to fill the square picture above the board.
 
 ## The map
 
-The map is the core's: one notebook, one page per world, scrolling up. The game draws the path
-and the level circles; the pictures are stickers placed beside the path.
+The map's layout and flow are the core's: one page per world, scrolling up. How it is drawn is
+Sixth Stone's, in the same rune stones as every other screen
+([decision 0012](../decisions/0012-parts-drawn-as-rune-stones.md)): kraft paper with no ruled
+lines, tape or sticky notes. The game draws the path, the level stones, the stars and the world's
+name; the pictures are doodles placed beside the path. Sizes and World 1's page are on
+[`map.md`](map.md).
 
 ```
    [boss lair]          level 15: the boss; its lair from the places sheet

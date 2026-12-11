@@ -17,7 +17,7 @@ repository's code moves there (Pinfold's F-23).
 | `gradle/libs.versions.toml` | Every dependency version. Dependabot updates it; don't bump versions by hand unless the task asks for it. |
 | `docs/start-here.md` | The plan: the game, its rules, the solver, charms, worlds, first tasks, open decisions. Task cards are issues. |
 | `docs/engine.md` | The solver and the computer: what a value means, how 6 and 7 points are searched during play, measured sizes and times. |
-| `docs/design/` | Design pages: worlds, the board (`board.md`), motion (`motion.md`), picture prompts (`illustrations.md`), sound prompts (`sound.md`). |
+| `docs/design/` | Design pages: worlds, the board (`board.md`), the map (`map.md`), motion (`motion.md`), picture prompts (`illustrations.md`), sound prompts (`sound.md`). |
 | `docs/decisions/` | One file per settled decision, `NNNN-short-title.md`. |
 | `docs/drafts/` | Text drafted here for another repository, such as the body of Pinfold's G-30 issue. |
 
