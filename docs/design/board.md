@@ -146,7 +146,7 @@ game and none looks like a stock app or like Pinfold's notebook.
 
 ## The level card
 
-The card is a stone slab over the dimmed map. Under the world's name, three tiles show who you
+The card is a stone slab over the dimmed map ([`map.md`](map.md)). Under the world's name, three tiles show who you
 play, the board and your charm; then the stars as three standing stones; then Play, the largest
 thing on the card. Close is always in its top right corner.
 

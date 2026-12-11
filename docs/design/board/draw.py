@@ -9,8 +9,8 @@ and prints the tables used on ../board.md.
 
 With --canvas DIR it also writes the canvas: DIR/project/canvas.json and one
 DIR/project/<Frame>.dc.html per frame, light and dark, ready to publish to the
-"Sixth Stone canvas" artifact, with two game-feel directions for the owner to
-choose between.
+"Sixth Stone canvas" artifact, with the game-feel direction not chosen, and
+D-07's map page from ../map/draw.py.
 
 Run from the repository root:  python3 docs/design/board/draw.py [--canvas DIR]
 Needs only Python 3. The colours, stones, runes and pebble come from
@@ -983,18 +983,22 @@ def pips(n, of, c, style):
     return f'<span style="display: inline-flex; align-items: center; gap: 2px">{"".join(out)}</span>'
 
 
-def level_card_body(mode, uid, style="stone"):
+def level_card_body(mode, uid, style="stone", behind=None):
+    """The level card over the dimmed map. behind is the map screen to draw
+    under it (D-07's map page); without it, a plain path of circles."""
     c = LOOK[mode]
     out = []
-    # The map page behind, dimmed, as on the plain card.
-    dots = [(96, 690), (180, 646), (270, 600), (200, 520), (110, 470), (120, 380), (220, 330), (280, 250),
-            (190, 190), (110, 120)]
-    path = "M" + " L".join(f"{x},{y}" for x, y in dots)
-    circles = "".join(f'<circle cx="{x}" cy="{y}" r="22" fill="{c["paper"]}" stroke="{c["graphite"]}" '
-                      f'stroke-width="2"/>' for x, y in dots)
-    out.append(f'<svg width="360" height="800" viewBox="0 0 360 800" aria-hidden="true" style="position: absolute; '
-               f'left: 0; top: 0"><path d="{path}" fill="none" stroke="{c["graphite"]}" stroke-width="2" '
-               f'stroke-dasharray="2 7" stroke-linecap="round"/>{circles}</svg>')
+    # The map page behind, dimmed.
+    if behind is None:
+        dots = [(96, 690), (180, 646), (270, 600), (200, 520), (110, 470), (120, 380), (220, 330), (280, 250),
+                (190, 190), (110, 120)]
+        path = "M" + " L".join(f"{x},{y}" for x, y in dots)
+        circles = "".join(f'<circle cx="{x}" cy="{y}" r="22" fill="{c["paper"]}" stroke="{c["graphite"]}" '
+                          f'stroke-width="2"/>' for x, y in dots)
+        behind = (f'<svg width="360" height="800" viewBox="0 0 360 800" aria-hidden="true" style="position: absolute; '
+                  f'left: 0; top: 0"><path d="{path}" fill="none" stroke="{c["graphite"]}" stroke-width="2" '
+                  f'stroke-dasharray="2 7" stroke-linecap="round"/>{circles}</svg>')
+    out.append(f'<div aria-hidden="true" inert="" style="position: absolute; inset: 0">{behind}</div>')
     out.append('<div style="position: absolute; inset: 0; background: rgba(20,16,12,0.45)"></div>')
     top = 268
     # The card itself: a stone slab, or a kraft tag hung on thread.
@@ -1214,9 +1218,15 @@ README = [
     ("Rune stones", "The parts around the board are drawn as stones in ink (decision 0012): Pause and Close "
      "are small stones, buttons are slabs on a hatched foot that they sink onto when pressed, the level card is "
      "a slab, its stars are standing stones. Below the frames, B. Thread and tags, the direction not chosen."),
+    ("The map", "D-07: World 1's map page, in the rows below the rest, light then dark: the whole page in "
+     "progress, the map as it opens with level 7 next, the level card over it, and the page with Thistle beaten "
+     "and the path on to World 2, with their measurements. Each doodle is a dashed stand-in named by its picture "
+     "and prompt in illustrations.md."),
     ("Redrawing", "python3 docs/design/board/draw.py --canvas <folder> writes every frame of this canvas. The "
-     "numbers and drawing rules are on docs/design/board.md."),
+     "numbers and drawing rules are on docs/design/board.md and docs/design/map.md."),
 ]
+
+MAIN_H = 1320  # the Read me's height
 
 
 def readme_body():
@@ -1267,7 +1277,7 @@ def write_canvas(root):
         order.append(path)
 
     files["Main.dc.html"] = None
-    boards["Main.dc.html"] = {"x": 0, "y": 0, "w": 720, "h": 1160, "title": "Read me"}
+    boards["Main.dc.html"] = {"x": 0, "y": 0, "w": 720, "h": MAIN_H, "title": "Read me"}
     order.append("Main.dc.html")
     x_end = x0
     for mode in MODES:
@@ -1313,7 +1323,10 @@ def write_canvas(root):
     notes["rowFeelDark"] = {"x": x0, "y": feel_y["dark"] - 260, "kind": "title1", "maxW": feel_w,
                             "text": "Not chosen: B, dark"}
     notes["feel"] = {"x": x0 + feel_w + gap, "y": feel_y["light"], "w": 460, "fill": "yellow", "text": FEEL_NOTE}
-    files["Main.dc.html"] = frame_html("Read me", readme_body(), 720, 1160, "light")
+    # D-07's map page, below the rest (../map/draw.py draws and checks it).
+    mapdraw = _load("mapdraw", ["map", "draw.py"])
+    mapdraw.add_canvas(add, notes, x0, feel_y["dark"] + 800 + 380)
+    files["Main.dc.html"] = frame_html("Read me", readme_body(), 720, MAIN_H, "light")
     index = {"v": 3, "createdOnFiles": {"v": 1, "at": datetime.datetime.now(datetime.timezone.utc)
                                         .strftime("%Y-%m-%dT%H:%M:%SZ")},
              "title": "Sixth Stone canvas", "launch": {"view": "canvas"}, "pages": [], "boards": boards,
