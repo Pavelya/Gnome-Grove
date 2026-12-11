@@ -11,7 +11,7 @@ that Sim reuses. Which world needs what is on [`worlds.md`](worlds.md). The soun
 | Group | Count | Made with | Who makes it |
 | --- | --- | --- | --- |
 | Music | 6 tracks, 1 optional | Suno, song mode | The owner, from the prompts below |
-| Source sounds | 4 (6 files) | Suno Sounds, One Shot; a phone if Suno's isn't clean | The owner |
+| Source sounds | 4 (6 files) | Suno Sounds, One Shot | The owner |
 | Sim's sounds made in code | 4 | A script, from the recipes below | Claude |
 | The core's sounds | 9 | Already in the core | Nobody |
 
@@ -187,15 +187,14 @@ Instrumental only, no vocals, no lyrics. The same mischievous boss duel, tighter
 
 ## The source sounds
 
-Four sounds start from a real-sounding source. Try Suno Sounds first. If Suno's version of a sound
-isn't clean after three tries, record that one with a phone.
+Four sounds start from a real-sounding source, made with Suno Sounds.
 
-| File to save | Becomes | Suno Sounds prompt (One Shot) | Phone fallback: what to record |
-| --- | --- | --- | --- |
-| `fx_pen_line_1.wav`, `_2`, `_3` (three different versions) | `sfx_line_1` to `_3` | `A ballpoint pen drawing one quick straight line across a paper notebook page on a wooden table, about a third of a second long. Dry, close, quiet room, no reverb, no music.` | A straight line about 5 cm long, drawn fast in one ballpoint stroke |
-| `fx_pen_scribble.wav` | `sfx_scribble` | `A ballpoint pen quickly scribbling back and forth over one small spot on a paper notebook page, like crossing something out, about half a second long. Dry, close, no reverb, no music.` | A fast scribble over a 2 cm spot, about half a second |
-| `fx_scissors_snip.wav` | `sfx_snip` | `One single snip of small metal craft scissors cutting a cotton thread. Short and crisp, dry, close, quiet room, no reverb, no music.` | Small scissors cutting a piece of thread once, close to the phone |
-| `fx_wing_flap.wav` | `sfx_magpie` | `A single quick flap of a small bird's wings taking off, a soft feathery whoosh about a third of a second long. Dry, close, no birdsong, no reverb, no music.` | A folded sheet of paper flapped once, quickly, near the phone |
+| File to save | Becomes | Suno Sounds prompt (One Shot) |
+| --- | --- | --- |
+| `fx_pen_line_1.wav`, `_2`, `_3` (three different versions) | `sfx_line_1` to `_3` | `A ballpoint pen drawing one quick straight line across a paper notebook page on a wooden table, about a third of a second long. Dry, close, quiet room, no reverb, no music.` |
+| `fx_pen_scribble.wav` | `sfx_scribble` | `A ballpoint pen quickly scribbling back and forth over one small spot on a paper notebook page, like crossing something out, about half a second long. Dry, close, no reverb, no music.` |
+| `fx_scissors_snip.wav` | `sfx_snip` | `One single snip of small metal craft scissors cutting a cotton thread. Short and crisp, dry, close, quiet room, no reverb, no music.` |
+| `fx_wing_flap.wav` | `sfx_magpie` | `A single quick flap of a small bird's wings taking off, a soft feathery whoosh about a third of a second long. Dry, close, no birdsong, no reverb, no music.` |
 
 ### With Suno Sounds
 
@@ -203,22 +202,10 @@ isn't clean after three tries, record that one with a phone.
    choose **One Shot**.
 2. Paste the prompt exactly. Each generation gives two versions.
 3. Keep a version only if it's the sound alone: no hiss, no echo, no music, no voice, and a clean,
-   quick end. Generate again if not, up to three times.
+   quick end. Generate again if not, as often as it takes: only downloads count against the 20.
 4. Download each kept version as WAV and name it as in the table. For the pen line, keep three
    versions that sound slightly different.
 5. Add an entry for each to `audio_log.txt` ([Choosing and saving](#choosing-and-saving)).
-
-### With a phone
-
-- A quiet room, windows shut, fans and music off, the phone in flight mode.
-- A school notebook open on a wooden table; the phone on a folded cloth 20 to 30 cm away, its
-  microphone towards the page.
-- The recorder app at its best quality (Voice Memos on iPhone: Settings, Apps, Voice Memos, Audio
-  Quality, Lossless).
-- Start recording, stay silent for 2 seconds (Claude uses that to remove the room's hiss), make the
-  sound 5 times about 1 second apart, and stop.
-- Name the file as in the table without the number, for example `fx_pen_line.m4a`. Claude cuts the
-  takes and keeps the cleanest (three for the pen line).
 
 ## Sim's sounds made in code
 
@@ -257,7 +244,7 @@ music_map.wav
   Shazam: no match
 
 fx_pen_line_1.wav
-  made with: Suno Sounds (or: phone recording)
+  made with: Suno Sounds
   date: YYYY-MM-DD
   link: https://suno.com/song/...
   prompt changes: none
@@ -272,7 +259,7 @@ repository, in one folder that you back up and keep:
 ~/Sixth Stone audio/
   audio_log.txt
   music/      music_*.wav, full length
-  sounds/     fx_*.wav (Suno Sounds) or fx_*.m4a (phone)
+  sounds/     fx_*.wav (Suno Sounds)
   licences/   suno-terms-YYYY-MM-DD.pdf, suno-ownership-YYYY-MM-DD.pdf
 ```
 
@@ -300,8 +287,7 @@ It checks each file in the [launch checklist](#launch-checklist):
 - its entry in `audio_log.txt`, with every field filled in and Shazam "no match"
 - the two Suno PDFs, saved on the same day, before any file's log date
 
-A phone recording (`fx_*.m4a`) counts in place of its WAVs. The check can't hear: a voice, a
-familiar melody, hiss or echo are still for your ears.
+The check can't hear: a voice, a familiar melody, hiss or echo are still for your ears.
 
 ## Launch checklist
 
@@ -314,10 +300,10 @@ familiar melody, hiss or echo are still for your ears.
 | 5 | `music_willows.wav` | Suno |
 | 6 | `music_boss.wav` | Suno |
 | 7 | `music_boss_tense.wav` (optional) | Suno, Cover of our `music_boss` |
-| 8–10 | `fx_pen_line_1.wav`, `_2`, `_3` | Suno Sounds, or a phone |
-| 11 | `fx_pen_scribble.wav` | Suno Sounds, or a phone |
-| 12 | `fx_scissors_snip.wav` | Suno Sounds, or a phone |
-| 13 | `fx_wing_flap.wav` | Suno Sounds, or a phone |
+| 8–10 | `fx_pen_line_1.wav`, `_2`, `_3` | Suno Sounds |
+| 11 | `fx_pen_scribble.wav` | Suno Sounds |
+| 12 | `fx_scissors_snip.wav` | Suno Sounds |
+| 13 | `fx_wing_flap.wav` | Suno Sounds |
 
 Everything else at launch is made in code or comes from the core.
 

@@ -88,17 +88,6 @@ class AudioTest {
     }
 
     @Test
-    fun aPhoneRecordingStandsInForTheThreePenLines() {
-        val root = completeFolder()
-        (1..3).forEach { File(root, "sounds/fx_pen_line_$it.wav").delete() }
-        Files.writeString(File(root, "sounds/fx_pen_line.m4a").toPath(), "m4a")
-        File(root, "audio_log.txt").appendText("\nfx_pen_line.m4a\n  made with: phone recording\n  date: $day\n  prompt changes: none\n")
-        val check = checkAudio(root)
-        assertTrue(check.complete, check.report)
-        assertContains(check.report, "phone recording fx_pen_line.m4a")
-    }
-
-    @Test
     fun eachProblemIsNamed() {
         val root = completeFolder()
         writeWav(File(root, "music/music_fen.wav"), 30.0)                       // too short

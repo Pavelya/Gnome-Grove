@@ -13,8 +13,7 @@ fun defaultAudioFolder(): File = File(System.getProperty("user.home"), "Sixth St
 
 /**
  * One row of the launch checklist in docs/design/sound.md. [wavs] are the files to save, in
- * [folder]; [phone] is the one recording that stands in for all of them when Suno's version
- * isn't clean. [minSeconds] is the shortest a master can be: a music track needs a steady middle
+ * [folder]. [minSeconds] is the shortest a master can be: a music track needs a steady middle
  * to cut a loop from, a source sound must be at least as long as the shortest sound made from it.
  */
 class AudioItem(
@@ -23,7 +22,6 @@ class AudioItem(
     val wavs: List<String>,
     val minSeconds: Double,
     val optional: Boolean = false,
-    val phone: String? = null,
 ) {
     val isMusic get() = folder == "music"
     val label get() = if (wavs.size == 1) wavs[0] else wavs[0] + wavs.drop(1).joinToString("") { ", _" + it.substringAfterLast('_').removeSuffix(".wav") }
@@ -43,10 +41,10 @@ val LAUNCH_AUDIO = listOf(
     AudioItem("5", "music", listOf("music_willows.wav"), MUSIC_MIN_SECONDS),
     AudioItem("6", "music", listOf("music_boss.wav"), MUSIC_MIN_SECONDS),
     AudioItem("7", "music", listOf("music_boss_tense.wav"), MUSIC_MIN_SECONDS, optional = true),
-    AudioItem("8-10", "sounds", listOf("fx_pen_line_1.wav", "fx_pen_line_2.wav", "fx_pen_line_3.wav"), 0.2, phone = "fx_pen_line.m4a"),
-    AudioItem("11", "sounds", listOf("fx_pen_scribble.wav"), 0.5, phone = "fx_pen_scribble.m4a"),
-    AudioItem("12", "sounds", listOf("fx_scissors_snip.wav"), 0.15, phone = "fx_scissors_snip.m4a"),
-    AudioItem("13", "sounds", listOf("fx_wing_flap.wav"), 0.3, phone = "fx_wing_flap.m4a"),
+    AudioItem("8-10", "sounds", listOf("fx_pen_line_1.wav", "fx_pen_line_2.wav", "fx_pen_line_3.wav"), 0.2),
+    AudioItem("11", "sounds", listOf("fx_pen_scribble.wav"), 0.5),
+    AudioItem("12", "sounds", listOf("fx_scissors_snip.wav"), 0.15),
+    AudioItem("13", "sounds", listOf("fx_wing_flap.wav"), 0.3),
 )
 
 private val LICENCE_NAME = Regex("""suno-(terms|ownership)-(\d{4}-\d{2}-\d{2})\.pdf""")
@@ -188,37 +186,28 @@ fun checkAudio(root: File): AudioCheck {
     for (item in LAUNCH_AUDIO) {
         val folder = File(root, item.folder)
         expected += item.wavs.map { "${item.folder}/$it" }
-        item.phone?.let { expected += "${item.folder}/$it" }
-        val phone = item.phone?.let { File(folder, it) }?.takeIf { it.isFile }
         val problems = mutableListOf<String>()
         val notes = mutableListOf<String>()
-        var present = 0
-        if (phone != null) {
-            present = item.wavs.size
-            notes += "phone recording ${phone.name}: Claude cuts the takes from it"
-            problems += logProblems(phone.name, log[phone.name], false, firstLicence)
-        } else {
-            val found = item.wavs.map { File(folder, it) }.filter { it.isFile }
-            present = found.size
-            for (name in item.wavs.filter { !File(folder, it).isFile }) {
-                val mp3 = File(folder, name.removeSuffix(".wav") + ".mp3")
-                problems += if (mp3.isFile) "$name: only ${mp3.name} is here; download the WAV" else "$name missing"
-            }
-            for (file in found) {
-                val tag = if (item.wavs.size > 1) "${file.name}: " else ""
-                val wav = readWav(file)
-                when {
-                    wav == null -> problems += "${tag}can't be read as a WAV file"
-                    else -> {
-                        notes += tag + minutes(wav.seconds)
-                        if (wav.seconds < item.minSeconds) problems += "${tag}${minutes(wav.seconds)} long, shorter than ${minutes(item.minSeconds)}"
-                        if (wav.peak < SILENT_PEAK) problems += "${tag}silent"
-                    }
-                }
-                problems += logProblems(file.name, log[file.name], item.isMusic, firstLicence).map { tag + it }
-            }
-            if (found.size > 1 && found.map(::sha256).toSet().size < found.size) problems += "two of the takes are the same file; keep three different versions"
+        val found = item.wavs.map { File(folder, it) }.filter { it.isFile }
+        val present = found.size
+        for (name in item.wavs.filter { !File(folder, it).isFile }) {
+            val mp3 = File(folder, name.removeSuffix(".wav") + ".mp3")
+            problems += if (mp3.isFile) "$name: only ${mp3.name} is here; download the WAV" else "$name missing"
         }
+        for (file in found) {
+            val tag = if (item.wavs.size > 1) "${file.name}: " else ""
+            val wav = readWav(file)
+            when {
+                wav == null -> problems += "${tag}can't be read as a WAV file"
+                else -> {
+                    notes += tag + minutes(wav.seconds)
+                    if (wav.seconds < item.minSeconds) problems += "${tag}${minutes(wav.seconds)} long, shorter than ${minutes(item.minSeconds)}"
+                    if (wav.peak < SILENT_PEAK) problems += "${tag}silent"
+                }
+            }
+            problems += logProblems(file.name, log[file.name], item.isMusic, firstLicence).map { tag + it }
+        }
+        if (found.size > 1 && found.map(::sha256).toSet().size < found.size) problems += "two of the takes are the same file; keep three different versions"
         val status = when {
             present == 0 && item.optional -> "optional, not made"
             present == 0 -> "MISSING"
