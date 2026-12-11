@@ -38,7 +38,7 @@ the shopping list counts the default.
 | 3 | Does Lumi, the moon-moth guide, stay? | **No.** The tutorial uses the core's notes and pointing hand, as Pinfold does | One character fewer, and the core's tutorial already works |
 | 4 | Are the points' rune marks pictures? | **No.** They're 7 short pen paths drawn in code | They stay crisp at any size and follow every theme |
 | 5 | Is the chest the same in every world? | **Yes**, taken from the core if it ships one | It's already drawn in the same ink style |
-| 6 | Which board themes at launch? | **One: Sixth Stone's own look (X-06).** Shop themes come after launch | So Sixth Stone doesn't look like Pinfold. Which Shop themes come later, and whether any are reused from other games of the series, is decided then |
+| 6 | Which board themes at launch? | **One: Sixth Stone's own look (X-06).** Shop themes come after launch, from Sixth Stone's own ideas | So Sixth Stone doesn't look like Pinfold. Which Shop themes come later is decided then. None is reused from another game of the series (Pinfold's [decision 0053](https://github.com/Pavelya/dots/blob/main/docs/decisions/0053-series-cosmetics-per-game.md)) |
 | 7 | Do the four after-launch worlds keep the design doc's names and bosses? | **Yes**, as listed below | They're already designed and measured |
 
 ## What every world brings
@@ -221,7 +221,12 @@ colours and paper are decision 0003's.
 
 Every value is drawn in code, so a theme needs no ChatGPT art, and its board sounds are made in
 code too. That makes later Shop themes cheap: each is a list of colours, shapes and sound recipes.
-For example, a star-chart theme would draw points as stars and lines as constellation lines.
+
+Every Shop cosmetic is Sixth Stone's own: its themes, piece styles and line effects, with their
+ideas, names, colours, shapes and board sounds (Pinfold's
+[decision 0053](https://github.com/Pavelya/dots/blob/main/docs/decisions/0053-series-cosmetics-per-game.md)).
+No cosmetic of another game of the series comes here, under its own name or a new one. So Star
+chart and Neon arcade stay Pinfold's. A painted "Gnome Grove" theme fits the rule.
 
 ## Sounds shared by every world
 

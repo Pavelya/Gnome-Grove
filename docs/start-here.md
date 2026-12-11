@@ -468,7 +468,9 @@ Sixth Stone launches with its own look, not Pinfold's Notebook theme: **Moss and
 orange against the computer's deep moss green, their pale inks for hatching and shading, Fraunces
 for headings and Figtree for everything else. Every hex code, and the checks behind them, are in
 the decision and on [`design/looks.md`](design/looks.md). D-01 puts the look on the canvas. More
-board themes can come after launch as Shop cosmetics; which ones is decided then.
+board themes can come after launch as Shop cosmetics; which ones is decided then. Each is Sixth
+Stone's own idea, never another game's cosmetic (Pinfold's decision 0053, in
+[`design/worlds.md`](design/worlds.md#board-themes)).
 
 The prompts in [`design/illustrations.md`](design/illustrations.md) name the look's four inks, so
 the pictures are generated and checked in their final colours.
