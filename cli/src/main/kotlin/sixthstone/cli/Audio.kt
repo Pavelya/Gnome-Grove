@@ -47,7 +47,8 @@ val LAUNCH_AUDIO = listOf(
     AudioItem("13", "sounds", listOf("fx_wing_flap.wav"), 0.3),
 )
 
-private val LICENCE_NAME = Regex("""suno-(terms|ownership)-(\d{4}-\d{2}-\d{2})\.pdf""")
+/** A copy of Suno's terms: the first screen, or the whole page when the revision has changed. */
+private val TERMS_NAME = Regex("""suno-terms(?:-first-screen)?-(\d{4}-\d{2}-\d{2})\.pdf""")
 
 /** What the check found: the report to print, and whether every launch file is ready. */
 class AudioCheck(val report: String, val complete: Boolean)
@@ -122,7 +123,7 @@ private fun sha256(file: File): String =
     MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
 
 /** Problems with one file's log entry. */
-private fun logProblems(name: String, entry: Map<String, String>?, music: Boolean, firstLicence: LocalDate?): List<String> {
+private fun logProblems(name: String, entry: Map<String, String>?, music: Boolean): List<String> {
     if (entry == null) return listOf("no entry in audio_log.txt")
     val problems = mutableListOf<String>()
     val madeWith = entry["made with"].orEmpty()
@@ -137,8 +138,7 @@ private fun logProblems(name: String, entry: Map<String, String>?, music: Boolea
     if (empty.isNotEmpty()) problems += "log entry has no " + empty.joinToString(", ") { if (it == "shazam") "Shazam" else it }
     entry["date"]?.takeIf { it.isNotBlank() }?.let { date ->
         try {
-            val day = LocalDate.parse(date)
-            if (firstLicence != null && day < firstLicence) problems += "logged $day, before the Suno terms were saved ($firstLicence)"
+            LocalDate.parse(date)
         } catch (e: DateTimeParseException) {
             problems += "log date \"$date\" is not YYYY-MM-DD"
         }
@@ -154,8 +154,8 @@ private fun logProblems(name: String, entry: Map<String, String>?, music: Boolea
 
 /**
  * Checks the master audio folder against docs/design/sound.md: every launch track and source
- * sound in its place under its name, long enough, not silent and logged, and the Suno terms
- * saved as PDF before anything was made. It can't hear a voice or a familiar melody: those stay
+ * sound in its place under its name, long enough, not silent and logged, and a copy of Suno's
+ * terms saved on each day a file was made. It can't hear a voice or a familiar melody: those stay
  * with the owner's ears and the log's Shazam field.
  */
 fun checkAudio(root: File): AudioCheck {
@@ -168,13 +168,11 @@ fun checkAudio(root: File): AudioCheck {
     val logFile = File(root, "audio_log.txt")
     val log = if (logFile.isFile) parseAudioLog(logFile.readText()) else emptyMap()
 
-    // Licences first: their date is the earliest any file may be made.
-    val licences = File(root, "licences").listFiles().orEmpty().mapNotNull { f ->
-        LICENCE_NAME.matchEntire(f.name)?.let { m -> Triple(m.groupValues[1], LocalDate.parse(m.groupValues[2]), f) }
+    // Copies of Suno's terms, by the day each was saved.
+    val terms = File(root, "licences").listFiles().orEmpty().mapNotNull { f ->
+        TERMS_NAME.matchEntire(f.name)?.let { m -> runCatching { LocalDate.parse(m.groupValues[1]) }.getOrNull()?.let { it to f } }
     }
-    val terms = licences.filter { it.first == "terms" }
-    val ownership = licences.filter { it.first == "ownership" }
-    val firstLicence = terms.minOfOrNull { it.second }
+    val madeDays = sortedSetOf<LocalDate>()
 
     val missing = mutableListOf<String>()
     val faulty = mutableListOf<String>()
@@ -205,7 +203,8 @@ fun checkAudio(root: File): AudioCheck {
                     if (wav.peak < SILENT_PEAK) problems += "${tag}silent"
                 }
             }
-            problems += logProblems(file.name, log[file.name], item.isMusic, firstLicence).map { tag + it }
+            problems += logProblems(file.name, log[file.name], item.isMusic).map { tag + it }
+            log[file.name]?.get("date")?.let { runCatching { LocalDate.parse(it) }.getOrNull() }?.let { madeDays += it }
         }
         if (found.size > 1 && found.map(::sha256).toSet().size < found.size) problems += "two of the takes are the same file; keep three different versions"
         val status = when {
@@ -226,15 +225,14 @@ fun checkAudio(root: File): AudioCheck {
 
     line()
     line("Licences (licences/)")
-    if (terms.isEmpty()) { line("  MISSING  suno-terms-YYYY-MM-DD.pdf"); missing += "suno-terms PDF" }
-    if (ownership.isEmpty()) { line("  MISSING  suno-ownership-YYYY-MM-DD.pdf"); missing += "suno-ownership PDF" }
-    for ((_, _, file) in licences.sortedBy { it.third.name }) {
+    if (terms.isEmpty()) { line("  MISSING  suno-terms-first-screen-YYYY-MM-DD.pdf, saved on a day you make files"); missing += "Suno terms copy" }
+    for ((_, file) in terms.sortedBy { it.second.name }) {
         val isPdf = file.inputStream().use { it.readNBytes(4) }.contentEquals("%PDF".toByteArray())
         if (isPdf) line("  ok       ${file.name}") else { line("  PROBLEM  ${file.name} is not a PDF"); faulty += file.name }
     }
-    if (terms.isNotEmpty() && ownership.isNotEmpty() && terms.none { t -> ownership.any { it.second == t.second } }) {
-        line("  PROBLEM  the terms and the ownership page are not saved on the same day")
-        faulty += "licence dates"
+    for (day in madeDays.filter { d -> terms.none { it.first == d } }) {
+        line("  PROBLEM  no copy of the Suno terms saved on $day, a day files were made")
+        faulty += "terms copy for $day"
     }
 
     line()
@@ -258,7 +256,7 @@ fun checkAudio(root: File): AudioCheck {
     line()
     val complete = missing.isEmpty() && faulty.isEmpty() && logFile.isFile
     line(
-        if (complete) "Result: every launch file is here, named and logged, with the Suno terms PDFs."
+        if (complete) "Result: every launch file is here, named and logged, with a copy of the Suno terms for each day."
         else "Result: $ready of $required launch files ready." +
             (if (missing.isNotEmpty()) " Missing: ${missing.joinToString("; ")}." else "") +
             (if (faulty.isNotEmpty()) " To fix: ${faulty.joinToString("; ")}." else "")

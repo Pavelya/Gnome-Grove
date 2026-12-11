@@ -63,8 +63,7 @@ class AudioTest {
         }
         File(root, "audio_log.txt").writeText(entries.joinToString("\n\n") + "\n")
         File(root, "licences").mkdirs()
-        File(root, "licences/suno-terms-$day.pdf").writeText("%PDF-1.7 terms")
-        File(root, "licences/suno-ownership-$day.pdf").writeText("%PDF-1.7 ownership")
+        File(root, "licences/suno-terms-first-screen-$day.pdf").writeText("%PDF-1.7 terms")
         return root
     }
 
@@ -75,7 +74,7 @@ class AudioTest {
         assertContains(check.report, "The folder doesn't exist yet")
         assertContains(check.report, "Result: 0 of 12 launch files ready.")
         for (item in LAUNCH_AUDIO.filter { !it.optional }) assertContains(check.report, item.label)
-        assertContains(check.report, "suno-terms PDF")
+        assertContains(check.report, "Suno terms copy")
     }
 
     @Test
@@ -118,17 +117,19 @@ class AudioTest {
         assertContains(report, "log entry has no model")
         assertContains(report, "no entry in audio_log.txt")
         assertContains(report, "\"fx_scissors_snip_old.wav\" is logged but no such file")
-        assertContains(report, "before the Suno terms were saved")
+        assertContains(report, "no copy of the Suno terms saved on 2026-12-01, a day files were made")
     }
 
     @Test
-    fun licencesMustBePdfsSavedTheSameDay() {
+    fun theWholeTermsCountAsACopyButOnlyAsAPdf() {
         val root = completeFolder()
-        File(root, "licences/suno-ownership-$day.pdf").delete()
-        File(root, "licences/suno-ownership-2026-12-13.pdf").writeText("not a pdf")
-        val report = checkAudio(root).report
-        assertContains(report, "not saved on the same day")
-        assertContains(report, "suno-ownership-2026-12-13.pdf is not a PDF")
+        File(root, "licences/suno-terms-first-screen-$day.pdf").delete()
+        File(root, "licences/suno-terms-$day.pdf").writeText("not a pdf")
+        val check = checkAudio(root)
+        assertFalse(check.complete)
+        assertContains(check.report, "suno-terms-$day.pdf is not a PDF")
+        File(root, "licences/suno-terms-$day.pdf").writeText("%PDF-1.7 whole terms")
+        assertTrue(checkAudio(root).complete)
     }
 
     @Test

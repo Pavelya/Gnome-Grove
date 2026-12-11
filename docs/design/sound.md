@@ -108,10 +108,17 @@ are set when Claude cuts each loop: Suno gives little control over how long a tr
 2. **Count your downloads.** Pro allows 20 downloads a month. Launch needs 12 or 13: 6 or 7 tracks
    and 6 sound files. Listen in the browser and download only the version you keep. If Pinfold's
    Suno month and this one overlap, the two games share the same 20.
-3. On the same day, before generating, save Suno's terms and its "Does Suno own the music I make?"
-   help page as PDF: `suno-terms-YYYY-MM-DD.pdf` and `suno-ownership-YYYY-MM-DD.pdf`, with that
-   day's date. Scroll to the end first, or print, so the copy isn't cut after the first screen.
-   They go in `licences/` in the audio folder, and later in the repository's licence folder.
+3. **Save the terms of the day.** Pinfold's licence folder already holds the whole of Suno's terms
+   (`docs/licences/suno-terms-2026-09-06.pdf`, last revised 2026-08-10) and its help pages on
+   ownership. Sixth Stone moves into that repository, so those copies serve both games. On each
+   day you make files, before generating, open [suno.com/terms](https://suno.com/terms):
+   - If the top still says "Date of Last Revision: August 10, 2026", save only the first screen as
+     PDF: `suno-terms-first-screen-YYYY-MM-DD.pdf`, with that day's date. It shows the saved
+     revision was in force that day.
+   - If the date has changed, save the whole page instead (scroll to the end first, or print):
+     `suno-terms-YYYY-MM-DD.pdf`, and say so in the pull request: the new terms need reading.
+
+   The copy goes in `licences/` in the audio folder.
 4. Keep the receipt or a screenshot of the plan and its dates privately. It shows personal
    details, so it never enters the repository.
 
@@ -260,7 +267,7 @@ repository, in one folder that you back up and keep:
   audio_log.txt
   music/      music_*.wav, full length
   sounds/     fx_*.wav (Suno Sounds)
-  licences/   suno-terms-YYYY-MM-DD.pdf, suno-ownership-YYYY-MM-DD.pdf
+  licences/   suno-terms-first-screen-YYYY-MM-DD.pdf, one for each day files were made
 ```
 
 This folder is the master copy. Only the finished, compressed files enter the repository: Claude
@@ -285,7 +292,7 @@ It checks each file in the [launch checklist](#launch-checklist):
   least as long as the shortest sound made from it
 - that the three pen lines are three different files
 - its entry in `audio_log.txt`, with every field filled in and Shazam "no match"
-- the two Suno PDFs, saved on the same day, before any file's log date
+- a copy of Suno's terms saved on each day a file was made, by the file's log date
 
 The check can't hear: a voice, a familiar melody, hiss or echo are still for your ears.
 
