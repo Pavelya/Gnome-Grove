@@ -58,7 +58,11 @@ private const val USAGE = """Sixth Stone - terminal tools
   puzzles [--write <file>]
                   search every daily "win in 2" puzzle on 5, 6 and 7 points, with pebbles and with
                   a charm in hand, and make the daily list from them; --write writes the list to
-                  a file (the engine's is engine/src/main/resources/sixthstone/engine/puzzles.txt)"""
+                  a file (the engine's is engine/src/main/resources/sixthstone/engine/puzzles.txt)
+  audio [<folder>]
+                  check the master audio folder (default ~/Sixth Stone audio) against
+                  docs/design/sound.md: every launch track and source sound named, long enough,
+                  not silent and logged, and the Suno terms PDFs; says what is missing"""
 
 /** The version from build.gradle.kts, or "dev" when the generated resource is missing. */
 fun version(): String =
@@ -113,6 +117,11 @@ fun main(args: Array<String>) {
         args[0] == "rounds" && args.size == 1 -> println(benchRounds())
         args[0] == "puzzles" && args.size == 1 -> println(puzzles())
         args[0] == "puzzles" && args.size == 3 && args[1] == "--write" -> println(puzzles(File(args[2])))
+        args[0] == "audio" && args.size <= 2 -> {
+            val check = checkAudio(args.getOrNull(1)?.let(::File) ?: defaultAudioFolder())
+            println(check.report)
+            if (!check.complete) exitProcess(1)
+        }
         else -> {
             System.err.println(USAGE)
             exitProcess(1)

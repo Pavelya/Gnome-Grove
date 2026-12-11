@@ -278,9 +278,30 @@ repository, in one folder that you back up and keep:
 
 This folder is the master copy. Only the finished, compressed files enter the repository: Claude
 cuts the loops, trims the effects, matches loudness, converts them to the core's format and names
-them `music_*` and `sfx_*` as on this page. To bring them in, start a session with, for example,
-"Work on V-02, files in ~/Sixth Stone audio". Claude adds the files, their asset-register rows and
-the licence copies, and opens the pull request. You listen and merge.
+them `music_*` and `sfx_*` as on this page. That happens after the move, once the core's sound
+format exists, in a card of its own. Until then the files stay in this folder.
+
+### Checking the folder
+
+The CLI checks the folder against this page and says what is missing or wrong:
+
+```sh
+./gradlew :cli:installDist
+cli/build/install/cli/bin/cli audio                     # ~/Sixth Stone audio
+cli/build/install/cli/bin/cli audio "<another folder>"  # a copy elsewhere
+```
+
+It checks each file in the [launch checklist](#launch-checklist):
+
+- its name and folder
+- that it reads as a WAV, isn't silent and is long enough: a track at least 1 minute, a sound at
+  least as long as the shortest sound made from it
+- that the three pen lines are three different files
+- its entry in `audio_log.txt`, with every field filled in and Shazam "no match"
+- the two Suno PDFs, saved on the same day, before any file's log date
+
+A phone recording (`fx_*.m4a`) counts in place of its WAVs. The check can't hear: a voice, a
+familiar melody, hiss or echo are still for your ears.
 
 ## Launch checklist
 
