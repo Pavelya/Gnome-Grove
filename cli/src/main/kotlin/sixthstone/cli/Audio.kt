@@ -13,7 +13,7 @@ fun defaultAudioFolder(): File = File(System.getProperty("user.home"), "Sixth St
 
 /**
  * One row of the launch checklist in docs/design/sound.md. [wavs] are the files to save, in
- * [folder]. [minSeconds] is the shortest a master can be: a music track needs a steady middle
+ * [folder]; the first [minFiles] of them must be there, the rest may be. [minSeconds] is the shortest a master can be: a music track needs a steady middle
  * to cut a loop from, a source sound must be at least as long as the shortest sound made from it.
  */
 class AudioItem(
@@ -22,6 +22,7 @@ class AudioItem(
     val wavs: List<String>,
     val minSeconds: Double,
     val optional: Boolean = false,
+    val minFiles: Int = wavs.size,
 ) {
     val isMusic get() = folder == "music"
     val label get() = if (wavs.size == 1) wavs[0] else wavs[0] + wavs.drop(1).joinToString("") { ", _" + it.substringAfterLast('_').removeSuffix(".wav") }
@@ -41,7 +42,7 @@ val LAUNCH_AUDIO = listOf(
     AudioItem("5", "music", listOf("music_willows.wav"), MUSIC_MIN_SECONDS),
     AudioItem("6", "music", listOf("music_boss.wav"), MUSIC_MIN_SECONDS),
     AudioItem("7", "music", listOf("music_boss_tense.wav"), MUSIC_MIN_SECONDS, optional = true),
-    AudioItem("8-10", "sounds", listOf("fx_pen_line_1.wav", "fx_pen_line_2.wav", "fx_pen_line_3.wav"), 0.2),
+    AudioItem("8-10", "sounds", listOf("fx_pen_line_1.wav", "fx_pen_line_2.wav", "fx_pen_line_3.wav"), 0.2, minFiles = 1),
     AudioItem("11", "sounds", listOf("fx_pen_scribble.wav"), 0.5),
     AudioItem("12", "sounds", listOf("fx_scissors_snip.wav"), 0.15),
     AudioItem("13", "sounds", listOf("fx_wing_flap.wav"), 0.3),
@@ -177,7 +178,7 @@ fun checkAudio(root: File): AudioCheck {
     val missing = mutableListOf<String>()
     val faulty = mutableListOf<String>()
     var ready = 0
-    val required = LAUNCH_AUDIO.filter { !it.optional }.sumOf { it.wavs.size }
+    val required = LAUNCH_AUDIO.count { !it.optional }
     val expected = mutableSetOf<String>()
 
     line("Launch checklist (docs/design/sound.md)")
@@ -188,7 +189,7 @@ fun checkAudio(root: File): AudioCheck {
         val notes = mutableListOf<String>()
         val found = item.wavs.map { File(folder, it) }.filter { it.isFile }
         val present = found.size
-        for (name in item.wavs.filter { !File(folder, it).isFile }) {
+        for (name in item.wavs.take(item.minFiles).filter { !File(folder, it).isFile }) {
             val mp3 = File(folder, name.removeSuffix(".wav") + ".mp3")
             problems += if (mp3.isFile) "$name: only ${mp3.name} is here; download the WAV" else "$name missing"
         }
@@ -206,7 +207,7 @@ fun checkAudio(root: File): AudioCheck {
             problems += logProblems(file.name, log[file.name], item.isMusic).map { tag + it }
             log[file.name]?.get("date")?.let { runCatching { LocalDate.parse(it) }.getOrNull() }?.let { madeDays += it }
         }
-        if (found.size > 1 && found.map(::sha256).toSet().size < found.size) problems += "two of the takes are the same file; keep three different versions"
+        if (found.size > 1 && found.map(::sha256).toSet().size < found.size) problems += "two of the files are the same; keep different versions"
         val status = when {
             present == 0 && item.optional -> "optional, not made"
             present == 0 -> "MISSING"
@@ -219,7 +220,7 @@ fun checkAudio(root: File): AudioCheck {
         when {
             present == 0 && !item.optional -> missing += item.label
             problems.isNotEmpty() && present > 0 -> faulty += item.label
-            !item.optional -> ready += item.wavs.size
+            !item.optional -> ready++
         }
     }
 
@@ -257,7 +258,7 @@ fun checkAudio(root: File): AudioCheck {
     val complete = missing.isEmpty() && faulty.isEmpty() && logFile.isFile
     line(
         if (complete) "Result: every launch file is here, named and logged, with a copy of the Suno terms for each day."
-        else "Result: $ready of $required launch files ready." +
+        else "Result: $ready of $required launch tracks and sounds ready." +
             (if (missing.isNotEmpty()) " Missing: ${missing.joinToString("; ")}." else "") +
             (if (faulty.isNotEmpty()) " To fix: ${faulty.joinToString("; ")}." else "")
     )

@@ -72,7 +72,7 @@ class AudioTest {
         val check = checkAudio(File(Files.createTempDirectory("empty").toFile(), "Sixth Stone audio"))
         assertFalse(check.complete)
         assertContains(check.report, "The folder doesn't exist yet")
-        assertContains(check.report, "Result: 0 of 12 launch files ready.")
+        assertContains(check.report, "Result: 0 of 10 launch tracks and sounds ready.")
         for (item in LAUNCH_AUDIO.filter { !it.optional }) assertContains(check.report, item.label)
         assertContains(check.report, "Suno terms copy")
     }
@@ -84,6 +84,16 @@ class AudioTest {
         assertContains(check.report, "Result: every launch file is here")
         assertContains(check.report, "music_boss_tense.wav")
         assertContains(check.report, "optional, not made")
+    }
+
+    @Test
+    fun onePenLineFileIsEnoughWhenItHoldsTheStrokes() {
+        val root = completeFolder()
+        File(root, "sounds/fx_pen_line_2.wav").delete()
+        File(root, "sounds/fx_pen_line_3.wav").delete()
+        assertTrue(checkAudio(root).complete)
+        File(root, "sounds/fx_pen_line_1.wav").delete()
+        assertContains(checkAudio(root).report, "Missing: fx_pen_line_1.wav, _2, _3")
     }
 
     @Test
@@ -110,7 +120,7 @@ class AudioTest {
         assertContains(report, "shorter than 1:00")
         assertContains(report, "fx_wing_flap.wav")
         assertContains(report, "silent")
-        assertContains(report, "two of the takes are the same file")
+        assertContains(report, "two of the files are the same")
         assertContains(report, "only music_hollow.mp3 is here; download the WAV")
         assertContains(report, "music/music_map (1).wav")
         assertContains(report, "Shazam: \"matched a song\"")
