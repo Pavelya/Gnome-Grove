@@ -7,7 +7,7 @@ from the series' shared core. This page defines each world and lists everything 
 come later, once the owner approves this list.
 
 **Launch shopping list, in short:** 15 picture sheets from ChatGPT, 6 music tracks from Suno,
-4 source sounds from Suno Sounds or a phone, and the rest made in code. Details are in
+4 source sounds from Suno Sounds, and the rest made in code. Details are in
 [The shopping list](#the-shopping-list).
 
 ## Two words: world and theme
@@ -251,8 +251,7 @@ reused; only the ones marked **new** are made for Sim.
 | `sfx_twin` **new** (after launch) | Twin Spin used | `sfx_line` twice, fast |
 | `sfx_win`, `sfx_lose`, `sfx_draw`, `sfx_star`, `sfx_world_open`, `sfx_reward` | Results and the map | Core, in code |
 
-New source sounds come from Suno Sounds (One Shot) first, and a phone recording if Suno's version
-isn't clean after three tries. Pinfold's sound doc has the recording steps.
+New source sounds come from Suno Sounds (One Shot).
 
 ## The shopping list
 
@@ -287,15 +286,15 @@ versions.
 | File | Plays on | Mood | For |
 | --- | --- | --- | --- |
 | `music_map` | The map and everything over it | Warm, inviting; the main melody | Launch |
-| `music_meadow` | World 1 boards, the tutorial, two-player games | Calm, sunny | Launch |
-| `music_fen` | World 2 boards | Misty, spacious | Launch |
+| `music_meadow` | World 1 boards, the tutorial, two-player games | Sunny, bouncy | Launch |
+| `music_fen` | World 2 boards | Sneaky, a touch of mystery | Launch |
 | `music_hollow` | World 3 boards | Bouncy, cheeky | Launch |
-| `music_willows` | World 4 boards | Airy, a little restless | Launch |
-| `music_boss` | Boss levels in any world | Mischievous tension, never scary | Launch |
+| `music_willows` | World 4 boards | Breezy, a little restless | Launch |
+| `music_boss` | Boss levels in any world | Sly minor-key swing, never scary | Launch |
 | `music_boss_tense` | The boss level when the player has 2 safe lines or fewer | The same track, tighter | Optional |
 | `music_brook`, `music_glade`, `music_oaks`, `music_heartwood` | Worlds 5 to 8 | As in each world above | After launch |
 
-### Source sounds (Suno Sounds, or a phone)
+### Source sounds (Suno Sounds)
 
 | File | For |
 | --- | --- |
@@ -315,10 +314,9 @@ every result and map sound from the core.
 
 - **ChatGPT:** covered by the owner's Pro plan.
 - **Suno:** one month of Pro, as in Pinfold. Launch needs about 12 downloads (6 or 7 tracks, plus
-  6 source sounds counting three pen-line versions), within the 20 downloads a month Pro allows.
+  5 or 6 sound files: one or two of them for the pen line), within the 20 downloads a month Pro allows.
   If Pinfold's Suno month and this one overlap, they share the same 20. Save Suno's terms as PDF on
   the day, as Pinfold does.
-- **Phone recordings:** free, for any sound Suno can't make cleanly.
 
 ## Next
 

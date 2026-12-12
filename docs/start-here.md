@@ -521,7 +521,7 @@ Sim follows the core's sound rules: the game works on mute, few sounds in a leve
 with its vibration, notes made in code use only D, E, G and A.
 
 Launch needs 6 music tracks from Suno (map, one per launch world, boss), one optional tense boss
-track, and 4 source sounds from Suno Sounds or a phone: a pen line, a scribble, a scissors snip
+track, and 4 source sounds from Suno Sounds: a pen line, a scribble, a scissors snip
 and a wing flap. Three charm sounds and the sixth stone's waking are made in code; danger, low
 safe lines, the boss's announcement and every result sound come from the core. Prompts, settings
 and file names are in [`design/sound.md`](design/sound.md).
