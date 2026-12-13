@@ -48,11 +48,12 @@ private const val USAGE = """Sixth Stone - terminal tools
                   its moves take, holding out within 1.2 s, and how many it plays win or loss
                   only; and how long a computer that doesn't hold out takes, every move win or
                   loss only (500 positions by default, about 7 minutes)
-  charms          every charm but Firefly used in lost 6-point positions, beside the table in
-                  docs/start-here.md, and as a free extra action in won ones
-  tricks          each boss's announced trick against every hand the player can bring, in won
+  charms [7]      every charm but Firefly used in lost 6-point positions, beside the table in
+                  docs/start-here.md, and as a free extra action in won ones; with 7, on 7 points
+  tricks [7]      each boss's announced trick against every hand the player can bring, in won
                   6-point positions: how often the player has no answer; and a bound on a whole
-                  round (about 40 s)
+                  round (about 20 s). With 7: the Sleepy Owl and the Twin Squirrels on 7 points
+                  (about 40 s)
   rounds          prove each launch boss round (Worlds 1, 3, 4) from the empty 6-point board,
                   the trick announced a turn ahead as often as the boss's script allows: the
                   player's result with each hand they can bring, moving first and second
@@ -114,7 +115,9 @@ fun main(args: Array<String>) {
             println(benchLevel(options))
         }
         args[0] == "charms" && args.size == 1 -> println(benchCharms())
+        args[0] == "charms" && args.size == 2 && args[1] == "7" -> println(benchCharms(7))
         args[0] == "tricks" && args.size == 1 -> println(benchTricks())
+        args[0] == "tricks" && args.size == 2 && args[1] == "7" -> println(benchTricks(7))
         args[0] == "rounds" && args.size == 1 -> println(benchRounds())
         args[0] == "puzzles" && args.size == 1 -> println(puzzles())
         args[0] == "puzzles" && args.size == 3 && args[1] == "--write" -> println(puzzles(File(args[2])))

@@ -206,12 +206,19 @@ line and every legal use of every charm in hand, by the same rules as the game. 
 | `actionValues(state)` | Every legal action and its value |
 | `bestActions(state)` | The actions perfect play would take |
 | `fireflyLines(state)` | The lines a Firefly marks: every line that still wins; if none, every line that draws; if none, the lines that put the loss off longest |
+| `outcome(state)` | Win, loss or draw only, for the side to move, charms included |
+| `actionOutcome(state, action)` | The same, after one action |
 
 - Lines to the end count lines drawn; a charm draws none.
 - A Firefly changes nothing on the board, so the search leaves it out. A second Snooze in one hand
   is worth nothing, since each side can Snooze once.
 - Positions where no charm is left come from the folded solver, and positions with charms are
   folded the same way.
+- `outcome` stops at the first action that wins, and takes positions with no charm left from the
+  folded solver's win-or-loss search, so it searches far fewer positions than `value`. It reads
+  any position `value` has already valued. The charm table and the boss tricks below need only
+  win, loss or draw, so they use it: on 7 points it measures a hand in about a second, where
+  `value` takes over 15 minutes. Tests check that it gives `value`'s outcome on 4 to 7 points.
 
 From a test run on an Apple M1 with JDK 21: the first player on the empty 6-point board, holding
 the charms named, against an opponent with none unless named. Each search new.
@@ -261,6 +268,28 @@ Pebble and Twin Spin sit between Magpie and Snooze. Like Gnome, a Pebble put in 
 can cost a won game, but almost always some place is safe. The Twin Spin has one use, so its two
 columns are the same. The whole measurement takes under 1 s.
 
+**On 7 points**, where World 6 is played and World 7 in part, from `cli charms 7`: the same
+measurements on every 7-point position both sides reach, each side with at least 2 lines. Without
+pebbles no 7-point position draws, so each is lost or won: 143,997,332 lost and 215,419,767 won.
+The 6-point shares from the table above in brackets.
+
+| Charm | Lost positions turned into wins | Free: uses that throw the win away | Free: every use does |
+| --- | --- | --- | --- |
+| Snip | 137,729,102 of 143,997,332: 95.6% (99.3%) | 1.3% (4.1%) | 0% (0%) |
+| Gnome | 142,686,992: 99.1% (98.3%) | 18.1% (22.5%) | 0% (0%) |
+| Magpie | 138,318,194: 96.1% (91.5%) | 0% (0%) | 0% (0%) |
+| Pebble | 97,668,137: 67.8% (77.6%) | 11.7% (20.0%) | 252 positions, under 0.001% (0.15%) |
+| Snooze | 48,689,312: 33.8% (39.1%) | 0% (0%) | 0% (0%) |
+| Twin Spin | 62,451,578: 43.4% (58.6%) | 3.2% (5.4%) | 3.2% (5.4%) |
+
+- **The order hardly changes.** Gnome, Magpie and Snip still turn 95% or more of lost positions
+  into wins; Gnome is first and Snip third. Pebble, Twin Spin and Snooze save 5 to 15 points fewer
+  than on 6 points, and keep their order.
+- **A free use throws a win away less often** on 7 points, for every charm that can.
+
+Both measurements take about 18 s on an Apple M1 with JDK 21. A test pins every charm's count of
+lost positions turned into wins.
+
 ### Measured: the boss tricks
 
 From `cli tricks`. Each boss's trick is the charm it uses: Thistle a Snip of its own line, the
@@ -286,8 +315,8 @@ example by drawing on the path a Gnome was to move to. So there are two readings
 **Hands.** One charm from each boss already beaten, Firefly left out (it changes no value): 1 in
 Worlds 1 to 4, 2 from World 5. In World 1 the player owns no charm; a Snip is measured there to
 show what a Snip handed over for the fight would do. Each trick is measured once per
-announcement; it is not measured on 7 points (World 6, and World 7 in part): the search there
-takes over 15 minutes for one hand.
+announcement. On 6 points every trick is measured; on 7 points, the Sleepy Owl's and the Twin
+Squirrels' ([below](#on-7-points)).
 
 The share of won positions where the trick has no answer. With two charms, every pair of owned
 charms was measured; the table gives the best and the worst pair.
@@ -325,6 +354,40 @@ charms was measured; the table gives the best and the worst pair.
   Squirrels' Twin Spin have no target, so the two readings agree. A Snooze alone is a poor answer
   to a Twin Spin (41.5%), and so is a Pebble alone (25.2%).
 
+#### On 7 points
+
+World 6 is played on 7 points, and World 7 on 6 and 7. From `cli tricks 7`: the same
+measurement on the 7-point positions of [the charm table](#measured-the-charm-table), for the
+Sleepy Owl and the Twin Squirrels, with the hands the player can bring there. Neither trick has a
+target, so the two readings agree and the table gives one column. The 6-point share for the same
+hands in brackets, from `cli tricks`.
+
+| World | Boss | Player's hand | Won positions | No answer |
+| --- | --- | --- | --- | --- |
+| 6 | Sleepy Owl | None | 215,419,767 | 30.6% (42.9%) |
+| 6 | Sleepy Owl | One of Snip, Gnome, Magpie, Pebble | 348,395,414 to 358,917,989 | 0.4% to 4.4% (0.4% to 6.5%) |
+| 6 | Sleepy Owl | Best pairs: Snip and Snip, Gnome or Pebble; Gnome and Gnome or Magpie | 359,414,789 to 359,417,099 | 0% (0%) |
+| 6 | Sleepy Owl | Worst pair: Magpie and Magpie | 358,312,937 | 0.24% (0.4%) |
+| 7 | Twin Squirrels | None | 215,419,767 | 52.5% (66.8%) |
+| 7 | Twin Squirrels | One of Snip, Gnome, Magpie | 355,322,117 to 358,917,989 | 2.9% to 4.1% (2.2% to 10.7%) |
+| 7 | Twin Squirrels | Pebble | 348,395,414 | 19.9% (25.2%) |
+| 7 | Twin Squirrels | Snooze | 320,021,789 | 32.5% (41.5%) |
+| 7 | Twin Squirrels | Best pair: Snip and Snip | 359,417,099 | 0.05% (0.4%) |
+| 7 | Twin Squirrels | Worst pair: Pebble and Snooze | 358,755,029 | 5.8% (11.3%) |
+
+- **Almost every hand finds an answer more often than on 6 points.** With no charm the Sleepy
+  Owl's Snooze still wins 30.6% of the player's won positions, and the Twin Squirrels' Twin Spin
+  52.5%. Two hands go the other way: a Gnome alone against the Sleepy Owl (0.6%, from 0.4%) and a
+  Snip alone against the Twin Squirrels (4.1%, from 2.2%).
+- **Against the Sleepy Owl, two charms answer everything** but a few pairs, the worst Magpie and
+  Magpie at 0.24%. The pairs holding a Pebble with Snip or Gnome are at 0% or next to it.
+- **Against the Twin Squirrels, every pair with a Snip leaves about 0.1% or less.** A Pebble or a
+  Snooze alone is still a poor answer (19.9%, 32.5%), and the two together are the worst pair
+  (5.8%), then Pebble and Pebble (4.5%).
+
+The 35 hands take about 40 s on an Apple M1 with JDK 21, and up to 0.7 GB of memory. A test pins
+the Sleepy Owl with no charm and the Twin Squirrels against two Snips.
+
 **One use against a whole round.** The table counts one announcement. Several tricks come more
 than once a round: the Gnome Gang every 4th turn, Magpie two lines in round 3.
 `CharmSolver` can't announce, so `cli tricks` also bounds a whole round from the boss's side: from
@@ -345,7 +408,7 @@ So unannounced, the Gnome Gang (two or more moves a round) beats a player with o
 either side. So does Magpie: its one line beats a Gnome, and its two in round 3 beat either charm. Whether announcing gives the player those rounds back is
 in [Measured: the boss rounds](#measured-the-boss-rounds).
 
-The whole bench, 53 hands and 70 bounds, takes about 38 s.
+The whole 6-point bench, 53 hands and 70 bounds, takes about 18 s.
 
 ### Searching a boss round
 
@@ -782,7 +845,9 @@ cli/build/install/cli/bin/cli bench level --first computer --your-charms snip  #
 cli/build/install/cli/bin/cli bench seven  # a perfect computer on 7 points, and its times with pebbles
 cli/build/install/cli/bin/cli bench pebble  # a Pebble charm mid-game against World 6's boss on 7 points, as built: move times, moves played win or loss only (about 7 minutes)
 cli/build/install/cli/bin/cli charms    # every charm but Firefly in lost 6-point positions, and as a free extra action
+cli/build/install/cli/bin/cli charms 7  # the same on 7 points (about 18 s)
 cli/build/install/cli/bin/cli tricks    # each boss's announced trick against the hands the player can bring
+cli/build/install/cli/bin/cli tricks 7  # the Sleepy Owl's and the Twin Squirrels' tricks on 7 points (about 40 s)
 cli/build/install/cli/bin/cli rounds    # each launch boss round proved from the empty board, with each hand
 cli/build/install/cli/bin/cli puzzles   # every daily puzzle of each kind, and the list made from them
 cli/build/install/cli/bin/cli puzzles --write engine/src/main/resources/sixthstone/engine/puzzles.txt  # write the list

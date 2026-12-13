@@ -46,6 +46,8 @@ class CharmSolverTest {
     private fun theSearchAgreesWithTryingEveryAction(points: Int, positions: Int) {
         val random = Random(points.toLong())
         val solver = CharmSolver(Board.of(points))
+        // A second solver, so the outcome search can't read what the value search found.
+        val outcomes = CharmSolver(Board.of(points))
         var withCharms = 0
         repeat(positions) {
             var state = randomCharmSettings(points, random).newGame()
@@ -62,7 +64,9 @@ class CharmSolverTest {
                 ).newGame().apply(Action.TwinSpin).state
             }
             if (Player.entries.any { state.charmsInHand(it).isNotEmpty() }) withCharms++
-            assertEquals(bruteForce(state), solver.value(state).outcome, "$state")
+            val outcome = bruteForce(state)
+            assertEquals(outcome, solver.value(state).outcome, "$state")
+            assertEquals(outcome, outcomes.outcome(state), "$state")
         }
         assertTrue(withCharms > positions * 2 / 3, "only $withCharms of $positions with charms")
     }
@@ -108,6 +112,34 @@ class CharmSolverTest {
             assertEquals(value.outcome, best.outcome, "$state")
             if (value.outcome != Outcome.DRAW) assertEquals(value, best, "$state")
             assertTrue(solver.bestActions(state).all { !best.betterThan(actions.getValue(it)) })
+        }
+    }
+
+    /**
+     * The win-or-loss search gives the value's outcome, for a position and for each of its
+     * actions, on 6 and 7 points with charms in both hands.
+     */
+    @Test
+    fun theOutcomeSearchGivesTheValuesOutcome() {
+        for (points in listOf(6, 7)) {
+            val random = Random(points * 11L)
+            val board = Board.of(points)
+            val values = CharmSolver(board)
+            val outcomes = CharmSolver(board)
+            var checked = 0
+            repeat(if (points == 6) 150 else 100) {
+                val hands = Player.entries.associateWith { listOfNotNull(Charm.entries.random(random).takeIf { random.nextBoolean() }) }
+                var state = randomSettings(points, random).copy(charms = hands).newGame()
+                // Deep enough on 7 points that a full search with a Pebble in hand stays quick.
+                repeat((if (points == 6) 3 else 9) + random.nextInt(6)) { if (!state.isOver) state = state.apply(randomAction(state, random)).state }
+                if (state.isOver) return@repeat
+                assertEquals(values.value(state).outcome, outcomes.outcome(state), "$state")
+                for ((action, value) in values.actionValues(state)) {
+                    assertEquals(value.outcome, outcomes.actionOutcome(state, action), "$action in $state")
+                }
+                checked++
+            }
+            assertTrue(checked > (if (points == 6) 75 else 25), "only $checked positions on $points points")
         }
     }
 

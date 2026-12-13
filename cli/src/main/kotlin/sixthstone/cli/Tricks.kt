@@ -83,8 +83,8 @@ data class TrickRow(val trick: Trick, val hand: List<Charm>, val won: Long, val 
  * Whether the player can answer a boss's announced trick. start-here's "Charms": the computer
  * announces every charm one full turn ahead, with a mark on its target.
  *
- * The positions are those of the charm table: every position both sides reach on [points] points
- * without closing their own triangle, where each side has at least 2 lines. The player is to move
+ * The positions are those of the charm table: every position both sides reach on [plain]'s board
+ * (6 points by default) without closing their own triangle, where each side has at least 2 lines. The player is to move
  * and holds [hand]; the boss has just drawn its line and announced its trick, marking the target
  * worst for the player. Only positions the player wins are kept, with [hand] against a boss
  * holding nothing.
@@ -109,7 +109,7 @@ fun measureTrick(
         if (position.mine.countOneBits() < 2 || position.theirs.countOneBits() < 2) continue
         val lines = mapOf(Player.RED to board.linesIn(position.mine), Player.BLUE to board.linesIn(position.theirs))
         val before = GameSettings(board.points, Player.RED, lines = lines, charms = mapOf(Player.RED to hand)).newGame()
-        if (solver.value(before).outcome != Outcome.WIN) continue
+        if (solver.outcome(before) != Outcome.WIN) continue
         won += position.count
         val answers = answers(board, solver, trick, lines, hand)
         for (reading in BrokenMark.entries) if (answers.getValue(reading) != Outcome.WIN) noAnswer[reading.ordinal] += position.count
@@ -133,6 +133,8 @@ private fun answers(board: Board, solver: CharmSolver, trick: Trick, lines: Map<
         if (better(outcome, row[mark])) row[mark] = outcome
     }
     for (action in actions) {
+        // Once every mark has a winning answer under both readings, no action can do better.
+        if (best.values.all { row -> row.all { it == Outcome.WIN } }) break
         val result = start.apply(action).state
         if (result.isOver) {
             for (reading in BrokenMark.entries) for (i in marks.indices) offer(reading, i, outcomeForRed(result))
@@ -141,10 +143,10 @@ private fun answers(board: Board, solver: CharmSolver, trick: Trick, lines: Map<
         // The boss to move, holding its trick: the player's outcome after each legal use.
         val outcomes = trick.uses(result).associateWith { use ->
             val after = result.apply(use).state
-            if (after.isOver) outcomeForRed(after) else solver.value(after).outcome
+            if (after.isOver) outcomeForRed(after) else solver.outcome(after)
         }
         // If the trick can't be used at all, the boss draws a line.
-        val fizzle by lazy { solver.value(withoutTrick(board, result)).outcome.flipped }
+        val fizzle by lazy { solver.outcome(withoutTrick(board, result)).flipped }
         val worst by lazy { if (outcomes.isEmpty()) fizzle else outcomes.values.reduce { a, b -> if (better(a, b)) b else a } }
         for ((i, mark) in marks.withIndex()) {
             offer(BrokenMark.FIZZLES, i, outcomes[mark] ?: fizzle)
@@ -199,29 +201,42 @@ fun measureRounds(plain: FoldedSolver = FoldedSolver(Board.of(6)), solver: Charm
         }
     }
 
-/** `cli tricks`: each boss's announced trick against every hand the player can bring, on 6 points. */
-fun benchTricks(tricks: List<Trick> = Trick.entries): String {
+/** The tricks measured on 7 points: the bosses of World 6 (7 points) and World 7 (6 and 7 points). */
+val SEVEN_POINT_TRICKS: List<Trick> = listOf(Trick.SLEEPY_OWL, Trick.TWIN_SQUIRRELS)
+
+/**
+ * `cli tricks`: each boss's announced trick against every hand the player can bring, on [points]
+ * points. On 6 points every boss, and a bound on a whole round; on 7 points the two bosses whose
+ * worlds are played there.
+ */
+fun benchTricks(points: Int = 6, tricks: List<Trick> = if (points == 7) SEVEN_POINT_TRICKS else Trick.entries): String {
     val start = System.nanoTime()
-    val plain = FoldedSolver(Board.of(6))
+    val plain = FoldedSolver(Board.of(points))
     val solver = CharmSolver(plain.board, plain)
     return buildString {
-        appendLine("Boss tricks announced a turn ahead, in won mid-game 6-point positions (start-here, \"Charms\").")
+        appendLine("Boss tricks announced a turn ahead, in won mid-game $points-point positions (start-here, \"Charms\").")
         appendLine("No answer: every action leaves the player not winning. If the answer breaks the boss's mark,")
         appendLine("the trick fizzles, or the boss picks another target.")
         appendLine()
-        appendLine("| World | Boss           | Player's hand    | Won positions | No answer, fizzles | No answer, picks again |")
-        appendLine("| ----- | -------------- | ---------------- | ------------- | ------------------ | ---------------------- |")
+        appendLine("| World | Boss           | Player's hand    | Won positions | No answer, fizzles     | No answer, picks again     | Time   |")
+        appendLine("| ----- | -------------- | ---------------- | ------------- | ---------------------- | -------------------------- | ------ |")
         for (trick in tricks) {
             for (hand in trick.hands) {
+                val began = System.nanoTime()
                 val row = measureTrick(trick, hand, plain, solver)
                 appendLine(
-                    "| %5d | %-14s | %-16s | %,13d | %,9d = %5.1f%% | %,9d = %5.1f%%     |".format(
+                    "| %5d | %-14s | %-16s | %,13d | %,13d = %5.1f%% | %,13d = %5.1f%%     | %5.1f s |".format(
                         trick.world, trick.boss, row.handText, row.won,
                         row.noAnswer.getValue(BrokenMark.FIZZLES), row.share(BrokenMark.FIZZLES),
                         row.noAnswer.getValue(BrokenMark.RETARGETS), row.share(BrokenMark.RETARGETS),
+                        (System.nanoTime() - began) / 1e9,
                     ),
                 )
             }
+        }
+        if (points != 6) {
+            append("%.1f s.".format((System.nanoTime() - start) / 1e9))
+            return@buildString
         }
         appendLine()
         appendLine("A bound on a whole round: the boss uses its trick's charm unannounced, as often as it holds it.")
