@@ -126,8 +126,8 @@ from the page's top left. The pictures replace them after the design gate (D-04)
 | start | 8: map-world-1-places | map_world_1_places_start.png | 128 by 64 | 116, 1600 |
 | closed | 4: chest | chest_closed.png | 64 by 48 | 144, 712 |
 
-The chest is the core's if it ships one; Prompt 4 makes it only if not. The Thistle-beaten frame
-also shows World 2's start place, `start` of Prompt 11 (`map-world-2-places`).
+The chest is Sixth Stone's own, from Prompt 4: the core has no chest picture. The Thistle-beaten
+frame also shows World 2's start place, `start` of Prompt 11 (`map-world-2-places`).
 
 ## Checks
 

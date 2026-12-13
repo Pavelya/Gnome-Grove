@@ -510,10 +510,11 @@ transparent background, no letters. ChatGPT image generation makes the sheets. T
 script cuts them, sets the inks, makes the dark and theme versions, and writes the asset register
 rows. Prompts never name artists, studios, games or brands.
 
-Launch needs 15 sheets: the gnome's moods and strengths, the 7 charms, and for each of the 4 launch
-worlds a boss sheet and two map sheets. Mini-bosses reuse their world's boss, and the rune marks
-are drawn in code. The full list and the reasons are in [`design/worlds.md`](design/worlds.md); the
-prompts and file names are in [`design/illustrations.md`](design/illustrations.md).
+Launch needs 16 sheets: the gnome's moods and strengths, the 7 charms, the chest, and for each of
+the 4 launch worlds a boss sheet and two map sheets. Mini-bosses reuse their world's boss, and the
+rune marks are drawn in code. The full list and the reasons are in
+[`design/worlds.md`](design/worlds.md); the prompts and file names are in
+[`design/illustrations.md`](design/illustrations.md).
 
 ## Sounds and music
 
