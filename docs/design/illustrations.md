@@ -1,8 +1,8 @@
 # Illustrations
 
 Every picture in Sixth Stone, with the exact ChatGPT prompt that makes it and the name of every
-file it becomes. There are 29 sheets: 17 for launch (15 shipped, 1 only if the core has no chest,
-1 reference for the icon) and 12 for the worlds after launch. Which pictures each world needs, and
+file it becomes. There are 29 sheets: 17 for launch (16 shipped and 1 reference for the icon) and
+12 for the worlds after launch. Which pictures each world needs, and
 why, is on [`worlds.md`](worlds.md).
 
 Characters live around the board, never on it: the opponent's face above the board, the boss
@@ -13,7 +13,8 @@ faces, the charm pictures and the doodles on the map pages. The board itself is 
 - **Ballpoint ink on paper.** Clean pen lines of even weight with round ends, and shading by
   straight parallel hatching, as a person draws in a school notebook margin.
 - **Four inks only:** dark moss-green ink `#182C13`, ember-orange ink `#9E470A`, pale moss-green
-  `#B9C49F` and pale ember-orange `#E3B693`, plus white for the whites of eyes and teeth. No other
+  `#B9C49F` and pale ember-orange `#E3B693`, plus white for the whites of eyes and teeth and for
+  the gnomes' faces and hands. No other
   colours, no gradients, no glow. These are the light inks of Sixth Stone's look, Moss and Ember
   ([decision 0003](../decisions/0003-look-moss-and-ember.md)); the core's picture script makes the
   dark versions. If the look changes, change the hex values in every prompt before generating.
@@ -64,13 +65,25 @@ Boss pictures use the core's three names: `smug`, `attacking` (the boss doing it
    would recognise, or colours outside the four inks, and ask again, up to two more tries. If a
    prompt keeps failing, say so: the prompt changes on this page, not the rules.
 5. Check the drawings stand apart, with clear empty space between them. The script cuts a sheet
-   cleanly only then.
+   cleanly only then. It joins drawings whose outline boxes overlap, even when the ink doesn't
+   touch (a long tail reaching under the next drawing). Claude then moves the drawings apart on
+   the kept sheet, moving pixels and redrawing nothing, and the log line says so.
 6. Check that the faces read at 48 dp: hold the phone at arm's length with the sheet zoomed to
    about a thumbnail. If the eyes and mouth don't read, ask again.
 7. Save the kept sheet as `<sheet>.png` in `~/Sixth Stone art/sheets/` and add its line to
    `art_log.txt`.
 8. Give Claude the folder. Claude cuts the sheets, makes the dark and theme versions, puts them on
    the canvas, fills the register and opens the pull request.
+
+## How the kept sheets cut
+
+The script's `preview` numbers the drawings on each kept sheet. Every launch sheet cuts into one
+drawing per picture, in the order listed under its prompt, except these:
+
+| Sheet | Drawings | Pictures |
+| --- | --- | --- |
+| `boss-world-2` | 4 | `smug` is drawings 1 and 4 (its shadow floats apart); `attacking` 2, `beaten` 3 |
+| `map-world-1-nature` | 12 | The grass tufts come smallest first: `grass_small` 10, `grass_short` 11, `grass_tall` 12 |
 
 ## Launch: shared sheets
 
@@ -138,22 +151,27 @@ like the same gnome.
 > ends curling away; a small glass jar with a cork and three fireflies inside, short straight lines
 > around the jar for their light; a small gnome like the one in the attached sheet, full body,
 > carrying a length of thread over its shoulder like a rope; a small magpie in flight with a short
-> thread in its beak; a small round pebble with a patch of moss on top; a small round owl asleep,
-> eyes closed, with two small curled sleep swirls above it; two small squirrels facing each other,
-> both holding one little wooden spindle with thread wound on it. Drawn as clean ballpoint pen lines
-> of even weight with round ends, shaded with straight parallel hatching, like doodles in the margin
-> of a school notebook. The scissors, the jar, the gnome's hat and clothes, the magpie, the pebble,
-> the owl and the squirrels in ember-orange ink #9E470A with pale ember-orange #E3B693 hatching. The
-> threads, the moss, the fireflies and the gnome's beard in dark moss-green ink #182C13 with pale
-> moss-green #B9C49F hatching. White only for eyeballs. Use only these colours. Flat colours, no
-> gradients, no glow. Transparent background. No paper texture, no letters, no numbers, no
-> signature.
+> thread in its beak; a small round pebble, smooth with no spots, with a patch of moss on top; a
+> small round owl asleep, eyes closed, with two small curled sleep swirls above it; two small
+> squirrels sitting upright side by side, shoulders touching, their bushy tails curled up high
+> behind their backs and not out to the sides, both holding up one big wooden spindle with thread
+> wound on it between them at chest height, the pair fitting in a square. Drawn as clean ballpoint
+> pen lines of even weight with round ends, shaded with straight parallel hatching, like doodles in
+> the margin of a school notebook. The scissors, the jar, the gnome's hat and clothes, the magpie,
+> the pebble, the owl and the squirrels in ember-orange ink #9E470A with pale ember-orange #E3B693
+> hatching. The threads, the moss, the fireflies and the gnome's beard in dark moss-green ink
+> #182C13 with pale moss-green #B9C49F hatching. White only for eyeballs. Use only these colours.
+> Flat colours, no gradients, no glow. Transparent background. No paper texture, no letters, no
+> numbers, no signature.
 
 | Picture names, in order | Files |
 | --- | --- |
 | `snip`, `firefly`, `gnome`, `magpie`, `pebble`, `snooze`, `twin_spin` | `charms_snip.png` … `charms_twin_spin.png` |
 
-### Prompt 4: `chest` (only if the core has no chest)
+### Prompt 4: `chest`
+
+The chest on the map and on the Chest note, the same in every world. The core has no chest picture
+of its own (Pinfold's chest is Pinfold's), so Sixth Stone draws one.
 
 > A sheet of separate small doodles, laid out in a row with plenty of empty space between them,
 > nothing touching or overlapping: a small wooden treasure chest with metal corners, closed; the
@@ -661,7 +679,7 @@ The two squirrels of each pose touch, so they cut as one picture.
 | 1 | `opponent-moods` | Yes | Launch |
 | 2 | `opponent-strengths` | Yes | Launch |
 | 3 | `charms` | No | Launch |
-| 4 | `chest` | No | Launch, only if the core has none |
+| 4 | `chest` | No | Launch |
 | 5 | `icon-concept` | No | Launch, reference only |
 | 6–8 | `boss-world-1`, `map-world-1-nature`, `map-world-1-places` | Boss only | Launch |
 | 9–11 | `boss-world-2`, `map-world-2-nature`, `map-world-2-places` | Boss only | Launch |

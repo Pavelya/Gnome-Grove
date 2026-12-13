@@ -6,7 +6,7 @@ code, and its levels. Everything else comes from shared items made once for the 
 from the series' shared core. This page defines each world and lists everything to make. The prompts
 come later, once the owner approves this list.
 
-**Launch shopping list, in short:** 15 picture sheets from ChatGPT, 6 music tracks from Suno,
+**Launch shopping list, in short:** 16 picture sheets from ChatGPT, 6 music tracks from Suno,
 4 source sounds from Suno Sounds, and the rest made in code. Details are in
 [The shopping list](#the-shopping-list).
 
@@ -37,7 +37,7 @@ the shopping list counts the default.
 | 2 | Does the mini-boss (level 8) need its own character? | **No.** Level 8 is a first meeting with the world's boss, its trick at its weakest | Saves 4 picture sheets. The design doc's sidekicks can come after launch |
 | 3 | Does Lumi, the moon-moth guide, stay? | **No.** The tutorial uses the core's notes and pointing hand, as Pinfold does | One character fewer, and the core's tutorial already works |
 | 4 | Are the points' rune marks pictures? | **No.** They're 7 short pen paths drawn in code | They stay crisp at any size and follow every theme |
-| 5 | Is the chest the same in every world? | **Yes**, taken from the core if it ships one | It's already drawn in the same ink style |
+| 5 | Is the chest the same in every world? | **Yes**: one `chest` sheet of Sixth Stone's own | The core has no chest picture of its own; Pinfold's chest is Pinfold's |
 | 6 | Which board themes at launch? | **One: Sixth Stone's own look (X-06).** Shop themes come after launch, from Sixth Stone's own ideas | So Sixth Stone doesn't look like Pinfold. Which Shop themes come later is decided then. None is reused from another game of the series (Pinfold's [decision 0053](https://github.com/Pavelya/dots/blob/main/docs/decisions/0053-series-cosmetics-per-game.md)) |
 | 7 | Do the four after-launch worlds keep the design doc's names and bosses? | **Yes**, as listed below | They're already designed and measured |
 
@@ -195,7 +195,7 @@ world is a part of the forest, and each boss is a forest trickster.
 | The gnome: moods | The ordinary opponent drawn six times: happy, smug, worried, upset, surprised, sulky | ChatGPT, one sheet |
 | The gnome: strengths | Three times: sleepy (beginner, easy), calm (steady, normal), sharp (hard, expert) | ChatGPT, one sheet |
 | Charms | The 7 charms as small doodles: scissors, a firefly jar, a gnome, a magpie, a pebble, a sleeping owl, two squirrels | ChatGPT, one sheet |
-| Chest | Closed and open | The core's, or one sheet |
+| Chest | Closed and open | ChatGPT, one sheet |
 | Charm buttons | Small icons in the booster bar | Material Symbols where one fits (scissors), otherwise code |
 | Rune marks | 7 marks for the points | Code |
 | App icon and feature graphic | A gnome hat over a triangle of three points | Drawn from the app's own pictures, as Pinfold's store images are |
@@ -275,9 +275,9 @@ New source sounds come from Suno Sounds (One Shot).
 | `map-world-4-nature` | Willow doodles | Launch |
 | `map-world-4-places` | Nest (unbeaten, beaten), footbridge | Launch |
 | `boss-world-5` to `-8`, `map-world-5-…` to `map-world-8-…` | 3 sheets per world | After launch, 12 sheets |
-| `chest` | Closed and open | Only if the core has none |
+| `chest` | Closed and open | Launch |
 
-**Launch: 15 sheets.** Each is one ChatGPT generation in the core's four-ink style, with up to
+**Launch: 16 sheets.** Each is one ChatGPT generation in the core's four-ink style, with up to
 two retries. The core's picture script cuts them, sets the inks and makes the dark and theme
 versions.
 
