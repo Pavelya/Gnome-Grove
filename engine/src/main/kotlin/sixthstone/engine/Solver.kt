@@ -109,6 +109,9 @@ class Solver(val board: Board) {
  * The reference solver on start-here, as written: it knows only win, loss or draw, tries lines in
  * index order and stops at the first one that wins. It searches far fewer positions than
  * [Solver], and its counts are the ones start-here quotes as positions searched.
+ *
+ * [FoldedSolver]'s copy tries lines in a better order instead ([ordered]), which finds a winning
+ * line sooner and so searches fewer positions; the results are the same.
  */
 class OutcomeSearch internal constructor(
     val board: Board,
@@ -116,10 +119,15 @@ class OutcomeSearch internal constructor(
     // A value search's memory under the same key, read before searching: a value's code
     // ([Value.encode]) for a position it has valued, or -1.
     private val known: ((key: Long) -> Int)? = null,
+    // Try the side to move's lines in [order]'s order, not index order.
+    private val ordered: Boolean = false,
 ) {
     constructor(board: Board) : this(board, ::rawKey)
 
     private val memo = LongByteMap()
+
+    // One list of lines per number of lines drawn, so the search allocates nothing.
+    private val orders = Array(board.lineCount + 1) { IntArray(board.lineCount) }
 
     /** How many different positions the search has met so far. */
     val positionsSearched: Int get() = memo.size
@@ -145,22 +153,80 @@ class OutcomeSearch internal constructor(
             result = Outcome.DRAW.ordinal
         } else {
             var draw = false
-            var rest = free
-            while (rest != 0) {
-                val bit = rest and -rest
-                rest = rest xor bit
-                if (board.closes(bit.countTrailingZeroBits(), mine)) continue
-                val child = search(theirs, mine or bit, pebbles)
-                if (child == Outcome.LOSS.ordinal) {
-                    result = Outcome.WIN.ordinal
-                    break
+            if (ordered) {
+                val lines = orders[(mine or theirs).countOneBits()]
+                val count = order(mine, theirs, free, lines)
+                for (j in 0 until count) {
+                    val child = search(theirs, mine or (1 shl (lines[j] and 31)), pebbles)
+                    if (child == Outcome.LOSS.ordinal) {
+                        result = Outcome.WIN.ordinal
+                        break
+                    }
+                    if (child == Outcome.DRAW.ordinal) draw = true
                 }
-                if (child == Outcome.DRAW.ordinal) draw = true
+            } else {
+                var rest = free
+                while (rest != 0) {
+                    val bit = rest and -rest
+                    rest = rest xor bit
+                    if (board.closes(bit.countTrailingZeroBits(), mine)) continue
+                    val child = search(theirs, mine or bit, pebbles)
+                    if (child == Outcome.LOSS.ordinal) {
+                        result = Outcome.WIN.ordinal
+                        break
+                    }
+                    if (child == Outcome.DRAW.ordinal) draw = true
+                }
             }
             if (result != Outcome.WIN.ordinal && draw) result = Outcome.DRAW.ordinal
         }
         memo[key] = result
         return result
+    }
+
+    /**
+     * Puts the side to move's safe lines into [out], most promising first, and returns how many
+     * there are. A Sim player runs out of safe lines and loses, so a good line keeps its own safe
+     * lines and uses up the other side's. First come the lines the other side could draw too, then
+     * those that only the side to move can draw, which keep. Within each, the fewer of the mover's
+     * free lines a line would make unsafe, the sooner it is tried; equal lines go in index order.
+     * Each entry is the line's score times 32 plus its index.
+     */
+    private fun order(mine: Int, theirs: Int, free: Int, out: IntArray): Int {
+        var count = 0
+        var rest = free
+        while (rest != 0) {
+            val bit = rest and -rest
+            rest = rest xor bit
+            val i = bit.countTrailingZeroBits()
+            var safe = true
+            var onlyMine = false
+            var madeUnsafe = 0
+            for (pair in board.closers[i]) {
+                val own = pair and mine
+                if (own == pair) {
+                    safe = false
+                    break
+                }
+                if (pair and theirs == pair) onlyMine = true
+                // One of the two is the mover's and the other free: that one becomes unsafe.
+                if (own != 0 && pair and free != 0) madeUnsafe++
+            }
+            if (!safe) continue
+            val entry = (((if (onlyMine) ONLY_MINE else 0) + madeUnsafe) shl 5) or i
+            var j = count++
+            while (j > 0 && out[j - 1] > entry) {
+                out[j] = out[j - 1]
+                j--
+            }
+            out[j] = entry
+        }
+        return count
+    }
+
+    private companion object {
+        // Above any count of lines made unsafe: at most one per third point.
+        const val ONLY_MINE = 8
     }
 }
 

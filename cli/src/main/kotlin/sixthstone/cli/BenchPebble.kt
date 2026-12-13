@@ -32,6 +32,13 @@ const val PEBBLE_TARGET_SHARE: Double = 0.99
 /** In every game, the boss plays win or loss only for at most this many moves. */
 const val PEBBLE_MOST_WIN_OR_LOSS: Int = 2
 
+/**
+ * G-12's target with pebbles on 7 points, checked here after a pebble mid-game (G-22): every move
+ * of a computer that doesn't hold out, which plays every move win or loss only, under this on the
+ * JVM.
+ */
+val WIN_OR_LOSS_TARGET: Duration = 500.milliseconds
+
 
 /**
  * A 7-point position after the beginner (red) uses a Pebble on one of its turns: a game between
@@ -76,6 +83,32 @@ data class PebbleGame(val first: Double, val later: Double, val winOrLossOnly: I
  */
 fun playOnAfterPebble(position: GameState, k: Double, seed: Long, limit: Duration = PEBBLE_TIME_LIMIT): PebbleGame {
     val boss = Computer(ComputerSettings(k, holdsOut = true), seed, ComputerMemory(), limit)
+    val (times, end) = playOn(position, boss, seed)
+    return PebbleGame(times.first(), times.drop(1).maxOrNull() ?: 0.0, boss.winOrLossOnlyMoves, end.winner == BEGINNER)
+}
+
+/**
+ * One game played on from a position after a pebble by a computer that doesn't hold out, so plays
+ * every move win or loss only: its first move after the pebble ([first]) and the longest of its
+ * later moves ([later]), in seconds.
+ */
+data class WinOrLossGame(val first: Double, val later: Double) {
+    val longest: Double get() = maxOf(first, later)
+}
+
+/**
+ * Plays on from [position], the computer to move just after a pebble, to the end: a computer that
+ * doesn't hold out at k = 100%, so every one of its moves is a search, against the careful
+ * beginner. It gets a new memory, as [playOnAfterPebble]'s boss does.
+ */
+fun playOnWinOrLossOnly(position: GameState, seed: Long): WinOrLossGame {
+    val (times, _) = playOn(position, Computer(ComputerSettings(1.0), seed, ComputerMemory()), seed)
+    return WinOrLossGame(times.first(), times.drop(1).maxOrNull() ?: 0.0)
+}
+
+// Plays on from [position] to the end, [computer] against the careful beginner: how long each of
+// the computer's moves took, in seconds, and the last position.
+private fun playOn(position: GameState, computer: Computer, seed: Long): Pair<List<Double>, GameState> {
     val random = Random(Computer.mix(seed, 7))
     val times = ArrayList<Double>()
     var state = position
@@ -84,25 +117,30 @@ fun playOnAfterPebble(position: GameState, k: Double, seed: Long, limit: Duratio
             state.apply(beginnerMove(state, random)).state
         } else {
             var action: Action? = null
-            times.add(timed { action = boss.move(state) })
+            times.add(timed { action = computer.move(state) })
             state.apply(action!!).state
         }
     }
-    return PebbleGame(times.first(), times.drop(1).maxOrNull() ?: 0.0, boss.winOrLossOnlyMoves, state.winner == BEGINNER)
+    return times to state
 }
 
-/** One position from [pebblePosition], and a game played on from it at each k. */
-data class PebbleSample(val linesDrawn: Int, val games: Map<Double, PebbleGame>)
+/**
+ * One position from [pebblePosition], a game played on from it by the boss at each k, and one by
+ * a computer that doesn't hold out ([winOrLoss]).
+ */
+data class PebbleSample(val linesDrawn: Int, val games: Map<Double, PebbleGame>, val winOrLoss: WinOrLossGame)
 
 /**
- * One early position: the boss to move with [boss] and [beginner]'s lines and one [pebble], and a
- * game played on from it at k = 100% ([game]).
+ * One early position: the boss to move with [boss] and [beginner]'s lines and one [pebble], a game
+ * played on from it by the boss at k = 100% ([game]), and one by a computer that doesn't hold out
+ * ([winOrLoss]).
  */
-data class EarlyPebble(val boss: List<Line>, val beginner: List<Line>, val pebble: Line, val game: PebbleGame)
+data class EarlyPebble(val boss: List<Line>, val beginner: List<Line>, val pebble: Line, val game: PebbleGame, val winOrLoss: WinOrLossGame)
 
 /**
  * Every position a Pebble can make with at most [maxLines] lines drawn (2 by default), once per
- * renumbering of the points, each played on at k = 100% as [playOnAfterPebble]. These are the
+ * renumbering of the points, each played on at k = 100% as [playOnAfterPebble] and as
+ * [playOnWinOrLossOnly]. These are the
  * slowest: the fewer lines drawn, the more the search has left to value. The lines alternate from
  * whoever started, and the beginner pebbles on its turn, so the boss draws first when [maxLines]
  * is odd.
@@ -152,7 +190,10 @@ fun earlyPebbles(maxLines: Int = 2, seed: Long = 1, limit: Duration = PEBBLE_TIM
             lines = mapOf(BEGINNER.opponent to board.linesIn(boss), BEGINNER to board.linesIn(beginner)),
             pebbles = board.linesIn(pebble),
         ).newGame()
-        EarlyPebble(board.linesIn(boss), board.linesIn(beginner), board.linesIn(pebble).single(), playOnAfterPebble(state, 1.0, seed, limit))
+        EarlyPebble(
+            board.linesIn(boss), board.linesIn(beginner), board.linesIn(pebble).single(),
+            playOnAfterPebble(state, 1.0, seed, limit), playOnWinOrLossOnly(state, seed),
+        )
     }
 }
 
@@ -163,10 +204,12 @@ private fun permutations(k: Int): List<IntArray> {
 }
 
 /**
- * `cli bench pebble`: G-21. A check of the built computer after a Pebble charm on 7 points
- * (decision 0011): World 6's boss, holding out within [limit], after the beginner pebbles a random
- * free path mid-game. For each of [samples] positions, one game played on at each k in [ks]: how
- * long the boss's moves take, and how many it plays win or loss only.
+ * `cli bench pebble`: G-21 and G-22. A check of the built computer after a Pebble charm on 7
+ * points (decision 0011): World 6's boss, holding out within [limit], after the beginner pebbles a
+ * random free path mid-game. For each of [samples] positions, one game played on at each k in
+ * [ks]: how long the boss's moves take, and how many it plays win or loss only. Then one game from
+ * each position by a computer that doesn't hold out: how long its moves take, every one a win or
+ * loss only search.
  */
 fun benchPebble(
     samples: Int = 500,
@@ -177,12 +220,20 @@ fun benchPebble(
 ): String {
     val memory = ComputerMemory()
     // Warm up the JIT, so the first samples' times are not mostly warm-up.
-    repeat(3) { playOnAfterPebble(pebblePosition(Computer.mix(seed, -100L - it), memory), 1.0, seed, limit) }
+    repeat(3) {
+        val position = pebblePosition(Computer.mix(seed, -100L - it), memory)
+        playOnAfterPebble(position, 1.0, seed, limit)
+        playOnWinOrLossOnly(position, seed)
+    }
     val start = System.nanoTime()
     val all = (0 until samples).map { i ->
         val sampleSeed = Computer.mix(seed, i.toLong())
         val position = pebblePosition(sampleSeed, memory)
-        PebbleSample(position.history.count { it.action is Action.Draw }, ks.associateWith { playOnAfterPebble(position, it, sampleSeed, limit) })
+        PebbleSample(
+            position.history.count { it.action is Action.Draw },
+            ks.associateWith { playOnAfterPebble(position, it, sampleSeed, limit) },
+            playOnWinOrLossOnly(position, sampleSeed),
+        )
     }
     val early = earlyPebbles(earlyLines, seed, limit)
     val seconds = (System.nanoTime() - start) / 1e9
@@ -205,6 +256,16 @@ fun benchPebble(
     val inTime = games.count { maxOf(it.first, it.later) < target }.toDouble() / games.size
     val mostFallBacks = games.maxOf { it.winOrLossOnly }
     val atMostOne = games.count { it.winOrLossOnly <= 1 }.toDouble() / games.size
+    val winOrLossGames = all.map { it.winOrLoss } + early.map { it.winOrLoss }
+    val longestWinOrLoss = winOrLossGames.maxOf { it.longest }
+    val winOrLossTarget = WIN_OR_LOSS_TARGET.inWholeMilliseconds / 1000.0
+    fun winOrLossRow(label: String, games: List<WinOrLossGame>): String {
+        if (games.isEmpty()) return "| %-12s | %5d |".format(label, 0)
+        val first = games.map { it.first }.sorted()
+        return "| %-12s | %5d | %6s | %6s | %7s | %7s |".format(
+            label, games.size, ms(pct(first, 0.5)), ms(pct(first, 0.9)), ms(first.last()), ms(games.maxOf { it.later }),
+        )
+    }
     return buildString {
         appendLine("7 points: a Pebble charm mid-game against World 6's boss as built: holding out, searching at most")
         appendLine("${limit.inWholeMilliseconds} ms a move, win or loss only for a move when time runs out.")
@@ -235,6 +296,15 @@ fun benchPebble(
             )
         }
         appendLine()
+        appendLine("A computer that doesn't hold out, at k = 100%, so every move is a win-or-loss-only search:")
+        appendLine("one game from each position above, with a new memory.")
+        appendLine()
+        appendLine("| Lines drawn  | Games | First: median | 90% | longest | Later: longest |")
+        appendLine("| ------------ | ----- | ------ | ------ | ------- | ------- |")
+        for (stage in stages) appendLine(winOrLossRow("${stage.first}-${stage.last}", all.filter { it.linesDrawn in stage }.map { it.winOrLoss }))
+        appendLine(winOrLossRow("All", all.map { it.winOrLoss }))
+        appendLine(winOrLossRow("0-$earlyLines, every", early.map { it.winOrLoss }))
+        appendLine()
         appendLine(
             "Games with every boss move under %,d ms: %.1f%% of %d (target: at least %.0f%%). The longest move: %s ms.".format(
                 PEBBLE_MOVE_TARGET.inWholeMilliseconds, 100 * inTime, games.size, 100 * PEBBLE_TARGET_SHARE, ms(longest),
@@ -246,7 +316,13 @@ fun benchPebble(
             ),
         )
         appendLine("The most moves played win or loss only in one game: $mostFallBacks (target: at most $PEBBLE_MOST_WIN_OR_LOSS).")
-        val met = inTime >= PEBBLE_TARGET_SHARE && atMostOne >= PEBBLE_TARGET_SHARE && mostFallBacks <= PEBBLE_MOST_WIN_OR_LOSS
+        appendLine(
+            "The longest move of the computer that doesn't hold out: %s ms (target: under %,d ms).".format(
+                ms(longestWinOrLoss), WIN_OR_LOSS_TARGET.inWholeMilliseconds,
+            ),
+        )
+        val met = inTime >= PEBBLE_TARGET_SHARE && atMostOne >= PEBBLE_TARGET_SHARE && mostFallBacks <= PEBBLE_MOST_WIN_OR_LOSS &&
+            longestWinOrLoss < winOrLossTarget
         appendLine(if (met) "Every target met." else "A target was missed.")
         append("Time: %.0f s".format(seconds))
     }

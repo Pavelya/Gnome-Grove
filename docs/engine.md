@@ -43,8 +43,8 @@ start lines that no game would reach by turns (for example three lines for one s
 the other).
 
 `OutcomeSearch(board)` is the reference solver from start-here, as written: it knows only win, loss
-or draw, and stops at the first line that wins. It searches far fewer positions. Its counts are the
-ones start-here quotes as "positions searched".
+or draw, tries lines in index order, and stops at the first line that wins. It searches far fewer
+positions. Its counts are the ones start-here quotes as "positions searched".
 
 ### Folding the renumberings
 
@@ -68,16 +68,32 @@ layouts below that have 48 or fewer, it is two to four times faster. It joins ex
 stays the same. With more than 48, the pebbles leave many symmetries, which the fingerprints find
 faster. Tests check that both ways join the same positions.
 
+**Line order.** The folded solver's win-or-loss-only search (`outcome`, `lineOutcomes`) stops at
+the first line that wins, so the sooner it tries a winning line, the less it searches. It tries the
+side to move's safe lines in this order, not in index order:
+
+1. Lines the other side could draw too come first. A line that would close the other side's
+   triangle is one only the side to move can draw, so it keeps for later.
+2. Within each group, the fewer of the mover's own free lines a line makes unsafe, the sooner it
+   is tried. Sim is lost by running out of safe lines.
+3. Equal lines go in index order.
+
+The answers are the same as in index order; only the positions searched change. In index order,
+the same position with its points renumbered could take four times as long. On the slowest
+positions the computer meets with pebbles on 7 points, ordering searches well under half as many
+positions (G-22). A test checks both on three of them. The full search values every line, so its
+order changes nothing.
+
 ### Measured
 
 From `cli solve 4` to `cli solve 7` on an Apple M1 with JDK 21. Tests pin every count.
 
-| Board | Result | Reference search | Full search, with lines to the end | Both, folded |
+| Board | Result | Reference search | Full search, with lines to the end | Both, folded (win or loss only in the line order above) |
 | --- | --- | --- | --- | --- |
 | 4 points | Draw (in 6 lines) | 247 positions, under 0.01 s | 247 positions, under 0.01 s | 18 and 18 positions |
-| 5 points | Draw (in 10 lines) | 10,758 positions, 0.01 s | 11,793 positions, 0.01 s | 114 and 136 positions |
-| 6 points | Second player wins (loss in 15 for the first) | 112,096 positions, 0.04 s | 1,350,022 positions, 1.1 s | 988 and 2,250 positions, 0.02 s |
-| 7 points | Second player wins (loss in 19 for the first) | 10,355,867 positions, 2.5 s | Runs out of memory: 359,421,531 positions | 24,242 positions, 0.04 s; 77,608 positions, 0.24 to 0.37 s |
+| 5 points | Draw (in 10 lines) | 10,758 positions, 0.01 s | 11,793 positions, 0.01 s | 113 and 136 positions |
+| 6 points | Second player wins (loss in 15 for the first) | 112,096 positions, 0.04 s | 1,350,022 positions, 1.1 s | 418 and 2,250 positions, 0.02 s |
+| 7 points | Second player wins (loss in 19 for the first) | 10,355,867 positions, 2.5 s | Runs out of memory: 359,421,531 positions | 9,664 positions, 0.01 s; 77,608 positions, 0.24 to 0.37 s |
 
 The full 6-point search meets exactly the 1,350,022 positions both sides can reach without closing
 their own triangle. On 7 points that number is 359,421,531, found by unfolding the folded search.
@@ -89,14 +105,18 @@ Every one is a second-player win. Times are for the first search in a new proces
 
 | Pebbles | Win or loss only, folded | Full, folded |
 | --- | --- | --- |
-| 0-1 | 36,768 positions, 0.04 s | 688,562 positions, 2.0 s |
-| 0-1 0-2 | 30,291 positions, 0.02 s | 1,434,215 positions, 3.5 s |
-| 0-1 2-3 | 80,638 positions, 0.06 s | 1,499,339 positions, 3.7 s |
-| 0-1 0-2 0-3 | 25,103 positions, 0.01 s | 774,634 positions, 1.4 s |
-| 0-1 1-2 2-3 | 152,701 positions, 0.05 s | 2,381,059 positions, 2.3 s |
-| 0-1 1-2 0-2 | 5,895 positions, 0.01 s | 210,029 positions, 0.7 s |
-| 0-1 2-3 4-5 | 203,802 positions, 0.21 s | 665,341 positions, 1.6 s |
-| 0-1 0-2 0-3 0-4 | 19,278 positions, 0.01 s | 227,930 positions, 0.5 s |
+| 0-1 | 47,467 positions, 0.06 s | 688,562 positions, 2.0 s |
+| 0-1 0-2 | 73,894 positions, 0.06 s | 1,434,215 positions, 3.5 s |
+| 0-1 2-3 | 23,845 positions, 0.02 s | 1,499,339 positions, 3.7 s |
+| 0-1 0-2 0-3 | 40,196 positions, 0.04 s | 774,634 positions, 1.4 s |
+| 0-1 1-2 2-3 | 84,329 positions, 0.04 s | 2,381,059 positions, 2.3 s |
+| 0-1 1-2 0-2 | 10,520 positions, 0.02 s | 210,029 positions, 0.7 s |
+| 0-1 2-3 4-5 | 91,521 positions, 0.09 s | 665,341 positions, 1.6 s |
+| 0-1 0-2 0-3 0-4 | 10,103 positions, 0.01 s | 227,930 positions, 0.5 s |
+
+From the empty board the line order doesn't always help: it searches more on three of these
+layouts and less on the other five, and the slowest, 0-1 2-3 4-5, takes half as long. During play
+it helps far more (below).
 
 ### 6 points: search, not a table
 
@@ -549,16 +569,16 @@ Later: every later move in 20 games against the beginner, with one computer. Eve
 
 | Pebbles | First move | First reply | Later | Every best line |
 | --- | --- | --- | --- | --- |
-| 0-1 | 34 | 58 | 145 | 221 |
-| 0-1 0-2 | 40 | 20 | 66 | 132 |
-| 0-1 2-3 | 50 | 184 | 133 | 328 |
-| 0-1 0-2 0-3 | 17 | 16 | 18 | 74 |
-| 0-1 1-2 2-3 | 42 | 122 | 37 | 186 |
-| 0-1 1-2 0-2 | 10 | 10 | 17 | 47 |
-| 0-1 2-3 4-5 | 184 | 283 | 170 | 473 |
-| 0-1 0-2 0-3 0-4 | 16 | 22 | 19 | 39 |
+| 0-1 | 55 | 51 | 48 | 112 |
+| 0-1 0-2 | 60 | 50 | 48 | 159 |
+| 0-1 2-3 | 14 | 103 | 82 | 178 |
+| 0-1 0-2 0-3 | 25 | 21 | 15 | 64 |
+| 0-1 1-2 2-3 | 30 | 77 | 24 | 172 |
+| 0-1 1-2 0-2 | 17 | 23 | 16 | 39 |
+| 0-1 2-3 4-5 | 78 | 124 | 148 | 283 |
+| 0-1 0-2 0-3 0-4 | 8 | 13 | 9 | 20 |
 
-Every move takes under 0.3 s, and even listing every best line under 0.5 s. The slowest moves come
+Every move takes under 0.15 s, and even listing every best line under 0.3 s. The slowest moves come
 when the computer is winning: to prove a line wins, it must search every reply to it.
 
 ### Measured, a Pebble charm on 7 points
@@ -572,14 +592,14 @@ first pebble. Times in ms, at k = 100%:
 
 | Lines drawn | Games | First move: median | 90% | Longest | Later moves: longest | Win or loss only: 0 moves | 1 | 2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 to 3 | 124 | 1,200 | 1,201 | 1,201 | 1,201 | 17 | 106 | 1 |
-| 4 to 7 | 102 | 148 | 782 | 1,201 | 11 | 101 | 1 | 0 |
-| 8 to 11 | 115 | 4 | 12 | 20 | 0 | 115 | 0 | 0 |
-| 12 to 21 | 159 | 2 | 2 | 13 | 0 | 159 | 0 | 0 |
-| All | 500 | 9 | 1,201 | 1,201 | 1,201 | 392 | 107 | 1 |
+| 0 to 3 | 124 | 1,200 | 1,201 | 1,202 | 1,200 | 17 | 106 | 1 |
+| 4 to 7 | 102 | 160 | 754 | 1,200 | 0 | 102 | 0 | 0 |
+| 8 to 11 | 115 | 4 | 13 | 21 | 0 | 115 | 0 | 0 |
+| 12 to 21 | 159 | 2 | 2 | 4 | 0 | 159 | 0 | 0 |
+| All | 500 | 7 | 1,200 | 1,202 | 1,200 | 393 | 106 | 1 |
 
-- At k = 70% the boss plays win or loss only for no move in 410 games and one in 90. The longest
-  move takes 1,202 ms.
+- At k = 70% the boss plays win or loss only for no move in 414 games and one in 86. The longest
+  move takes 1,201 ms.
 - From 8 lines drawn on, the search always finishes within the first move.
 - A pebble in the first 3 lines almost always costs one move win or loss only: the search there
   takes about 1.9 s, more than one move's limit. Now and then it costs two, when the boss's two
@@ -590,7 +610,27 @@ first pebble. Times in ms, at k = 100%:
 - The times depend on the machine being free. On a busy machine some moves run past 1.3 s (up to
   3.5 s in one run), and a slower search finishes in time less often: one game had 3 moves win
   or loss only.
-- The beginner wins 46.0% of the games at k = 70%, 33.4% at k = 100%.
+- The beginner wins 45.8% of the games at k = 70%, 33.0% at k = 100%.
+
+The same bench times a computer that doesn't hold out, as on World 6's other levels, where every
+move is a win-or-loss-only search. One game from each of the 500 positions and the 12 earliest, at
+k = 100%, so it searches on every move, with a new memory. Times in ms:
+
+| Lines drawn | Games | First move: median | 90% | Longest | Later moves: longest |
+| --- | --- | --- | --- | --- | --- |
+| 0 to 3 | 124 | 37 | 92 | 192 | 59 |
+| 4 to 7 | 102 | 6 | 19 | 178 | 6 |
+| 8 to 11 | 115 | 2 | 3 | 3 | 0 |
+| 12 to 21 | 159 | 2 | 2 | 5 | 0 |
+| All | 500 | 2 | 49 | 192 | 59 |
+| 0 to 2, every position | 12 | 55 | 66 | 73 | 26 |
+
+- Every move takes under 0.2 s, against a target of 0.5 s (G-12's target for pebbles on 7 points),
+  which the bench checks with its others.
+- Trying lines in index order instead, the same computer takes up to 0.7 s for a first move and
+  0.55 s for a later one: the line order above is what keeps it under the target. Those slow
+  positions are slow every time, from the search itself; garbage collection pauses for under 1 ms.
+- The boss's win-or-loss-only fallback runs the same search, so it is at least as fast.
 
 The whole bench takes about 7 minutes.
 

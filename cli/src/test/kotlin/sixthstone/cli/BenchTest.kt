@@ -115,5 +115,16 @@ class BenchTest {
         assertContains(text, "Games with every boss move under 1,300 ms:")
         assertContains(text, "Games with at most one move played win or loss only:")
         assertContains(text, "The most moves played win or loss only in one game:")
+        assertContains(text, "A computer that doesn't hold out, at k = 100%")
+        assertContains(text, "| 0-0, every   |     1 |")
+        assertContains(text, "The longest move of the computer that doesn't hold out:")
+    }
+
+    /** A computer that doesn't hold out times every one of its moves after the pebble. */
+    @Test
+    fun aWinOrLossOnlyGameTimesEveryMove() {
+        val game = playOnWinOrLossOnly(pebblePosition(3, sixthstone.engine.ComputerMemory()), 3)
+        assertTrue(game.first > 0.0)
+        assertEquals(maxOf(game.first, game.later), game.longest)
     }
 }
