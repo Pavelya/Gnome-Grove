@@ -238,7 +238,7 @@ class FoldedSolverTest {
         // A new solver: the outcome search takes what the value search has valued, so after it, it searches nothing.
         val outcomes = FoldedSolver(Board.of(7))
         assertEquals(Outcome.LOSS, outcomes.outcome(0, 0))
-        assertEquals(24_242, outcomes.outcomePositions)
+        assertEquals(9_664, outcomes.outcomePositions)
         assertEquals(Outcome.LOSS, folded.outcome(0, 0))
         assertEquals(0, folded.outcomePositions)
         assertEquals(243_895, folded.everyPositionCount())
@@ -292,6 +292,39 @@ class FoldedSolverTest {
             }
         }
         return Triple(mine, theirs, pebbles)
+    }
+
+    /**
+     * The folded solver's outcome search tries the most promising lines first. On early 7-point
+     * positions with a pebble, the slowest it meets during play (G-22), that answers what index
+     * order answers and searches under half as many positions. A pebble on 5-6 of the empty
+     * board, the slowest in index order, is among them.
+     */
+    @Test
+    fun theOrderedOutcomeSearchAgreesWithIndexOrderAndSearchesLess() {
+        val board = Board.of(7)
+        val positions = listOf(
+            GameSettings(points = 7, pebbles = lines("5-6")).newGame(),
+            GameSettings(points = 7, pebbles = lines("3-4")).newGame().play("0-6 1-5"),
+            GameSettings(points = 7, pebbles = lines("0-1 2-3 4-5")).newGame(),
+        )
+        var ordered = 0
+        var indexOrder = 0
+        for (state in positions) {
+            val folded = FoldedSolver(board)
+            val plain = OutcomeSearch(board, folded.foldedKey)
+            val mine = state.mask(state.toMove)
+            val theirs = state.mask(state.toMove.opponent)
+            val outcomes = folded.lineOutcomes(state)
+            for ((line, outcome) in outcomes) {
+                val i = board.index(line)
+                val expected = if (board.closes(i, mine)) Outcome.LOSS else plain.outcome(theirs, mine or (1 shl i), state.pebbles).flipped
+                assertEquals(expected, outcome, "$line in $state")
+            }
+            ordered += folded.outcomePositions
+            indexOrder += plain.positionsSearched
+        }
+        assertTrue(2 * ordered < indexOrder, "Ordered $ordered positions, index order $indexOrder")
     }
 
     private fun renumber(board: Board, permutation: IntArray, mask: Int): Int =

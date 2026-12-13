@@ -18,7 +18,8 @@ val SOLVABLE_POINTS: IntRange = 4..7
  * `cli solve <points> [--pebbles 0-1,0-2]`: who wins with perfect play, and what it took to find
  * out. Every search that fits in memory runs: the reference search and the full search on 4 to 6
  * points, and on every board the same two searches with the relabellings of the points folded
- * into one. On 7 points the full search fits only folded (decision 0006).
+ * into one, the folded win-or-loss-only search trying the most promising lines first. On 7 points
+ * the full search fits only folded (decision 0006).
  */
 fun solve(points: Int, pebbles: List<Line> = emptyList()): String {
     require(points in SOLVABLE_POINTS) { "solve takes 4 to 7 points, not $points" }
@@ -43,7 +44,7 @@ fun solve(points: Int, pebbles: List<Line> = emptyList()): String {
         val (_, seconds) = timed { solver.value(0, 0, pebbleMask) }
         lines += "Full search, every value with lines to the end:    ${count(solver.positionsSearched)} positions, ${seconds(seconds)}"
     }
-    lines += "Reference search, relabellings folded:             ${count(foldedOutcomes.outcomePositions)} positions, ${seconds(foldedOutcomeSeconds)}"
+    lines += "Win or loss only, relabellings folded, best first: ${count(foldedOutcomes.outcomePositions)} positions, ${seconds(foldedOutcomeSeconds)}"
     val unfolded = if (pebbles.isEmpty()) " (${count(folded.unfoldedValuePositions())} before folding)" else ""
     lines += "Full search, relabellings folded:                  ${count(folded.valuePositions)} positions$unfolded, ${seconds(foldedSeconds)}"
     return lines.joinToString("\n")

@@ -147,7 +147,7 @@ class Computer(
 
     /**
      * A best line with pebbles on 7 points, found without listing them all. Listing every winning
-     * line proves each one, which can take most of a second there. Trying the safe lines in a
+     * line proves each one, which can take a few tenths of a second there. Trying the safe lines in a
      * random order and stopping at the first that wins picks each winning line as often as
      * `bestLines(state).random()` would, and proves only one. With no winning line, it is the
      * first that draws, else the first safe line.

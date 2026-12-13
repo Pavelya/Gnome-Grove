@@ -22,8 +22,10 @@ class FoldedSolver(val board: Board) {
     internal val values = Search(board, foldedKey)
 
     // Both searches use one key, so the outcome search takes the result of any position the
-    // value search has valued, instead of searching it again.
-    private val outcomes = OutcomeSearch(board, foldedKey, values::known)
+    // value search has valued, instead of searching it again. It tries the most promising lines
+    // first, which on the slowest 7-point positions with a pebble searches well under half as many
+    // positions as index order (docs/engine.md, "Line order").
+    private val outcomes = OutcomeSearch(board, foldedKey, values::known, ordered = true)
 
     /**
      * How many folded positions [outcome] has searched so far. Positions [value] had already

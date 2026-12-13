@@ -68,7 +68,7 @@ class Board private constructor(val points: Int) {
      * For line i, one entry per third point c (in increasing order): the mask of the two lines
      * (a,c) and (b,c) that close a triangle with it. The same table as the reference solver's `tri`.
      */
-    private val closers: Array<IntArray> = Array(lineCount) { i ->
+    internal val closers: Array<IntArray> = Array(lineCount) { i ->
         val (a, b) = lines[i]
         (0 until points).filter { it != a && it != b }
             .map { c -> (1 shl index(Line.between(a, c))) or (1 shl index(Line.between(b, c))) }

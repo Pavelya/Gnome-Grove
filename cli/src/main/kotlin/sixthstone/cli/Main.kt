@@ -46,7 +46,8 @@ private const val USAGE = """Sixth Stone - terminal tools
   bench pebble [--samples N]
                   a Pebble charm mid-game against World 6's boss on 7 points, as built: how long
                   its moves take, holding out within 1.2 s, and how many it plays win or loss
-                  only (500 positions by default, about 7 minutes)
+                  only; and how long a computer that doesn't hold out takes, every move win or
+                  loss only (500 positions by default, about 7 minutes)
   charms          every charm but Firefly used in lost 6-point positions, beside the table in
                   docs/start-here.md, and as a free extra action in won ones
   tricks          each boss's announced trick against every hand the player can bring, in won
