@@ -59,6 +59,23 @@ class TricksTest {
     }
 
     /**
+     * G-18: on 7 points, where Worlds 6 and 7 are played, a Snooze or a Twin Spin without an
+     * answer is rarer than on 6 points, and two Snips answer almost every Twin Spin.
+     */
+    @Test
+    fun sleepyOwlAndTwinSquirrelsOnSevenPoints() {
+        val plain = FoldedSolver(Board.of(7))
+        val solver = CharmSolver(plain.board, plain)
+        val owl = measureTrick(Trick.SLEEPY_OWL, emptyList(), plain, solver)
+        assertEquals(215_419_767, owl.won)
+        assertEquals(65_846_739, owl.noAnswer.getValue(BrokenMark.FIZZLES))
+        assertEquals(65_846_739, owl.noAnswer.getValue(BrokenMark.RETARGETS))
+        val twins = measureTrick(Trick.TWIN_SQUIRRELS, listOf(Charm.SNIP, Charm.SNIP), plain, solver)
+        assertEquals(359_417_099, twins.won)
+        assertEquals(179_910, twins.noAnswer.getValue(BrokenMark.FIZZLES))
+    }
+
+    /**
      * G-05: the bound on a whole round. Without a charm the player loses every round; with one
      * charm against one use, they win moving second; against one use more, the boss wins either way.
      */

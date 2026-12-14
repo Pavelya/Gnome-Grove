@@ -141,6 +141,9 @@ class OutcomeSearch internal constructor(
         return Outcome.entries[search(mine, theirs, pebbles)]
     }
 
+    // [outcome] without checking the position.
+    internal fun outcomeOf(mine: Int, theirs: Int, pebbles: Int): Outcome = Outcome.entries[search(mine, theirs, pebbles)]
+
     private fun search(mine: Int, theirs: Int, pebbles: Int): Int {
         val key = key(mine, theirs, pebbles)
         val remembered = memo[key]

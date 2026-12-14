@@ -39,6 +39,9 @@ class FoldedSolver(val board: Board) {
     /** Win, loss or draw for the side to move, stopping at the first winning line, as [OutcomeSearch]. */
     fun outcome(mine: Int, theirs: Int, pebbles: Int = 0): Outcome = outcomes.outcome(mine, theirs, pebbles)
 
+    // [outcome] without checking the position, for searches that only make legal ones.
+    internal fun outcomeOf(mine: Int, theirs: Int, pebbles: Int): Outcome = outcomes.outcomeOf(mine, theirs, pebbles)
+
     /** The value for the side to move, with lines to the end, as [Solver.value]. */
     fun value(mine: Int, theirs: Int, pebbles: Int = 0): Value {
         checkPosition(board, mine, theirs, pebbles)

@@ -24,8 +24,14 @@ class CharmSolver(val board: Board, private val plain: FoldedSolver = FoldedSolv
     // One memory per hand: the charm counts of both sides and the Twin Spin lines, as [hands] packs them.
     private val memos = HashMap<Long, LongByteMap>()
 
+    // The same for [outcome]: win, loss or draw only, as Outcome ordinals.
+    private val outcomeMemos = HashMap<Long, LongByteMap>()
+
     /** How many positions with charms in hand the solver has valued so far, folded. */
     val charmPositions: Int get() = memos.values.sumOf { it.size }
+
+    /** How many positions with charms in hand [outcome] has searched so far, folded. */
+    val outcomePositions: Int get() = outcomeMemos.values.sumOf { it.size }
 
     /** The value of [state] for the side to move, charms included. The game must not be over. */
     fun value(state: GameState): Value {
@@ -52,6 +58,29 @@ class CharmSolver(val board: Board, private val plain: FoldedSolver = FoldedSolv
                 val outcome = if (after.toMove == state.toMove) next.outcome else next.outcome.flipped
                 Value(outcome, next.linesToEnd + drawn)
             }
+        }
+    }
+
+    /**
+     * Win, loss or draw for the side to move in [state], charms included: [value]'s outcome,
+     * without lines to the end. It stops at the first action that wins, and positions with no
+     * charm left come from [FoldedSolver.outcome], so it searches far fewer positions. On 7 points
+     * it is the one fast enough to measure charms with.
+     */
+    fun outcome(state: GameState): Outcome {
+        requireBoard(state)
+        return Outcome.entries[searchOutcome(state.mask(state.toMove), state.mask(state.toMove.opponent), state.pebbles, hands(state))]
+    }
+
+    /** [actionValue]'s outcome: win, loss or draw for the side to move after the legal [action], as [outcome] finds it. */
+    fun actionOutcome(state: GameState, action: Action): Outcome {
+        requireBoard(state)
+        require(action != Action.Firefly) { "A Firefly changes nothing on the board, so it has no value of its own" }
+        val after = state.apply(action).state
+        return when (val ending = after.ending) {
+            is Ending.TriangleClosed -> if (ending.loser == state.toMove) Outcome.LOSS else Outcome.WIN
+            Ending.Draw -> Outcome.DRAW
+            null -> outcome(after).let { if (after.toMove == state.toMove) it else it.flipped }
         }
     }
 
@@ -149,6 +178,91 @@ class CharmSolver(val board: Board, private val plain: FoldedSolver = FoldedSolv
         return best
     }
 
+    // The outcome's ordinal for the side to move, with [hands] packed as [hands] does. As [search],
+    // but it returns at the first action that wins.
+    private fun searchOutcome(mine: Int, theirs: Int, pebbles: Int, hands: Long): Int {
+        if (hands == 0L) return plain.outcomeOf(mine, theirs, pebbles).ordinal
+        val free = board.allLines and (mine or theirs or pebbles).inv()
+        if (free == 0) return DRAW
+        val key = plain.foldedKey(mine, theirs, pebbles)
+        val valued = memos[hands]?.get(key) ?: -1
+        if (valued >= 0) return valued shr 5
+        val memo = outcomeMemos.getOrPut(hands) { LongByteMap() }
+        val known = memo[key]
+        if (known >= 0) return known
+        return outcomeTurn(mine, theirs, pebbles, hands, free).also { memo[key] = it }
+    }
+
+    // Every action of the side to move: [WIN] at the first that wins, else [DRAW] if one draws, else [LOSS].
+    private fun outcomeTurn(mine: Int, theirs: Int, pebbles: Int, hands: Long, free: Int): Int {
+        var draw = false
+        val twin = twin(hands)
+        val passed = swap(hands)
+        forEachBit(free) { bit ->
+            if (!board.closes(bit.countTrailingZeroBits(), mine)) {
+                // The first line of a doubled turn: the same side draws again.
+                val code = if (twin == 2) {
+                    searchOutcome(mine or bit, theirs, pebbles, withTwin(hands, 1))
+                } else {
+                    flipOutcome(searchOutcome(theirs, mine or bit, pebbles, passed))
+                }
+                if (code == WIN) return WIN
+                if (code == DRAW) draw = true
+            }
+        }
+        if (twin != 0) return if (draw) DRAW else LOSS
+        for (slot in 0 until SLOTS) {
+            if (count(hands, slot) == 0) continue
+            val next = swap(spend(hands, slot))
+            // The other side's outcome after the mover's charm use, seen by the mover.
+            fun after(m: Int, t: Int, p: Int, h: Long): Int = flipOutcome(searchOutcome(t, m, p, h))
+            when (slot) {
+                SNIP -> forEachBit(mine) {
+                    val code = after(mine xor it, theirs, pebbles, next)
+                    if (code == WIN) return WIN
+                    if (code == DRAW) draw = true
+                }
+                GNOME -> {
+                    forEachBit(mine) { from ->
+                        forEachBit(CharmRules.gnomeTargets(board, from.countTrailingZeroBits(), mine, free)) { to ->
+                            val code = after(mine xor from or to, theirs, pebbles, next)
+                            if (code == WIN) return WIN
+                            if (code == DRAW) draw = true
+                        }
+                    }
+                    forEachBit(theirs) { from ->
+                        forEachBit(CharmRules.gnomeTargets(board, from.countTrailingZeroBits(), theirs, free)) { to ->
+                            val code = after(mine, theirs xor from or to, pebbles, next)
+                            if (code == WIN) return WIN
+                            if (code == DRAW) draw = true
+                        }
+                    }
+                }
+                MAGPIE -> forEachBit(CharmRules.magpieTargets(board, mine, theirs)) {
+                    val code = after(mine xor it, theirs or it, pebbles, next)
+                    if (code == WIN) return WIN
+                    if (code == DRAW) draw = true
+                }
+                PEBBLE -> forEachBit(free) {
+                    val code = after(mine, theirs, pebbles or it, next)
+                    if (code == WIN) return WIN
+                    if (code == DRAW) draw = true
+                }
+                SNOOZE -> {
+                    val code = after(mine, theirs, pebbles, next)
+                    if (code == WIN) return WIN
+                    if (code == DRAW) draw = true
+                }
+                TWIN_SPIN -> if (free.countOneBits() >= CharmRules.TWIN_SPIN_FREE_LINES) {
+                    val code = after(mine, theirs, pebbles, withTwin(next, 2))
+                    if (code == WIN) return WIN
+                    if (code == DRAW) draw = true
+                }
+            }
+        }
+        return if (draw) DRAW else LOSS
+    }
+
     private fun requireBoard(state: GameState) {
         require(state.board == board) { "This solver is for $board, not ${state.board}" }
         require(!state.isOver) { "The game is over: $state" }
@@ -168,6 +282,13 @@ class CharmSolver(val board: Board, private val plain: FoldedSolver = FoldedSolv
         const val SIDE_BITS = SLOTS * COUNT_BITS
         const val SIDE_MASK = (1L shl SIDE_BITS) - 1
         const val TWIN_SHIFT = 2 * SIDE_BITS
+
+        // Outcome ordinals, for [outcome].
+        val WIN = Outcome.WIN.ordinal
+        val LOSS = Outcome.LOSS.ordinal
+        val DRAW = Outcome.DRAW.ordinal
+
+        fun flipOutcome(code: Int): Int = if (code == DRAW) DRAW else WIN + LOSS - code
 
         val DRAW_IN_0 = Value(Outcome.DRAW, 0).encode()
         val LOSS_IN_1 = Value(Outcome.LOSS, 1).encode()
