@@ -56,7 +56,8 @@ One session works on one issue. Given "Work on G-01" (a task ID):
 6. **Open a PR** with `gh pr create`, following `.github/pull_request_template.md`: `Closes #<number>`,
    what changed, and the issue's "Done when" checklist copied with each item ticked or explained.
    Items that only a person can check stay unticked, with a note on what they should do.
-7. **Update the tracker, last,** once the PR is open (see "The line" below).
+7. **Update the tracker, last,** once the PR is open: build and publish the page, and write this
+   task's row note (see "The line" below).
 8. **The owner merges.** Never run `gh pr merge`, never push to `main`, never force-push.
    After review comments, add commits to the same branch.
 
@@ -73,17 +74,35 @@ repository; below it, the work that happens in Pinfold's repository after the mo
 cards show on the page as rows marked Pinfold, linking to Pinfold's issues; Pinfold's own tracker
 page owns them, and the series plan is in Pinfold's `docs/series/`.
 
+The page builds its rows from GitHub, as Pinfold's `docs/line/README.md` describes. The order is
+Sixth Stone's line file, `docs/line/sixthstone.md` in Pinfold's repository (F-23 moves it to
+`games/sixthstone/docs/line.md`). Each row's title, state, labels, waits and pull request come
+from its card. A card's "Depends on" is the only list of what it waits for, so keep it true.
+
 - **A new card gets its place before it is opened.** From what it waits for and what waits for
   it, choose the section and the task it runs right after. Write it in the card as
-  `**Place in the line:** <section>, after <ID>`, and make "Depends on" agree.
+  `**Place in the line:** <section>, after <ID>`, and make "Depends on" agree. The page shows it
+  there at the next build. Its row in the line file is a small PR in Pinfold's repository that
+  adds the ID after that task.
 - **Work on the core or on the move is carded in Pinfold's repository,** placed in Pinfold's line
   (Pinfold's `CLAUDE.md`, "The line"), never here. A gap in the core that a task here finds is
   noted in the PR; Pinfold's F-19 turns such gaps into core cards.
 - **If its place isn't clear,** put it in "Parked and on demand" and ask the owner in the PR.
-- **Update the page last** (session protocol, step 7). Read it first, then: add each new card's
-  row at its place; remove the rows of cards closed since the last update and add their IDs to
-  `CLOSED`; set this task's row note to what its PR did and what waits for the owner; check that
-  no row waits for a row below it. If the session can't edit the page, say so in the PR.
+- **A change of order** (a card moves, a section or step changes) is an edit of
+  `docs/line/sixthstone.md`, in a small PR in Pinfold's repository. Link it from this task's PR.
+- **Update the page last** (session protocol, step 7), from a checkout of Pinfold's repository
+  on its latest `main`:
+  1. Build it: `python3 docs/line/build.py sixthstone` (`--local` when the line file's change is
+     not merged yet). Fix what it prints under "check" that this task caused: a row that waits
+     for a row below it, a card nothing places.
+  2. Publish `build/line/sixthstone/line.json` to the page with `publish_files`, in patch mode so
+     `notes.html` stays.
+  3. By hand, in the page's `notes.html` (`edit_version` with `path: notes.html`): set this
+     task's row note to what its PR did and what waits for the owner, and remove the notes of
+     closed cards. A row note is `<p data-row="ID">`; a Pinfold card's is `dots-<ID>`.
+
+  Closed rows, new rows, titles and waits need no edit. If the session can't publish, say so in
+  the PR.
 
 ## Task IDs
 
