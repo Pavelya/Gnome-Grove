@@ -458,8 +458,10 @@ python3 docs/design/motion/draw.py line wake    # only the moments named
 python3 docs/design/motion/draw.py --table      # print each moment's length
 ```
 
-It needs Python 3, Google Chrome, ffmpeg and a network connection (the fonts come from Google
-Fonts).
+It needs Python 3, Google Chrome and ffmpeg. The two fonts are in [`fonts/`](fonts/), so the script
+needs no network connection. A redraw writes the same bytes: after one, `git status` shows only
+the GIFs whose moment changed. Google Fonts serves Figtree from more than one file, and each draws
+slightly different letters, so the script never fetches fonts.
 
 **On a phone.** Every GIF frame is 360 dp wide, drawn at 1.5 px per dp. Open a GIF on a phone about
 360 dp wide and fit it to the screen's width: it then shows at the size the game will have.
