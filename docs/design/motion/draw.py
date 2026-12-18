@@ -1,8 +1,8 @@
 """Draw the motion mock-ups for docs/design/motion.md (D-03): one GIF per moment,
 light and dark, and a strip of key frames for each signature moment.
 
-Run from the repository root (needs Python 3, Google Chrome, ffmpeg, and a
-network connection for the two Google Fonts):
+Run from the repository root (needs Python 3, Google Chrome and ffmpeg; the two
+fonts are in ../fonts):
 
     python3 docs/design/motion/draw.py              # every GIF and strip
     python3 docs/design/motion/draw.py line wake    # only the moments named
@@ -14,13 +14,19 @@ every colour and size follows board.md. Chrome renders the frames in tiled
 sheets and ffmpeg cuts them into GIFs. A dark band above each GIF frame names
 the step, the sound or vibration that starts, and the time since the moment
 began. The band and the grey fingertip are part of the mock-up, not the game.
+
+Two runs write the same bytes: the frames use only local files, and ffmpeg
+makes the same GIF from the same frames.
 """
 
+import base64
 import concurrent.futures
+import functools
 import html
 import importlib.util
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -47,6 +53,7 @@ CHROME = os.environ.get("CHROME") or next(
     (p for p in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", shutil.which("google-chrome") or "",
                  shutil.which("chromium") or ""] if p and os.path.exists(p)), "google-chrome")
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
+FONTS_CSS = os.path.join(HERE, "..", "fonts", "fonts.css")
 
 # ---------------------------------------------------------------------------
 # The times on motion.md, in ms from each moment's 0. Change a time here and on
@@ -955,9 +962,23 @@ STRIPS = {
 # Rendering: Chrome draws tiled sheets of frames, ffmpeg cuts them up.
 # ---------------------------------------------------------------------------
 
+@functools.cache
+def fonts_css():
+    """../fonts/fonts.css with each font file written into it, so every sheet draws
+    with the same font files. Google Fonts serves Figtree from more than one file,
+    and each gave slightly different letters (D-08)."""
+    with open(FONTS_CSS) as fh:
+        css = fh.read()
+
+    def inline(m):
+        with open(os.path.join(os.path.dirname(FONTS_CSS), m.group(1)), "rb") as fh:
+            return f"url(data:font/woff2;base64,{base64.b64encode(fh.read()).decode()})"
+    return re.sub(r"url\(([^):]+\.woff2)\)", inline, css)
+
+
 def page(body, title):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
-            f'<link rel="stylesheet" href="{html.escape(bd.FONTS)}"><style>body{{margin:0}}</style></head>'
+            f'<style>{fonts_css()}body{{margin:0}}</style></head>'
             f'<body>{body}</body></html>')
 
 
