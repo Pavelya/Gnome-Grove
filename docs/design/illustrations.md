@@ -33,8 +33,8 @@ Every file has one name, set by its sheet. Never rename a file by hand.
 
 | Stage | Where | Name | Example |
 | --- | --- | --- | --- |
-| 1. The sheet you keep | A folder outside the repository: `~/Sixth Stone art/sheets/` | `<sheet>.png`, the sheet name of its prompt | `boss-world-1.png` |
-| 2. The log | `~/Sixth Stone art/art_log.txt` | One line per kept sheet: date, sheet, ChatGPT plan, which try was kept | `2026-12-03 boss-world-1 ChatGPT Pro try 2, left image` |
+| 1. The sheet you keep | The private sources repository (CLAUDE.md, "Source files"): `~/school25-sources/sixthstone/art/sheets/` | `<sheet>.png`, the sheet name of its prompt | `boss-world-1.png` |
+| 2. The log | `~/school25-sources/sixthstone/art/art_log.txt` | One line per kept sheet: date, sheet, ChatGPT plan, which try was kept | `2026-12-03 boss-world-1 ChatGPT Pro try 2, left image` |
 | 3. Pictures in the app | The core's picture folder (Pinfold's: `app/src/main/res/drawable-nodpi/`) | `<sheet>_<picture>.png`, the sheet name with `_` for `-` | `boss_world_1_smug.png` |
 | 4. Dark versions | Same folder | `<sheet>_<picture>_dark.png` | `boss_world_1_smug_dark.png` |
 | 5. Theme versions (sheets marked **themed**) | Same folder | `<sheet>_<picture>_<theme>.png` and `..._<theme>_dark.png` | `boss_world_1_smug_<theme>.png` |
@@ -57,9 +57,10 @@ Boss pictures use the core's three names: `smug`, `attacking` (the boss doing it
 1. Make the sheets in the order below. **Prompt 1 comes first:** it fixes how the gnome looks.
 2. Start a new ChatGPT chat for each prompt and paste the prompt exactly as written.
 3. Three prompts (2, 3 and 12) start with an **Attach** box. It names one file: the sheet you
-   kept from Prompt 1, `~/Sixth Stone art/sheets/opponent-moods.png`. In the new chat, add that
-   file with the + (or paperclip) button, paste the prompt, and send both in one message. The
-   prompt's words "the attached sheet" mean that file. Every other prompt is sent with no file.
+   kept from Prompt 1, `~/school25-sources/sixthstone/art/sheets/opponent-moods.png`. In the new
+   chat, add that file with the + (or paperclip) button, paste the prompt, and send both in one
+   message. The prompt's words "the attached sheet" mean that file. Every other prompt is sent
+   with no file.
    Never attach anything we didn't make (the core's prompt rules).
 4. Reject any picture with letters, numbers, a logo, a signature, a watermark, a character someone
    would recognise, or colours outside the four inks, and ask again, up to two more tries. If a
@@ -70,8 +71,9 @@ Boss pictures use the core's three names: `smug`, `attacking` (the boss doing it
    the kept sheet, moving pixels and redrawing nothing, and the log line says so.
 6. Check that the faces read at 48 dp: hold the phone at arm's length with the sheet zoomed to
    about a thumbnail. If the eyes and mouth don't read, ask again.
-7. Save the kept sheet as `<sheet>.png` in `~/Sixth Stone art/sheets/` and add its line to
-   `art_log.txt`.
+7. Save the kept sheet as `<sheet>.png` in `~/school25-sources/sixthstone/art/sheets/` and add its
+   line to `art_log.txt`. Commit and push both in the sources repository in the same sitting, so
+   the copy on GitHub is the backup.
 8. Give Claude the folder. Claude cuts the sheets, makes the dark and theme versions, puts them on
    the canvas, fills the register and opens the pull request.
 
@@ -113,7 +115,7 @@ The gnome, the opponent of every ordinary level. Its face changes with the momen
 
 The gnome's look for each computer strength, on the level card and above the board between moods.
 
-**Attach:** `~/Sixth Stone art/sheets/opponent-moods.png`, the sheet you kept from Prompt 1 (the
+**Attach:** `~/school25-sources/sixthstone/art/sheets/opponent-moods.png`, the sheet you kept from Prompt 1 (the
 gnome's six moods). Add it to the same message as the prompt below, so the gnome looks the same.
 Make Prompt 1 first if you don't have it yet.
 
@@ -141,7 +143,7 @@ All seven charms on one sheet, so they match. They show on the level card, on th
 after a boss and on the Charms page. They must read at 48 dp: simple, bold shapes. The player's
 charms are drawn in the player's ember.
 
-**Attach:** `~/Sixth Stone art/sheets/opponent-moods.png`, the sheet you kept from Prompt 1 (the
+**Attach:** `~/school25-sources/sixthstone/art/sheets/opponent-moods.png`, the sheet you kept from Prompt 1 (the
 gnome's six moods). Add it to the same message as the prompt below, so the gnome charm looks
 like the same gnome.
 
@@ -326,7 +328,7 @@ stays in `docs/design/` as a reference, with its register row starting "Referenc
 The ordinary gnome's three big brothers. The three gnomes of each pose touch, so they cut as one
 picture.
 
-**Attach:** `~/Sixth Stone art/sheets/opponent-moods.png`, the sheet you kept from Prompt 1 (the
+**Attach:** `~/school25-sources/sixthstone/art/sheets/opponent-moods.png`, the sheet you kept from Prompt 1 (the
 gnome's six moods). Add it to the same message as the prompt below, so the Gnome Gang look like
 the gnome's bigger brothers.
 

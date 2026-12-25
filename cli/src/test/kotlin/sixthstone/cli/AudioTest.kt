@@ -68,8 +68,13 @@ class AudioTest {
     }
 
     @Test
+    fun theDefaultFolderIsInTheSourcesRepository() {
+        assertEquals(File(System.getProperty("user.home"), "school25-sources/sixthstone/audio"), defaultAudioFolder())
+    }
+
+    @Test
     fun aMissingFolderListsEveryFileAsMissing() {
-        val check = checkAudio(File(Files.createTempDirectory("empty").toFile(), "Sixth Stone audio"))
+        val check = checkAudio(File(Files.createTempDirectory("empty").toFile(), "audio"))
         assertFalse(check.complete)
         assertContains(check.report, "The folder doesn't exist yet")
         assertContains(check.report, "Result: 0 of 10 launch tracks and sounds ready.")

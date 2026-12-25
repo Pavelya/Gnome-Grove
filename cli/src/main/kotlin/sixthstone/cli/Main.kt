@@ -62,9 +62,9 @@ private const val USAGE = """Sixth Stone - terminal tools
                   a charm in hand, and make the daily list from them; --write writes the list to
                   a file (the engine's is engine/src/main/resources/sixthstone/engine/puzzles.txt)
   audio [<folder>]
-                  check the master audio folder (default ~/Sixth Stone audio) against
-                  docs/design/sound.md: every launch track and source sound named, long enough,
-                  not silent and logged, and the Suno terms PDFs; says what is missing"""
+                  check the master audio folder (default ~/school25-sources/sixthstone/audio)
+                  against docs/design/sound.md: every launch track and source sound named, long
+                  enough, not silent and logged, and the Suno terms PDFs; says what is missing"""
 
 /** The version from build.gradle.kts, or "dev" when the generated resource is missing. */
 fun version(): String =
