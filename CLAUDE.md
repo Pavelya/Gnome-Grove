@@ -21,6 +21,12 @@ repository's code moves there (Pinfold's F-23).
 | `docs/decisions/` | One file per settled decision, `NNNN-short-title.md`. |
 | `docs/drafts/` | Text drafted here for another repository, such as the body of Pinfold's G-30 issue. |
 
+**Source files** live outside this repository, in the private repository `Pavelya/school25-sources`,
+cloned at `~/school25-sources`: the owner's picture sheets and sound masters for every game (its
+`README.md` lists the folders; Sixth Stone's are under `sixthstone/`). If it is missing, clone it:
+`gh repo clone Pavelya/school25-sources ~/school25-sources`. Nothing in it ships, and nothing
+secret goes in it.
+
 ## Commands
 
 Needs JDK 21. The Gradle wrapper fetches everything else.

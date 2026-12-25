@@ -309,11 +309,12 @@ fx_pen_line_1.wav
 
 ## Naming and storing
 
-Every file is named in the tables above. Never rename one. The files are made outside the
-repository, in one folder that you back up and keep:
+Every file is named in the tables above. Never rename one. The files are kept outside this
+repository, in the private sources repository (CLAUDE.md, "Source files"), committed and pushed as
+soon as they are kept:
 
 ```
-~/Sixth Stone audio/
+~/school25-sources/sixthstone/audio/
   audio_log.txt
   music/      music_*.wav, full length
   sounds/     fx_*.wav (Suno Sounds)
@@ -331,7 +332,7 @@ The CLI checks the folder against this page and says what is missing or wrong:
 
 ```sh
 ./gradlew :cli:installDist
-cli/build/install/cli/bin/cli audio                     # ~/Sixth Stone audio
+cli/build/install/cli/bin/cli audio                     # ~/school25-sources/sixthstone/audio
 cli/build/install/cli/bin/cli audio "<another folder>"  # a copy elsewhere
 ```
 

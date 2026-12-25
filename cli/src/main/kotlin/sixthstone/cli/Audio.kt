@@ -8,8 +8,8 @@ import javax.sound.sampled.AudioFormat
 import javax.sound.sampled.AudioSystem
 import kotlin.math.abs
 
-/** The owner's master audio folder, as docs/design/sound.md ("Naming and storing") names it. */
-fun defaultAudioFolder(): File = File(System.getProperty("user.home"), "Sixth Stone audio")
+/** The master audio folder in the private sources repository, as docs/design/sound.md ("Naming and storing") names it. */
+fun defaultAudioFolder(): File = File(System.getProperty("user.home"), "school25-sources/sixthstone/audio")
 
 /**
  * One row of the launch checklist in docs/design/sound.md. [wavs] are the files to save, in
